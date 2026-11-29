@@ -1,4 +1,4 @@
-/* iPhone-first navigation and touch behavior. Desktop styles remain untouched. */
+/* Shared navigation and touch behavior for narrow layouts. */
 .mobile-tabbar,
 .mobile-back-link {
   display: none;
@@ -7,10 +7,11 @@
 @media (max-width: 900px) {
   :root {
     --mobile-tabbar-height: 62px;
+    --topbar-offset: 86px;
   }
 
   html {
-    scroll-padding-top: calc(var(--topbar-offset) + env(safe-area-inset-top));
+    scroll-padding-block-start: calc(var(--topbar-offset) + env(safe-area-inset-top));
     scroll-padding-bottom: calc(var(--mobile-tabbar-height) + 28px + env(safe-area-inset-bottom));
   }
 
@@ -18,15 +19,23 @@
     padding-bottom: calc(var(--mobile-tabbar-height) + 24px + env(safe-area-inset-bottom));
   }
 
-  :where(.site-header, .chapter-header, .project-nav) {
+  .site-header,
+  .chapter-header,
+  .project-nav {
     top: max(10px, env(safe-area-inset-top));
     right: max(10px, env(safe-area-inset-right));
     left: max(10px, env(safe-area-inset-left));
     width: auto;
+    min-height: 62px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 8px 9px 8px 15px;
     transform: none;
   }
 
-  :where(.desktop-nav, .chapter-nav, .project-nav-links) {
+  .desktop-nav,
+  .chapter-nav,
+  .project-nav-links {
     display: none;
   }
 
@@ -82,7 +91,9 @@
     transform: scale(.97);
   }
 
-  .project-nav .project-brand {
+  :where(.nav-cta, .chapter-resume, .project-resume) { padding: 10px 15px; }
+
+  .project-nav:has(.mobile-back-link) .project-brand {
     display: none;
   }
 
@@ -142,6 +153,8 @@
 }
 
 @media (max-width: 680px) {
+  :root { --page-margin: 20px; }
+
   .chapter-hero .display-lines,
   .about-page .chapter-hero h1 {
     font-size: clamp(2.6rem, 10.8vw, 3.15rem);

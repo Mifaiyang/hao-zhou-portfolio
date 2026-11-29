@@ -99,7 +99,7 @@
 .founder-series,
 .concept-series,
 .case-footer-actions {
-  width: min(1180px, calc(100% - 40px));
+  width: calc(100% - 2 * var(--content-gutter));
   margin: 0 auto;
 }
 
