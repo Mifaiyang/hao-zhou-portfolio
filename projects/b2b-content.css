@@ -349,7 +349,15 @@
   .founder-series {
     --founder-media-height: clamp(325px, calc(100svh - 380px), 500px);
     --founder-cover-gap: 12px;
-    padding-block: clamp(28px, 4svh, 44px);
+    min-block-size: 100svh;
+    align-content: center;
+    padding-block: var(--topbar-offset) clamp(28px, 4svh, 44px);
+    scroll-margin-block-start: calc(-1 * var(--topbar-offset));
+  }
+
+  .founder-poster-wall {
+    inset-block-start: 50%;
+    transform: translateY(-50%);
   }
 
   .founder-series-heading { row-gap: 12px; }
