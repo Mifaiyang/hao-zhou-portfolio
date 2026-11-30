@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="../shared.css?v=20261130-1" />
     <link rel="stylesheet" href="../chapters.css?v=20261130-1" />
     <link rel="stylesheet" href="../mobile.css?v=20261130-1" />
-    <link rel="stylesheet" href="./lab.css?v=20261130-2" />
+    <link rel="stylesheet" href="./lab.css?v=20261130-3" />
     <script src="../mobile.js?v=20260811-3" defer></script>
   </head>
   <body class="lab-page">
@@ -49,24 +49,34 @@
           </header>
 
           <article class="lab-production" id="production" aria-labelledby="production-title">
-            <div class="lab-production__copy">
+            <header class="lab-production__header">
               <p class="lab-production__status">计划生产部 · 已在使用</p>
-              <h2 id="production-title">约 20 张表，<br />合成一张。</h2>
-              <p>在钉钉 AI 表格里统一计划生产数据，联动 ERP 取数分析。各部门可以直接在看板上看最新结果。</p>
+              <h2 id="production-title">约 20 张表，合成一张。</h2>
+            </header>
+
+            <div class="lab-production__comparison">
+              <section class="lab-production__panel lab-production__panel--before" aria-labelledby="production-before">
+                <h3 id="production-before">以前</h3>
+                <p class="lab-production__metric lab-production__metric--days">好几天</p>
+                <p class="lab-production__staff"><strong>4–5</strong> 人更新</p>
+                <p class="lab-production__cadence">约每月更新 1 次</p>
+              </section>
+              <span class="lab-production__arrow" aria-hidden="true">→</span>
+              <section class="lab-production__panel lab-production__panel--after" aria-labelledby="production-after">
+                <h3 id="production-after">现在</h3>
+                <p class="lab-production__metric lab-production__metric--minutes"><small>约</small> <strong>10</strong> 分钟</p>
+                <p class="lab-production__staff"><strong>1</strong> 人更新</p>
+                <p class="lab-production__cadence">通常每周更新 2–3 次</p>
+              </section>
+            </div>
+
+            <div class="lab-production__foot">
               <ul class="lab-data-path" aria-label="计划生产数据流">
                 <li>ERP 取数</li>
                 <li>钉钉 AI 表格</li>
                 <li>生产看板</li>
               </ul>
-            </div>
-
-            <div class="lab-production__result">
-              <p class="lab-production__metric"><small>约</small> <strong>10</strong> <span>分钟</span></p>
-              <p class="lab-production__metric-note">现在 1 人就能更新一次</p>
-              <dl class="lab-production__baseline">
-                <div><dt>以前</dt><dd>4–5 人整理好几天，约每月更新一次</dd></div>
-                <div><dt>现在</dt><dd>按需更新，通常每周 2–3 次</dd></div>
-              </dl>
+              <p>各部门可直接在看板上看最新数据。</p>
             </div>
           </article>
 
