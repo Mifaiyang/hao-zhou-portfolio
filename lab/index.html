@@ -1,53 +1,120 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /><meta name="description" content="周灏的公开 AI 工作流与桌面工具，涵盖达人协作、岗位分析、字幕交付和设备控制。" /><meta name="theme-color" content="#11172d" /><meta property="og:type" content="website" /><meta property="og:locale" content="zh_CN" /><meta property="og:title" content="AI 实验室｜周灏" /><meta property="og:description" content="从达人跟进清单到 Mac 菜单栏，看看日常问题怎样变成具体工具。" /><meta property="og:image" content="../assets/zhouhao-portfolio-og.png" /><title>AI 实验室｜周灏</title><link rel="canonical" href="./" /><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" /><link rel="preload" href="../assets/fonts/SmileySans-Oblique.ttf.woff2" as="font" type="font/woff2" crossorigin /><link rel="stylesheet" href="../shared.css?v=20261130-1" /><link rel="stylesheet" href="../chapters.css?v=20261130-1" /><link rel="stylesheet" href="../mobile.css?v=20261130-1" /><script src="../mobile.js?v=20260811-3" defer></script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="周灏的 AI 实验室，展示视频号下载助手、FanSwitch 和岗位 JD 分析师。" />
+    <meta name="theme-color" content="#13101e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content="AI 实验室｜周灏" />
+    <meta property="og:description" content="Windows 桌面工具、Mac 菜单栏应用和 AI 岗位分析 Skill。" />
+    <meta property="og:image" content="../assets/zhouhao-portfolio-og.png" />
+    <title>AI 实验室｜周灏</title>
+    <link rel="canonical" href="./" />
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../assets/fonts/SmileySans-Oblique.ttf.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../shared.css?v=20261130-1" />
+    <link rel="stylesheet" href="../chapters.css?v=20261130-1" />
+    <link rel="stylesheet" href="../mobile.css?v=20261130-1" />
+    <link rel="stylesheet" href="./lab.css?v=20261130-1" />
+    <script src="../mobile.js?v=20260811-3" defer></script>
   </head>
   <body class="lab-page">
     <a class="skip-link" href="#main">跳到主要内容</a>
-    <header class="chapter-header"><a class="chapter-brand" href="../index.html"><img class="chapter-mark" src="../assets/signal-mark.svg" alt="" aria-hidden="true" />ZHOU HAO</a><nav class="chapter-nav" aria-label="主导航"><a href="../index.html">主页</a><a href="../projects/index.html">项目</a><a href="./index.html" aria-current="page">AI 实验室</a><a href="../about/index.html">关于我</a></nav><div class="resume-contact"><button class="chapter-resume" type="button" aria-label="联系我，悬停查看微信二维码">联系我</button><div class="resume-contact__popover"><img src="../assets/wechat-qr.png" alt="微信二维码，扫码添加微信" /><p>微信联系我<br />扫码添加微信</p></div></div></header>
-    <main id="main"><section class="chapter-hero"><div class="chapter-hero__inner"><p class="chapter-kicker">AI 实验室</p><h1 class="display-lines"><span class="display-line">把现场里的麻烦</span><span class="display-line">做成可验证的工具</span></h1><p class="chapter-lead">这里收录我公开的 AI 工作流和桌面工具。从仓库可以查看源码、使用示例或发布版本。</p></div></section>
-      <section class="chapter-main"><div class="lab-log"><div class="lab-intro"><h2 class="display-lines"><span class="display-line">先让工具</span><span class="display-line">真的顺手</span></h2></div><div class="lab-list">
-        <article class="lab-item">
-          <span class="lab-item__no">01</span>
-          <div>
-            <h3>TikTok Shop 达人协作台</h3>
-            <p>导入达人表，按寄样和视频进度生成每日跟进清单。用 ChatGPT 和 Codex 搭建，可用演示数据走一遍流程。</p>
-            <a href="https://github.com/Mifaiyang/creator-sop-tool" target="_blank" rel="noreferrer">查看 GitHub 仓库 ↗</a>
-          </div>
-          <span class="status">原型已公开</span>
-        </article>
-        <article class="lab-item">
-          <span class="lab-item__no">02</span>
-          <div>
-            <h3>岗位 JD 分析师</h3>
-            <p>把招聘描述拆成实际工作、业务取舍和面试待确认项。结合简历时，区分直接证据、相近经历和缺口。</p>
-            <a href="https://github.com/Mifaiyang/job-description-analyst" target="_blank" rel="noreferrer">查看 GitHub 仓库 ↗</a>
-          </div>
-          <span class="status">Skill 已公开</span>
-        </article>
-        <article class="lab-item">
-          <span class="lab-item__no">03</span>
-          <div>
-            <h3>视频号下载助手</h3>
-            <p>为开源下载内核做了一个 Windows 桌面界面。启动、就绪、下载中的状态都能在窗口里看到。</p>
-            <a href="https://github.com/Mifaiyang/wx-channel-desktop" target="_blank" rel="noreferrer">查看 GitHub 仓库 ↗</a>
-          </div>
-          <span class="status">预览版已发布</span>
-        </article>
-        <article class="lab-item">
-          <span class="lab-item__no">04</span>
-          <div>
-            <h3>FanSwitch 菜单栏风扇控制器</h3>
-            <p>在 Mac 菜单栏看温度和转速，也能手动调速或恢复系统温控。底层沿用开源 SMC 实现，仓库记录了 M4 Mac mini 实机验证。</p>
-            <a href="https://github.com/Mifaiyang/FanSwitch" target="_blank" rel="noreferrer">查看 GitHub 仓库 ↗</a>
-          </div>
-          <span class="status">源码已公开</span>
-        </article>
-        <article class="lab-item"><span class="lab-item__no">05</span><div><h3>让 Siri 接管一盏普通摄影灯</h3><p>没买新网关，让现有 Mac 把 YN150 接进 HomeKit、Siri 和快捷指令。</p><a href="./yongnuo-homekit.html">查看完整案例 ↗</a></div><span class="status">已公开</span></article>
-        <article class="lab-item"><span class="lab-item__no">06</span><div><h3>翻译完，为什么还要重打时间轴</h3><p>用 SRT 连接 AI 初译、业务审核和剪辑回写，再补上错误拦截、学习审批与回滚。</p><a href="./ai-subtitle-workflow.html">查看完整案例 ↗</a></div><span class="status">已公开</span></article>
-        <article class="lab-item"><span class="lab-item__no">07</span><div><h3>Sony 自动传输</h3><p>把拍摄完成、局域网上传和 Mac 收到连成一段可验证的工作流。</p><a href="../projects/sony.html">查看完整案例 ↗</a></div><span class="status">已公开</span></article>
-      </div></div></section>
-    </main><footer class="chapter-footer">周灏 · AI 实验室</footer><script src="../analytics.js?v=20260812-2" defer></script>
+    <header class="chapter-header">
+      <a class="chapter-brand" href="../index.html"><img class="chapter-mark" src="../assets/signal-mark.svg" alt="" />ZHOU HAO</a>
+      <nav class="chapter-nav" aria-label="主导航">
+        <a href="../index.html">主页</a>
+        <a href="../projects/index.html">项目</a>
+        <a href="./index.html" aria-current="page">AI 实验室</a>
+        <a href="../about/index.html">关于我</a>
+      </nav>
+      <div class="resume-contact">
+        <button class="chapter-resume" type="button" aria-label="联系我，悬停查看微信二维码">联系我</button>
+        <div class="resume-contact__popover"><img src="../assets/wechat-qr.png" alt="微信二维码，扫码添加微信" /><p>微信联系我<br />扫码添加微信</p></div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="lab-feature" aria-labelledby="lab-title">
+        <div class="lab-frame">
+          <h1 id="lab-title">AI 实验室</h1>
+          <article class="lab-feature__grid" aria-labelledby="wx-title">
+            <div class="lab-feature__copy">
+              <p class="lab-meta">Windows 桌面应用 · v0.1.0 预览版</p>
+              <h2 id="wx-title">视频号<br />下载助手</h2>
+              <p class="lab-feature__lead">把视频号里的视频存到电脑，下载状态抬眼就能看到。</p>
+              <p>我做了桌面界面和状态反馈。彩色波形跟着服务状态变化，界面会提示什么时候可以开始下载。</p>
+              <div class="lab-actions">
+                <a class="lab-button" href="https://github.com/Mifaiyang/wx-channel-desktop/releases/tag/v0.1.0" target="_blank" rel="noreferrer">下载 Windows 预览版 <span aria-hidden="true">↗</span></a>
+                <a class="lab-text-link" href="https://github.com/Mifaiyang/wx-channel-desktop" target="_blank" rel="noreferrer">查看源码 <span aria-hidden="true">↗</span></a>
+              </div>
+              <small class="lab-credit">下载内核来自 <a href="https://github.com/nobiyou/wx_channel" target="_blank" rel="noreferrer">nobiyou/wx_channel</a></small>
+            </div>
+            <figure class="lab-window">
+              <a href="../assets/lab/wx-channel-ready.webp" target="_blank" rel="noreferrer" aria-label="查看视频号下载助手原尺寸截图，在新标签页打开">
+                <img src="../assets/lab/wx-channel-ready.webp" width="1480" height="976" fetchpriority="high" alt="视频号下载助手的就绪界面，左侧显示点阵 READY，右侧显示彩色波形" />
+              </a>
+              <figcaption>实际界面 · 点击查看大图</figcaption>
+            </figure>
+          </article>
+        </div>
+      </section>
+
+      <div class="lab-frame lab-collection">
+        <div class="lab-pair">
+          <article class="lab-story lab-story--fan" aria-labelledby="fan-title">
+            <p class="lab-meta">Mac mini 菜单栏应用 · Swift 原生</p>
+            <h2 id="fan-title">FanSwitch</h2>
+            <p class="lab-story__lead">把风扇控制收进菜单栏。</p>
+            <div class="lab-fan-visual">
+              <div>
+                <p class="lab-size"><small>约</small> <span>3.9</span> MB</p>
+                <p class="lab-size-note">本地构建的 .app 体积</p>
+              </div>
+              <img src="../assets/lab/fanswitch-icon.webp" width="352" height="352" loading="lazy" alt="" />
+            </div>
+            <p>看温度、读转速、手动调速。睡眠和正常退出时，应用会请求交还系统温控。</p>
+            <p class="lab-story__note">M4 Mac mini 实机验证。控制组件沿用开源 SMC/XPC 实现。</p>
+            <a class="lab-text-link" href="https://github.com/Mifaiyang/FanSwitch" target="_blank" rel="noreferrer">查看实现与验证范围 <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="lab-story lab-story--jd" aria-labelledby="jd-title">
+            <p class="lab-meta">AI Agent Skill · 求职分析</p>
+            <h2 id="jd-title">岗位 JD 分析师</h2>
+            <p class="lab-story__lead">从一条岗位职责，追到业务上真正要守住的结果。</p>
+            <dl class="lab-jd-example">
+              <div>
+                <dt>JD 写着</dt>
+                <dd>负责设备采购与降本，保障项目按期交付。</dd>
+              </div>
+              <div>
+                <dt>先追问结果</dt>
+                <dd>设备便宜了，晚到会不会耽误工厂投产？</dd>
+              </div>
+              <div>
+                <dt>再核对证据</dt>
+                <dd>校园询价可以作为比价的相近证据。供应商核验、交期判断和异常预案需要各自的证据。</dd>
+              </div>
+            </dl>
+            <p class="lab-story__note">我把岗位分析拆成业务取舍、经历证据和面试待核实项。遇到考核权重或决策权限这类未知项，就留到面试确认。</p>
+            <a class="lab-text-link" href="https://github.com/Mifaiyang/job-description-analyst#先看一个例子" target="_blank" rel="noreferrer">查看完整示例与设计过程 <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+
+        <section class="lab-archive" aria-labelledby="archive-title">
+          <h2 id="archive-title">更多工作流</h2>
+          <ul>
+            <li><a href="./ai-subtitle-workflow.html"><strong>AI 字幕交付</strong><span>保留时间轴，串起初译、人工审核和剪辑回写。</span><span class="lab-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="./yongnuo-homekit.html"><strong>Siri 控制摄影灯</strong><span>用现有 Mac 把永诺 YN150 接进 HomeKit。</span><span class="lab-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="../projects/sony.html"><strong>Sony 自动传输</strong><span>相机拍完，通过局域网自动把文件传到 Mac。</span><span class="lab-arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </section>
+      </div>
+    </main>
+
+    <footer class="chapter-footer">周灏 · AI 实验室</footer>
+    <script src="../analytics.js?v=20260812-2" defer></script>
   </body>
 </html>
