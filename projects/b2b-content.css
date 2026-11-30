@@ -345,6 +345,30 @@
 .founder-cover:not(.is-active) { opacity: 0.76; }
 .founder-cover:not(.is-active):hover { opacity: 1; }
 
+@media (min-width: 901px) {
+  .founder-series {
+    --founder-media-height: clamp(325px, calc(100svh - 380px), 500px);
+    --founder-cover-gap: 12px;
+    padding-block: clamp(28px, 4svh, 44px);
+  }
+
+  .founder-series-heading { row-gap: 12px; }
+  .founder-series-heading h2 { font-size: clamp(2.5rem, 5.8svh, 4rem); }
+  .founder-series-heading > span { max-width: 42ch; font-size: 1rem; }
+
+  .founder-series-layout { margin-top: clamp(24px, 3.5svh, 36px); }
+
+  .founder-player {
+    width: min(100%, calc(var(--founder-media-height) * 9 / 16));
+    justify-self: center;
+  }
+
+  .founder-cover-grid {
+    width: min(100%, calc((var(--founder-media-height) - var(--founder-cover-gap)) * .75 + var(--founder-cover-gap)));
+    gap: var(--founder-cover-gap);
+  }
+}
+
 .founder-series-close {
   width: min(980px, calc(100% - 80px));
   max-width: 38ch;
