@@ -416,8 +416,7 @@
 
 .ciff-case-work { margin-block: 48px 64px; }
 
-.ciff-case-work > h3,
-.ciff-case-references > h3 {
+.ciff-case-work > h3 {
   margin: 0 0 20px;
   font: 800 1.55rem/1.2 var(--font-display);
 }
@@ -462,8 +461,7 @@
   font: 700 .9375rem/1.45 var(--font-body);
 }
 
-.ciff-exhibition-grid p,
-.ciff-case-references p {
+.ciff-exhibition-grid p {
   margin: 6px 0 0;
   color: #59637a;
   font-size: .875rem;
@@ -488,8 +486,7 @@
 
 .ciff-case-method-heading h3 { font-size: clamp(2rem, 3.25vw, 3.45rem); }
 
-.ciff-case-timeline,
-.ciff-case-references ul {
+.ciff-case-timeline {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -513,34 +510,6 @@
 }
 
 .ciff-case-timeline p { margin: 0; color: #333c56; font-size: .9375rem; }
-
-.ciff-case-references {
-  margin-top: 36px;
-  padding-top: 24px;
-  border-top: 1px solid var(--line);
-}
-
-.ciff-case-references ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px 28px;
-}
-
-.ciff-case-references li {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 6px;
-}
-
-.ciff-case-references p { margin: 0 0 4px; }
-.ciff-case-references a {
-  margin-top: auto;
-  color: #554b8a;
-  font-size: .8125rem;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 
 .concept-series {
   width: auto;
@@ -700,8 +669,7 @@
 @media (max-width: 680px) {
   .ciff-exhibition { padding: 56px 0 72px; }
   .ciff-case-head,
-  .ciff-case-method,
-  .ciff-case-references ul { grid-template-columns: minmax(0, 1fr); }
+  .ciff-case-method { grid-template-columns: minmax(0, 1fr); }
   .ciff-case-work { margin-block: 32px 40px; }
   .ciff-exhibition-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
