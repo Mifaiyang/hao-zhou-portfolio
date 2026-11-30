@@ -1,67 +1,63 @@
-const posterWall = document.querySelector("[data-poster-wall]");
-// Replace this sample list with the archive covers when they are ready.
-const archiveCovers = [
-  "founder-ip/01-intro.jpg",
-  "founder-ip/02-eighteen.jpg",
-  "founder-ip/03-steelcase.jpg",
-  "founder-ip/04-warehouse.webp",
-  "light-shadow-poster.jpg",
-  "ciff-red-cover.jpg",
-  "ai-creative-cover.jpg",
-  "starship-cover.jpg",
-  "founder-cover-story.jpg",
-  "founder-cover-team.jpg",
-  "founder-ip/04-calculator.jpg",
-];
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("video").forEach((video) => {
+    video.volume = 0.5;
+    video.dataset.initialVolume = "0.5";
+  });
 
-if (posterWall) {
-  const posters = document.createDocumentFragment();
-  for (let index = 0; index < Math.max(48, archiveCovers.length); index += 1) {
-    const image = document.createElement("img");
-    image.src = new URL("../assets/b2b/" + archiveCovers[index % archiveCovers.length], document.baseURI).href;
-    image.alt = "";
-    image.loading = "lazy";
-    image.decoding = "async";
-    posters.append(image);
+  const wall = document.querySelector("[data-founder-poster-wall]");
+  if (wall) {
+    // Temporary repeats until the archive covers are ready.
+    const archiveCovers = [
+      "founder-ip/01-intro.jpg",
+      "founder-ip/02-eighteen.jpg",
+      "founder-ip/03-steelcase.jpg",
+      "founder-cover-warehouse.jpg",
+      "founder-ip/04-calculator.jpg",
+      "light-shadow-poster.jpg",
+      "ciff-red-cover.jpg",
+      "ai-creative-cover.jpg",
+      "starship-cover.jpg",
+    ];
+
+    const posters = document.createDocumentFragment();
+    for (let index = 0; index < Math.max(48, archiveCovers.length); index += 1) {
+      const poster = document.createElement("img");
+      poster.src = "../assets/b2b/" + archiveCovers[index % archiveCovers.length];
+      poster.alt = "";
+      poster.loading = "lazy";
+      poster.decoding = "async";
+      posters.append(poster);
+    }
+    wall.append(posters);
   }
-  posterWall.append(posters);
-}
 
-const dialog = document.querySelector(".b2b-film-dialog");
-if (typeof dialog?.showModal === "function") {
-  const video = dialog.querySelector("video");
-  const title = dialog.querySelector("h2");
-  const note = dialog.querySelector(".b2b-dialog-note");
-  let opener;
+  const player = document.querySelector("[data-founder-player]");
+  const video = player?.querySelector("[data-founder-video]");
+  const covers = [...document.querySelectorAll(".founder-cover[data-video-src]")];
 
-  for (const link of document.querySelectorAll(".b2b-film[data-film-poster]")) {
-    link.setAttribute("aria-haspopup", "dialog");
-    link.addEventListener("click", (event) => {
-      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      opener = link;
-      title.textContent = link.querySelector(".b2b-film-title").textContent;
-      note.textContent = link.dataset.filmNote || "";
-      note.hidden = !note.textContent;
-      video.poster = link.dataset.filmPoster;
-      video.src = link.href;
-      video.volume = .5;
-      dialog.showModal();
-      video.play().catch(() => {});
+  if (!video || !covers.length) return;
+
+  covers.forEach((cover) => {
+    cover.addEventListener("click", () => {
+      const wasPlaying = !video.paused;
+      const nextSource = cover.dataset.videoSrc;
+
+      covers.forEach((item) => {
+        const isCurrent = item === cover;
+        item.classList.toggle("is-active", isCurrent);
+        item.setAttribute("aria-pressed", String(isCurrent));
+      });
+
+      if (video.querySelector("source").getAttribute("src") !== nextSource) {
+        video.pause();
+        video.querySelector("source").setAttribute("src", nextSource);
+        video.poster = cover.dataset.videoPoster;
+        video.load();
+        video.volume = 0.5;
+        video.dataset.initialVolume = "0.5";
+      }
+
+      if (wasPlaying) video.play().catch(() => {});
     });
-  }
-
-  dialog.addEventListener("close", () => {
-    video.pause();
-    video.removeAttribute("src");
-    video.load();
-    opener?.focus({ preventScroll: true });
   });
-
-  dialog.addEventListener("click", (event) => {
-    if (event.target !== dialog) return;
-    const bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right ||
-        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-  });
-}
+});
