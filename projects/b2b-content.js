@@ -1,7 +1,6 @@
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("video").forEach((video) => {
-    video.volume = 0.5;
-    video.dataset.initialVolume = "0.5";
+    video.volume = 0.55;
   });
 
   const wall = document.querySelector("[data-founder-poster-wall]");
@@ -56,8 +55,6 @@ document.addEventListener("DOMContentLoaded", () => {
         source.setAttribute("src", nextSource);
         video.poster = cover.dataset.videoPoster;
         video.load();
-        video.volume = 0.5;
-        video.dataset.initialVolume = "0.5";
       }
 
       video.play().catch(() => {});
