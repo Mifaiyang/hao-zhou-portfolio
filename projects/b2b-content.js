@@ -6,23 +6,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const wall = document.querySelector("[data-founder-poster-wall]");
   if (wall) {
-    // Temporary repeats until the archive covers are ready.
     const archiveCovers = [
-      "founder-ip/01-intro.jpg",
-      "founder-ip/02-eighteen.jpg",
-      "founder-ip/03-steelcase.jpg",
-      "founder-cover-warehouse.jpg",
-      "founder-ip/04-calculator.jpg",
-      "light-shadow-poster.jpg",
-      "ciff-red-cover.jpg",
-      "ai-creative-cover.jpg",
-      "starship-cover.jpg",
+      "founder-intro", "e7-studio-light", "pu-workshop", "p7-home-office",
+      "ciff-shanghai", "client-pricing", "e1-collage", "chair-testing-center",
+      "p7-ciff", "bedroom-desk", "ciff-show-floor", "client-sample-review",
+      "e1-pro-light", "ciff-host-report", "chair-industry-story", "p7-speed",
+      "longtime-client", "automated-warehouse", "e7-white-studio", "s7-p7-color",
+      "founder-marketing", "zhaoqing-factory", "p7-coffee-story", "metalwork-shop",
+      "p7-red-chair", "ciff-team-invitation", "core-patents", "p7-eight-scenes",
+      "factory-feature", "founder-career-choice", "p7-ecommerce", "executive-office",
+      "tooling-cost-story", "ciff-booth", "standing-desk", "factory-floor-story",
+      "ciff-closing", "e7-outdoor", "women-in-manufacturing", "e5-jet-concept",
+      "injection-molding", "brand-and-factory", "e5-upgrades", "balcony-setup",
+      "factory-automation", "hong-kong-exhibition", "p7-illustrated-concept", "factory-showroom",
     ];
 
     const posters = document.createDocumentFragment();
-    for (let index = 0; index < Math.max(48, archiveCovers.length); index += 1) {
+    for (const cover of archiveCovers) {
       const poster = document.createElement("img");
-      poster.src = "../assets/b2b/" + archiveCovers[index % archiveCovers.length];
+      poster.src = `../assets/b2b/poster-wall/${cover}.webp`;
       poster.alt = "";
       poster.loading = "lazy";
       poster.decoding = "async";
