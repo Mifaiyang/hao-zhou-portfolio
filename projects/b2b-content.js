@@ -37,9 +37,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!video || !covers.length) return;
 
+  const source = video.querySelector("source");
+
   covers.forEach((cover) => {
     cover.addEventListener("click", () => {
-      const wasPlaying = !video.paused;
       const nextSource = cover.dataset.videoSrc;
 
       covers.forEach((item) => {
@@ -48,16 +49,16 @@ document.addEventListener("DOMContentLoaded", () => {
         item.setAttribute("aria-pressed", String(isCurrent));
       });
 
-      if (video.querySelector("source").getAttribute("src") !== nextSource) {
+      if (source.getAttribute("src") !== nextSource) {
         video.pause();
-        video.querySelector("source").setAttribute("src", nextSource);
+        source.setAttribute("src", nextSource);
         video.poster = cover.dataset.videoPoster;
         video.load();
         video.volume = 0.5;
         video.dataset.initialVolume = "0.5";
       }
 
-      if (wasPlaying) video.play().catch(() => {});
+      video.play().catch(() => {});
     });
   });
 });

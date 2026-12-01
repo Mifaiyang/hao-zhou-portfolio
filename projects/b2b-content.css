@@ -350,6 +350,7 @@
     --founder-media-height: clamp(325px, calc(100svh - 380px), 500px);
     --founder-cover-width: calc((var(--founder-media-height) - 12px) * 3 / 8);
     --founder-cover-column-gap: 20px;
+    --founder-grid-width: calc(2 * var(--founder-cover-width) + var(--founder-cover-column-gap));
     min-block-size: 100svh;
     align-content: center;
     padding-block: var(--topbar-offset) clamp(24px, 3.3svh, 44px);
@@ -373,15 +374,19 @@
   .founder-series-heading > span { grid-column: auto; max-width: 56ch; font-size: 1rem; text-wrap: balance; }
 
   .founder-series-layout {
-    grid-template-columns:
-      minmax(0, calc(var(--founder-media-height) * 9 / 16))
-      minmax(0, calc(2 * var(--founder-cover-width) + var(--founder-cover-column-gap)));
-    justify-content: center;
-    gap: clamp(56px, 7vw, 104px);
-    margin-top: clamp(32px, 4.6svh, 46px);
+    width: min(1320px, calc(100% - 80px), max(56%, calc(2 * var(--founder-grid-width) + 32px)));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    gap: 0;
+    margin-top: clamp(24px, 3.2svh, 32px);
   }
 
-  .founder-cover-grid { gap: 18px var(--founder-cover-column-gap); }
+  .founder-player { width: min(100%, calc(var(--founder-media-height) * 9 / 16)); }
+
+  .founder-cover-grid {
+    width: min(100%, var(--founder-grid-width));
+    gap: 18px var(--founder-cover-column-gap);
+  }
 }
 
 .founder-series-close {
