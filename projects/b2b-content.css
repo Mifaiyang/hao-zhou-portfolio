@@ -516,6 +516,14 @@
   font-size: .8125rem;
 }
 
+.ciff-exhibition-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .ciff-exhibition-cover time {
   position: absolute;
   right: 8px;
