@@ -1,6 +1,12 @@
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll("video").forEach((video) => {
+  const videos = [...document.querySelectorAll("video")];
+  videos.forEach((video) => {
     video.volume = 0.55;
+    video.addEventListener("play", () => {
+      videos.forEach((other) => {
+        if (other !== video && !other.paused) other.pause();
+      });
+    });
   });
 
   const wall = document.querySelector("[data-founder-poster-wall]");
