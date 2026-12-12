@@ -8,6 +8,7 @@ const COLLECTION = "portfolio_visits";
 const ALLOWED_ORIGINS = new Set([
   "https://zhouhao-portfolio-d1drb10353ce76-1457168889.tcloudbaseapp.com",
   "https://hao-zhou-portfolio-zhouhao-portfolio-d1drb10353ce76.webapps.tcloudbase.com",
+  "https://zhouh.cn",
   "http://127.0.0.1:4173",
   "http://localhost:4173",
 ]);
