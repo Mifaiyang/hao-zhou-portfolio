@@ -15,13 +15,15 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="../shared.css?v=20261130-1" />
-    <link rel="stylesheet" href="./project-placeholder.css?v=20261130-1" />
-    <link rel="stylesheet" href="./b2b-content.css?v=20261201-9" />
-    <link rel="stylesheet" href="../mobile.css?v=20261130-1" />
-    <script src="../mobile.js?v=20260811-3" defer></script>
-    <script src="../analytics.js?v=20260812-2" defer></script>
-    <script src="./b2b-content.js?v=20261201-7" defer></script>
+    <link rel="stylesheet" href="../shared.css?v=20261202-1" />
+    <link rel="stylesheet" href="./project-placeholder.css?v=20261202-1" />
+    <link rel="stylesheet" href="./b2b-content.css?v=20261212-8" />
+    <link rel="stylesheet" href="../mobile.css?v=20261202-1" />
+    <script src="../mobile.js?v=20261202-1" defer></script>
+    <script src="../analytics.js?v=20261202-1" defer></script>
+    <script src="./b2b-content.js?v=20261212-8" defer></script>
+    <link rel="stylesheet" media="(min-width: 901px)" href="../desktop.css?v=20261212-1" />
+    <script defer src="../desktop.js?v=20261212-1"></script>
   </head>
   <body class="b2b-case">
     <a class="skip-link" href="#content">跳到内容</a>
@@ -38,7 +40,7 @@
           <a href="../about/index.html">关于我</a>
         </span>
         <div class="resume-contact">
-          <button class="project-resume" type="button" aria-label="联系我，悬停查看微信二维码">联系我</button>
+          <button class="project-resume" type="button">联系我</button>
           <div class="resume-contact__popover">
             <img src="../assets/wechat-qr.png" alt="微信二维码，扫码添加微信" />
             <p>微信联系我<br />扫码添加微信</p>
@@ -110,7 +112,7 @@
           </div>
         </article>
 
-        <article class="b2b-piece b2b-piece--ciff">
+        <article class="b2b-piece b2b-piece--ciff" id="storyboard">
           <div class="b2b-video-frame b2b-video-frame--three-four">
             <video
               controls
@@ -163,6 +165,18 @@
               <h4 id="factory-nov16-title">从肇庆厂区到智能产线</h4>
               <p>用厂区航拍、生产线和测试中心串起实拍，再穿插动画角色带路。</p>
             </div>
+          </article>
+        </div>
+        <div id="pair">
+          <article id="breathe">
+            <video controls playsinline preload="none" aria-label="给自己一点松弛感" poster="../assets/b2b/recent/breathe.jpg" src="../assets/b2b/recent/breathe.mp4"></video>
+            <h4>给自己一点松弛感 <time datetime="PT13S">00:13</time></h4>
+            <p>人群匆匆穿过街口，她却坐了下来。我把这片刻的放松拍成了一场从书房到冰湖的旅行。</p>
+          </article>
+          <article id="e1">
+            <video controls playsinline preload="none" aria-label="E1 Ultra 开箱" poster="../assets/b2b/recent/e1.png" src="../assets/b2b/recent/e1.mp4"></video>
+            <h4>E1 Ultra 开箱 <time datetime="PT27S">00:27</time></h4>
+            <p>剪断、撕开、按下。手上的动作定了剪辑的节奏。</p>
           </article>
         </div>
       </section>
