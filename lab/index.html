@@ -8,7 +8,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:title" content="AI 实验室｜周灏" />
-    <meta property="og:description" content="从约 20 张计划生产表，到一张联动 ERP 的钉钉 AI 表格。" />
+    <meta property="og:description" content="从计划生产看板到企业 AI 工作台，记录跨部门业务流程改造。" />
     <meta property="og:image" content="../assets/zhouhao-portfolio-og.png" />
     <title>AI 实验室｜周灏</title>
     <link rel="canonical" href="./" />
@@ -20,6 +20,8 @@
     <link rel="stylesheet" href="./lab.css?v=20261201-1" />
     <script src="./production-motion.js?v=2" defer></script>
     <script src="../mobile.js?v=20260811-3" defer></script>
+    <link rel="stylesheet" media="(min-width: 901px)" href="../desktop.css?v=20261212-1" />
+    <script defer src="../desktop.js?v=20261212-1"></script>
   </head>
   <body class="lab-page">
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -52,36 +54,198 @@
           <article class="lab-production" id="production" aria-labelledby="production-title">
             <header class="lab-production__header">
               <p class="lab-production__status">计划生产部 · 已在使用</p>
-              <h2 id="production-title">约 20 张表，合成一张。</h2>
+              <h2 id="production-title">二十来张表，一张生产看板。</h2>
             </header>
 
             <div class="lab-production__comparison">
               <section class="lab-production__panel lab-production__panel--before" aria-labelledby="production-before">
                 <h3 id="production-before">以前</h3>
-                <p class="lab-production__metric lab-production__metric--days">好几天</p>
-                <p class="lab-production__staff"><strong>4–5</strong> 人更新</p>
+                <p class="lab-production__metric lab-production__metric--days">约 4–5 人</p>
+                <p class="lab-production__staff">分头更新表格</p>
                 <p class="lab-production__cadence">约每月更新 1 次</p>
               </section>
               <span class="lab-production__arrow" aria-hidden="true">→</span>
               <section class="lab-production__panel lab-production__panel--after" aria-labelledby="production-after">
                 <h3 id="production-after">现在</h3>
-                <p class="lab-production__metric lab-production__metric--minutes"><small>约</small> <strong>10</strong> 分钟</p>
-                <p class="lab-production__staff"><strong>1</strong> 人更新</p>
+                <p class="lab-production__metric lab-production__metric--minutes"><strong>1</strong> 人</p>
+                <p class="lab-production__staff">维护共享看板</p>
                 <p class="lab-production__cadence">通常每周更新 2–3 次</p>
               </section>
             </div>
 
             <div class="lab-production__foot">
               <ul class="lab-data-path" aria-label="计划生产数据流">
-                <li>ERP 取数</li>
+                <li>ERP 导出数据</li>
                 <li>钉钉 AI 表格</li>
                 <li>生产看板</li>
               </ul>
-              <p>各部门可直接在看板上看最新数据。</p>
+              <p>更新后，各部门可直接查看同一份数据。</p>
             </div>
           </article>
 
-          <section class="lab-pipeline" aria-labelledby="pipeline-title">
+          <template id="workbench-intro">
+            <p><strong>项目负责人 · 小范围验证中</strong></p>
+            <p>我独立调研业务，主导方案设计，借助 AI 完成前后端核心开发。工作台已接入 ERP 和 DeepSeek API，支持用户身份管理和分级授权。</p>
+            <p>正在开发库存积压识别和 MCP 服务，下一步让管理层能直接提问，并让采购提前收到风险提醒。</p>
+            <div class="case-jumps"><a href="#sales">销售管理 ↓</a><a href="#subtitles">字幕翻译 ↓</a><a href="#finance">出口单证 ↓</a></div>
+          </template>
+
+          <template id="desktop-cases">
+            <section class="field-story" aria-labelledby="decision-title">
+              <header>
+                <p>计划生产部　/　改造过程</p>
+                <h2 id="decision-title">我为什么绕开<br>那二十来张表</h2>
+                <ol class="production-stages" aria-label="更新方式的三次变化">
+                  <li>人工对表<b>约每月一次</b></li>
+                  <li>替换三张源表<b>10 分钟内完成</b></li>
+                  <li>ERP API 直连<b>实时同步</b></li>
+                </ol>
+              </header>
+              <div class="field-story__steps">
+                <section>
+                  <h3>先找到数据源</h3>
+                  <p>我和副总选定了重复、费人手、已有数字记录的对表工作。调研后发现，各部门更新不同步，表格又相互引用。我决定直接从 ERP 取数。</p>
+                </section>
+                <section>
+                  <h3>2–3 天做出第一版，更新缩短到 10 分钟内</h3>
+                  <p>我用 AI 辅助搭建流程，日常汇总按固定规则运行。据部门负责人反馈，替换三张 ERP 导出表后，一人就能在 10 分钟内完成更新，通常每周更新 2–3 次。</p>
+                </section>
+                <section>
+                  <h3>接通 API，省去手动换表</h3>
+                  <p>现在，ERP 数据实时同步到钉钉 AI 表格。三个部门共用一张生产看板，管理层不用等到月底再决定先清理哪些物料。</p>
+                </section>
+              </div>
+            </section>
+            <figure class="workbench-map">
+              <figcaption>企业 AI 工作台　/　系统架构示意</figcaption>
+              <div><span>ERP 业务数据<br>DeepSeek API</span><b>工作台后端<br>用户身份与权限</b><span>业务人员<br>工作台页面</span></div>
+              <p>开发中　库存积压识别 · MCP 服务　　／　　下一步　自然语言查询 · 采购预警</p>
+            </figure>
+            <section class="trade" id="sales" aria-labelledby="sales-title">
+              <header>
+                <p>销售管理　/　回款填报与周报分发</p>
+                <h2 id="sales-title">回款催填、周报分发，交给 AI</h2>
+                <span>业务在用</span>
+              </header>
+              <p class="trade-lead">以前，销管同事要反复查名单、催业务员填表，再把周报整理好分发出去。现在，AI 接手了这部分例行工作。销管同事腾出了时间，开始支援新媒体团队发布海外视频。</p>
+              <div class="sales-board">
+                <div class="sales-path">
+                  <h3>销管每天盯的三件事</h3>
+                  <ol>
+                    <li><b>确认谁该填</b>把本期应填名单和已提交记录对照，找出还没填的人。</li>
+                    <li><b>按事项催办</b>提醒对应业务员填写预计收款、逾期金额和预计收回时间。</li>
+                    <li><b>收集和分发周报</b>按周次收集业务员的报告，整理成对应版本，发给相应的收件人。</li>
+                  </ol>
+                </div>
+                <div class="sales-play">
+                  <small>填报演示 · 虚构名单</small>
+                  <h3>勾选已提交的人，看看还要提醒谁</h3>
+                  <div class="sales-counts" aria-live="polite"></div>
+                  <fieldset><legend class="sr-only">本期已提交预计收款表的业务员</legend>
+                    <label><input type="checkbox" checked>业务员 A</label>
+                    <label><input type="checkbox">业务员 B</label>
+                    <label><input type="checkbox" checked>业务员 C</label>
+                    <label><input type="checkbox">业务员 D</label>
+                  </fieldset>
+                  <p class="sales-note" role="status"></p>
+                </div>
+              </div>
+              <details class="sales-data"><summary>数据怎么核对？查看 Excel 同步与写入校验</summary>
+                <p>两份 Excel 共用一张目标表。我把文件用途检查放在写入前，写完再读回核对总数。测试时，我故意把两份文件传反，流程在写入前就停了下来。</p>
+              </details>
+            </section>
+            <section class="trade" id="subtitles" aria-labelledby="captions-title">
+              <header>
+                <p>内容营销　/　中英字幕工作流</p>
+                <h2 id="captions-title">这次改过的译法，下次接着用</h2>
+                <span>日常使用中</span>
+              </header>
+              <p class="trade-lead">同一个产品术语，每支片子都要再改一遍。我把团队确认过的表达留给下一次翻译。现在处理熟悉的产品内容，基本不用再逐条审核或修改英文字幕。</p>
+              <div class="caption-cycle">
+                <ol class="case-route"><li>中文 SRT</li><li>AI 参考记忆翻译</li><li>核对字幕结构</li><li>原时间轴输出英文</li></ol>
+                <div><b>有新改法时</b><span>在 Excel 修订</span><span>进入候选区</span><span>确认后更新翻译记忆</span><strong>↶ 下次初译复用</strong></div>
+              </div>
+              <div class="caption-result"><span>脚本只回写译文。时间码一旦被误改，写入就会停止。</span><a href="./ai-subtitle-workflow.html">查看实现与测试 ↗</a></div>
+            </section>
+            <section id="finance" class="trade" aria-labelledby="trade-title">
+              <header>
+                <p>财务　/　出口单证审核工作台</p>
+                <h2 id="trade-title">一票出口业务，如何核对多份单据？</h2>
+                <span>V0.1 已交付 · 待历史单据验收</span>
+              </header>
+              <p class="trade-lead">我和财务把审核单位定为“一票业务”。文件传齐了，还得确认它们属于同一票。我把归档、核对、生成草稿和人工复核放在一个页面里。</p>
+              <figure class="trade-map">
+                <figcaption>出口业务单证自动化流程 <span>业务方案 · 五个环节</span></figcaption>
+                <ol>
+                  <li><b>收集原始资料</b><p>报关单、提单、费用发票、销售出库单等按票归档。</p></li>
+                  <li><b>检查资料完整性</b><p>分类后逐项对照应有清单，列出缺件，提取柜号和报关单号。</p></li>
+                  <li><b>反向生成单据</b><p>用原件信息起草形式发票（PI）和商业发票（CI）。</p></li>
+                  <li><b>二次交叉校验</b><p>将草稿与原件逐项比对，核查品名、数量、日期、项目归属及单据关联。</p></li>
+                  <li><b>财务复核归档</b><p>保留原件、草稿和审核意见，形成可检索、可追溯的单票档案。</p></li>
+                </ol>
+                <div class="trade-scope">
+                  <p><b>首版实现</b>用文本提取和规则匹配检查缺件及编号错配，生成 PI / CI 草稿，财务可留审核意见。</p>
+                  <p><b>扩展设计</b>计划用 AI 辅助检查资料、反向生成退税销售出库单、采购订单和采购入库单，并支持多字段复核和档案检索。</p>
+                </div>
+              </figure>
+              <section class="trade-demo" aria-labelledby="demo-title">
+                <header>
+                  <small>审核逻辑示意 · 虚构数据</small>
+                  <h3 id="demo-title">柜号相同，就能归到同一票吗？</h3>
+                  <div role="group" aria-label="切换单据样例">
+                    <button type="button" data-sample="match" aria-pressed="false">编号一致</button>
+                    <button type="button" data-sample="conflict" aria-pressed="true">同柜错单</button>
+                    <button type="button" data-sample="missing" aria-pressed="false">缺少原件</button>
+                  </div>
+                </header>
+                <div class="trade-check" aria-live="polite" aria-atomic="true">
+                  <table aria-label="核对两份材料的关联编号">
+                    <thead><tr><th>核对项</th><th>本票记录</th><th>待归档资料</th></tr></thead>
+                    <tbody>
+                      <tr><th>柜号</th><td>BOX-018</td><td data-value="box">BOX-018</td></tr>
+                      <tr><th>报关单号</th><td>DEC-042</td><td data-value="number">DEC-047</td></tr>
+                    </tbody>
+                  </table>
+                  <p data-verdict></p>
+                </div>
+              </section>
+            </section>
+            <section class="field-cases" aria-labelledby="cases-title">
+              <header>
+                <p>跨部门项目　/　工作流程</p>
+                <h2 id="cases-title">其他业务现场</h2>
+              </header>
+              <div>
+                <details open>
+                  <summary><span>营销工具</span><strong>找视频、换封面、做海报</strong><small>已制作</small></summary>
+                  <ul class="tool-routes">
+                    <li><b>客户要看产品片</b>给开源下载工具加上图形界面，方便业务员自己查找、保存视频。</li>
+                    <li><b>国内版转海外版</b>批量在视频前五帧加入静态封面，省去逐条在剪辑软件里处理的步骤。</li>
+                    <li><b>制作战绩海报</b>把排版做成网页模板，业务同事填写内容即可生成海报。</li>
+                  </ul>
+                </details>
+                <details>
+                  <summary><span>人事</span><strong>社保异动核对</strong><small>模拟数据验证</small></summary>
+                  <ol class="case-route"><li>拆解生效规则</li><li>生成月度计划</li><li>对比在册名单</li></ol>
+                  <p>入职、转正和离职的日期未必就是增减员生效日。我把不同生效条件和特殊约定分开处理，用模拟数据按月比对计划与在册记录。</p>
+                  <p>下一步将差异分成待增、待减、待核查三类，交给人事逐人确认。</p>
+                </details>
+                <details>
+                  <summary><span>计划 × 采购</span><strong>排程变了，哪些物料要改期？</strong><small>需求调研</small></summary>
+                  <ol class="case-route"><li>对比两版排程</li><li>匹配未交订单</li><li>采购确认改期</li></ol>
+                  <p>我和计划、采购负责人梳理了排程变更后的决策。计划部门确认版本，采购需要知道哪些物料应提前、推迟或暂停送货。</p>
+                  <p>首轮方案是用一次历史变更回放，给每条建议附上对应的排程和订单，再与当时的人工决定比较，找出误报和遗漏。</p>
+                  <ul class="tool-routes">
+                    <li><b>需求日期提前</b>比对原交期，列出可能赶不上生产的物料。</li>
+                    <li><b>排程推迟</b>标出可能提前到货的订单，由采购判断是否改期。</li>
+                    <li><b>排程取消</b>单列关联未交订单，由采购判断是否暂停送货。</li>
+                  </ul>
+                </details>
+              </div>
+            </section>
+          </template>
+
+          <section class="lab-pipeline" aria-label="跨部门工作记录">
             <h2 id="pipeline-title">正在推进</h2>
             <div class="lab-pipeline__work">
               <article class="lab-pipeline__item">

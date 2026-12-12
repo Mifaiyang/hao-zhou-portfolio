@@ -24,3 +24,7 @@ python3 -m http.server 4173
 - 每完成一轮可查看的网站更新，提交一次 Git 备份。
 - 提交信息使用中文，简要写明本轮修改内容，不把未确认版本标为“最终版”。
 - 网站使用的压缩素材可以纳入版本；原始大视频统一放入 `素材原片/`，不提交到 Git。
+
+## 正式发布（2026-12-13 起）
+
+默认仅更新 [zhouh.cn](https://zhouh.cn/)，使用 EdgeOne 项目 `zhouh-portfolio` 的境外生产环境。发布源码保存到 Git 的 `production/zhouh-cn` 分支。旧腾讯云站和 GitHub Pages 保持现状，勿将发布提交推到会触发 Pages 的 `main`。仅在用户另有明确指定时改变范围。
