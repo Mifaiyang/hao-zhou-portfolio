@@ -20,25 +20,86 @@ def emit(data, suffix):
     (bundle / name).write_bytes(data)
     return name
 
+def minify_css(css):
+    assert '\x00' not in css
+    literals = []
+    def keep(match):
+        text = match.group(0)
+        if text.startswith('/*'):
+            return ' '
+        idx = len(literals)
+        literals.append(text)
+        return f'\x00L{idx}\x00'
+    pattern = re.compile(
+        r'/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|url\(\s*[^)"\'\s]+\s*\)'
+    )
+    css = pattern.sub(keep, css)
+    css = re.sub(r'\s+', ' ', css)
+    css = re.sub(r'\s*([{};,])\s*', r'\1', css)
+    css = re.sub(r':\s+', ':', css)
+    css = re.sub(r'\s*([>~])\s*', r'\1', css)
+    css = re.sub(r'\(\s+', '(', css)
+    css = re.sub(r'\s+\)', ')', css)
+    css = css.replace(';}', '}')
+    css = re.sub(r'\x00L(\d+)\x00', lambda m: literals[int(m.group(1))], css)
+    return css.strip()
+
+def rebase_css(css, source, url_prefix):
+    def rebase(match):
+        target = (source.parent / match[1]).resolve().relative_to(root)
+        return 'url("' + url_prefix + target.as_posix() + '")'
+    return re.sub(r"""url\(["']?(?!data:)([.\w/-]+)["']?\)""", rebase, css)
+
+def is_desktop_font_sheet(media, css):
+    if not media or 'min-width' not in media:
+        return False
+    stripped = re.sub(r'/\*[\s\S]*?\*/', '', css).strip()
+    # Only defer sheets consisting solely of @font-face rules so layout CSS never flashes.
+    without_fontface = re.sub(r'@font-face\s*\{[^{}]*\}', '', stripped).strip()
+    return '@font-face' in stripped and not without_fontface
+
+def desktop_font_loader(href, media):
+    return (
+        f'<script>(m=>{{const f=()=>{{if(!m.matches)return false;'
+        f'const l=document.createElement("link");l.rel="stylesheet";'
+        f'l.media={media!r};l.href={href!r};document.head.append(l);return true}};'
+        f'if(!f()){{const c=()=>{{if(f())m.removeEventListener?'
+        f'm.removeEventListener("change",c):m.removeListener(c)}};'
+        f'm.addEventListener?m.addEventListener("change",c):m.addListener(c)}}'
+        f'}})(matchMedia({media!r}))</script>'
+        f'<noscript><link rel="stylesheet" href="{href}" media="{media}"></noscript>'
+    )
+
 def build(page):
     prefix = "./" if page.parent == root else "../"
     html = page.read_text()
     styles = re.compile(r'<link rel="stylesheet" href="([^"?]+)(?:\?[^"]+)?"(?: media="([^"]+)")?\s*/?>')
     parts = []
+    font_bundles = {}
     for path, media in styles.findall(html):
         source = (page.parent / path).resolve()
-        css = source.read_text()
-        def rebase(match):
-            target = (source.parent / match[1]).resolve().relative_to(root)
-            return 'url("' + prefix + target.as_posix() + '")'
-        css = re.sub(r"""url\(["']?(?!data:)([.\w/-]+)["']?\)""", rebase, css)
+        raw_css = source.read_text()
+        if is_desktop_font_sheet(media, raw_css):
+            font_css = minify_css(rebase_css(raw_css, source, '../'))
+            font_bundles[(path, media)] = emit(font_css.encode(), '.css')
+            continue
+        css = rebase_css(raw_css, source, prefix)
         parts.append('@media ' + media + ' {\n' + css + '\n}' if media else css)
     assert len(parts) >= 6, page
     # A cold visit should paint without a second round trip for styles.
-    css = '\n'.join(parts)
+    css = minify_css('\n'.join(parts))
     assert '</style' not in css.lower()
-    html = styles.sub('<!-- bundle -->', html, count=1)
-    html = styles.sub('', html).replace('<!-- bundle -->', '<style>' + css + '</style>')
+    inlined = False
+    def replace_style(match):
+        nonlocal inlined
+        key = (match.group(1), match.group(2) or '')
+        if key in font_bundles:
+            return desktop_font_loader(prefix + 'bundles/' + font_bundles[key], key[1])
+        if not inlined:
+            inlined = True
+            return '<style>' + css + '</style>'
+        return ''
+    html = styles.sub(replace_style, html)
 
     def script(match):
         path = (page.parent / match[1]).resolve()

@@ -218,7 +218,7 @@
 .workbench-map div {display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:16px;margin:24px 0;text-align:center}
 .workbench-map div > * {background:#2b314f;padding:20px;line-height:1.65}
 .workbench-map div b {background:var(--acid);color:var(--ink)}
-.workbench-map div::before,.workbench-map div::after {content:'↔';font-size:24px}
+.workbench-map div::before,.workbench-map div::after {content:'↔︎';font-size:24px}
 .workbench-map div::before {grid-column:2;grid-row:1}
 .workbench-map div::after {grid-column:4;grid-row:1}
 .workbench-map p {color:#d7daee;margin:0;font-size:14px}
@@ -272,7 +272,7 @@
   .trade-check :is(th,td) {padding:8px 3px;overflow-wrap:anywhere;font-size:12px}
   .workbench-map div {grid-template-columns:1fr;gap:4px}
   .workbench-map div > * {padding:12px}
-  .workbench-map div::before,.workbench-map div::after {content:'↕';grid-column:1;grid-row:2}
+  .workbench-map div::before,.workbench-map div::after {content:'↕︎';grid-column:1;grid-row:2}
   .workbench-map div::after {grid-row:4}
   .caption-cycle li {padding:12px}
   .tool-routes li {grid-template-columns:1fr;gap:6px}

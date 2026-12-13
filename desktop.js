@@ -59,8 +59,8 @@
       preview.href = destination.href;
       preview.dataset.case = key;
       preview.innerHTML = item.image
-        ? `<img loading="lazy" alt="" src="./assets/${item.image}"><span>${item.label} ↗</span>`
-        : `<span>${item.label}</span><strong>${key==='ai'?'实时同步':'300 万+'}</strong><span>${key==='ai'?'查看生产看板案例':'项目话题播放'} ↗</span>`;
+        ? `<img loading="lazy" alt="" src="./assets/${item.image}"><span>${item.label} ↗︎</span>`
+        : `<span>${item.label}</span><strong>${key==='ai'?'实时同步':'300 万+'}</strong><span>${key==='ai'?'查看生产看板案例':'项目话题播放'} ↗︎</span>`;
     }
     function play() {
       const video = profiles[active].video;
@@ -98,7 +98,7 @@
       $('.hero-intro').textContent = selected.intro;
       $('.byline').textContent = '周灏　 /　 ' + selected.name;
       const action = {ai:'看企业 AI 工作台',film:'看 B2B 短片',content:'看品牌内容',product:'看传输演示',growth:'看镜花缘案例'};
-      $('.hero-actions').innerHTML = `<a class="button direct" href="./${selected.href}">${action[focus]} <span>↗</span></a><a class="button button-ghost" href="#work">全部案例 ↓</a>`;
+      $('.hero-actions').innerHTML = `<a class="button direct" href="./${selected.href}">${action[focus]} <span>↗︎</span></a><a class="button button-ghost" href="#work">全部案例 ↓</a>`;
       const metrics = {
         ai:['3 个部门','共享实时生产看板'], content:['约 200 条','公司相关视频累计询盘'],
         product:['275 次','Sony 教程收藏'], growth:['300 万+','镜花缘话题播放量'],
