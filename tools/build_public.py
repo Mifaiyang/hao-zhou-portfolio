@@ -3,6 +3,7 @@ import hashlib
 import re
 import shutil
 import sys
+import subprocess
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
@@ -52,3 +53,27 @@ build(root / 'index.html')
 for directory in ('about', 'projects', 'lab'):
     for page in (root / directory).glob('*.html'):
         build(page)
+
+# Old HTML could be retained for a year. Keep its original static paths,
+# independent of edits to the current sources. Never publish studies or tools.
+def historical(revision, path):
+    return subprocess.check_output(['git', 'show', revision + ':' + path], cwd=root)
+
+early = '01cd289874ca9c8d22f61795d5e485085277d5fb'
+last = 'cb92c6ef118c271ed529cb19165b3ab9899baabb'
+inline = 'a3f7fccec65dbeff8472b871ea28d8fe6d0afc3b'
+paths = subprocess.check_output(
+    ['git', 'ls-tree', '-r', '--name-only', last], cwd=root, text=True)
+for path in paths.splitlines():
+    if not re.fullmatch(r'(?:(?:about|lab|projects)/)?[\w.-]+\.(?:js|css)', path):
+        continue
+    data = historical(last, path)
+    if path.endswith('.js'):
+        emit(historical(inline, path), '.js')
+        previous = historical(early, path)
+        if previous != data:
+            # Both generations used the same URLs. Only the later HTML
+            # includes compact.css, including when viewed on a desktop.
+            data = (b"""if (document.querySelector('link[href*="compact.css"]')) {\n"""
+                    + data + b'\n} else {\n' + previous + b'\n}\n')
+    (out / path).write_bytes(data)

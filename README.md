@@ -30,3 +30,5 @@ python3 -m http.server 4173
 默认仅更新 [zhouh.cn](https://zhouh.cn/)，使用 EdgeOne 项目 `zhouh-portfolio` 的境外生产环境。发布源码保存到 Git 的 `production/zhouh-cn` 分支。旧腾讯云站和 GitHub Pages 保持现状，勿将发布提交推到会触发 Pages 的 `main`。仅在用户另有明确指定时改变范围。
 
 在 site 目录执行 `python3 tools/build_public.py ../output/release-$(git rev-parse --short HEAD)` 生成独立发布目录（需使用新目录）。预览和部署使用该目录，保留 edgeone.json。每页的样式按原顺序合并并内联，JS 文件名包含内容摘要。手机端优先使用本机字体，桌面端加载 MiSans 原始切片。
+
+兼容旧缓存的构建需要完整 Git 历史。构建脚本从历史发布提交恢复旧 CSS、JS 路径及首个内联版的脚本，线上只部署新生成的目录。
