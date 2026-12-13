@@ -8,3 +8,10 @@
 - License: SIL Open Font License 1.1, retained locally as `OFL-1.1.txt`
 
 These files are retained for the earlier oblique design. The main site now uses upright system fonts and no longer preloads this subset.
+
+## Current pairing
+
+Chinese text uses Xiaomi MiSans VF 4.009 (misans@5.0.0, lib/Normal). WOFF2 slices are unchanged. The unicode ranges in misans/fonts.css select the characters used on these pages. New characters outside the ranges fall back to system fonts.
+https://hyperos.mi.com/font/faq
+
+Latin text and digits use Space Grotesk Variable from @fontsource-variable/space-grotesk (Latin wght, OFL, see space-grotesk-LICENSE.txt).

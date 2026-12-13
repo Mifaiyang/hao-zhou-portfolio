@@ -105,7 +105,7 @@
         film:['10 条','上海 CIFF 展会内容产出']
       };
       const keys = [...new Set([focus,'ai','content','product','growth'])].slice(0,4);
-      $('.hero-proof').innerHTML = keys.map(key=>`<div><strong>${metrics[key][0]}</strong><small>${metrics[key][1]}</small></div>`).join('');
+      $('.hero-proof').innerHTML = keys.map(key=>`<div><strong>${metrics[key][0].replace(/\d+/, '<span>$&</span>')}</strong><small>${metrics[key][1]}</small></div>`).join('');
     }
     document.querySelectorAll('a[href]:not(#signal-preview)').forEach(link => {
       const url = new URL(link.href);

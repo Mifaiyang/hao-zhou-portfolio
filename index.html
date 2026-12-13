@@ -13,20 +13,22 @@
     <title>周灏｜内容 × 影像 × AI</title>
     <link rel="canonical" href="./">
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./shared.css?v=20261213-6">
+    <link rel="preload" href="./assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./assets/fonts/misans/fonts.css?v=1">
+    <link rel="stylesheet" href="./shared.css?v=20261213-7">
     <link rel="stylesheet" href="./styles.css?v=20261213-5">
     <link rel="stylesheet" href="./mobile.css?v=20261130-1">
     <script src="./mobile.js?v=20260811-3" defer=""></script>
     <script src="./analytics.js?v=20260812-2" defer=""></script>
     <link rel="stylesheet" href="./desktop.css?v=20261213-5">
-    <link rel="preload" as="script" href="./desktop.js?v=20261213-5">
+    <link rel="preload" as="script" href="./desktop.js?v=20261213-7">
     <link rel="expect" href="#layout-ready" blocking="render" media="not all">
     <script>
       if (new URLSearchParams(location.search).has('focus')) {
         document.querySelector('link[rel="expect"]').media = 'all';
       }
     </script>
-    <link rel="stylesheet" href="./typography.css?v=20261213-6">
+    <link rel="stylesheet" href="./typography.css?v=20261213-7">
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -56,7 +58,7 @@
             <span class="display-line">从现场出发</span>
             <span class="display-line">把想法做出来</span>
           </h1>
-          <p class="hero-intro reveal">我从拍摄和内容运营走进业务现场，现在也在为不同部门搭建 AI 工作流。从发现问题、验证方案，到让它真正被人用起来。</p>
+          <p class="hero-intro reveal">我从拍摄和内容运营走进业务现场，现在也在为不同部门搭建 AI 工作流。从<span class="phrase">发现问题</span>、验证方案，到让它真正被人用起来。</p>
           <div class="hero-actions reveal"><a class="button direct" href="./lab/index.html">看企业 AI 工作台 <span>↗</span></a><a class="button button-ghost" href="#work">全部案例 ↓</a></div>
         </div>
 
@@ -68,7 +70,7 @@
           <div class="signal-caption"><span>选择方向预览</span><span>点击圆心查看案例 ↗</span></div>
         </div>
 
-        <div class="hero-proof reveal" aria-label="职业成果概览"><div><strong>3 个部门</strong><small>共享实时生产看板</small></div><div><strong>约 200 条</strong><small>公司相关视频累计询盘</small></div><div><strong>275 次</strong><small>Sony 教程收藏</small></div><div><strong>300 万+</strong><small>镜花缘话题播放量</small></div></div>
+        <div class="hero-proof reveal" aria-label="职业成果概览"><div><strong><span>3</span> 个部门</strong><small>共享实时生产看板</small></div><div><strong>约 <span>200</span> 条</strong><small>公司相关视频累计询盘</small></div><div><strong><span>275</span> 次</strong><small>Sony 教程收藏</small></div><div><strong><span>300</span> 万+</strong><small>镜花缘话题播放量</small></div></div>
       </section>
 
       <section class="paths" id="paths" aria-label="我在做的四件事">
@@ -258,9 +260,10 @@
     <footer>
       <span>周灏 · 广州</span>
       <span>CONTENT / FILM / AI / PRODUCT</span>
+      <span>MiSans　×　Space Grotesk</span>
       <span>© <span data-year=""></span></span>
     </footer>
-    <script src="./desktop.js?v=20261213-5"></script>
+    <script src="./desktop.js?v=20261213-7"></script>
     <span hidden id="layout-ready"></span>
     <script src="./script.js?v=20261213-5"></script>
 

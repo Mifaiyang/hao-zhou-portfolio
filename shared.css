@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("./assets/fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+  unicode-range: U+0020-007E, U+00A0-00FF;
+}
+
 :root {
   --ink: #11172d;
   --ink-soft: #202944;
@@ -8,9 +16,9 @@
   --paper: #f7f8fc;
   --white: #ffffff;
   --line: rgba(17, 23, 45, 0.15);
-  --font-display: "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  --font-body: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
-  --font-instrument: "SFMono-Regular", "SF Mono", Consolas, monospace;
+  --font-body: "Space Grotesk", "MiSans", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-display: var(--font-body);
+  --font-instrument: var(--font-body);
   --display: var(--font-display);
   --body: var(--font-body);
   --instrument: var(--font-instrument);

@@ -37,7 +37,10 @@ body :is(.project h3, .project-ledger .project-entry h2, .b2b-piece h3,
   font-weight: 600;
 }
 body .contact h2 { font-size: clamp(40px, 4.4vw, 66px); font-weight: 600; }
-body .hero-proof strong { font-size: clamp(26px, 2.4vw, 36px); font-weight: 600; }
+body .hero-proof strong { font-size: clamp(15px, 1.3vw, 20px); font-weight: 500; letter-spacing: 0; }
+.hero-proof strong span { font-size: clamp(28px, 2.65vw, 40px); font-weight: 600; letter-spacing: -.025em; }
+:is(.desktop-nav,.chapter-nav,.project-nav-links,.hero-actions) a { font-weight: 500; }
+button, input, select, textarea { font-family: var(--font-body); }
 body .production-art strong { font-size: 7.3cqw; font-weight: 600; }
 body .lab-production__metric { font-weight: 600; letter-spacing: -.02em; }
 body .lab-production__metric--days, body .lab-production__metric--minutes {
@@ -90,3 +93,4 @@ body :is(.hero-intro, .chapter-lead, .project-note, .piece-note, .project-copy p
   .projects-page .section-note { margin-bottom: 26px; }
   .project-ledger .production-art { margin-top: 12px; }
 }
+.hero-intro .phrase { white-space: nowrap; }
