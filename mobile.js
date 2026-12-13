@@ -114,7 +114,6 @@ document.addEventListener('DOMContentLoaded', () => {
       poster.alt = '';
       button.prepend(poster);
     }
-    if (options.caption) button.append(make('small', '', options.caption));
     const parts = options.parts || [panel];
     const keys = parts.map((part, i) => {
       if (!part.id) part.id = 'mobile-panel-' + folds.length + '-' + i;
@@ -133,7 +132,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     button.onclick = () => setOpen(button.getAttribute('aria-expanded') !== 'true');
     if (options.poster) {
-      const end = make('button','chapter-end','收起本组 ↑');
+      const end = make('button','chapter-end','收起');
+      end.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path d="M8 14V2M3 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>');
       end.type = 'button';
       end.onclick = () => {
         setOpen(false);
@@ -182,15 +182,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function compactFilms() {
     const chapters = [
-      ['.b2b-selection', '产品影像', '2 条短片 · 导演手稿', 'light-shadow-poster.jpg'],
-      ['.b2b-recent--official', '产品与工厂', '4 条短片', 'recent/breathe.jpg'],
-      ['.ciff-exhibition', '上海 CIFF', '现场记录 · 7 张封面', 'ciff-shanghai/flash.webp'],
-      ['.concept-series', 'AI 创意', '4 条短片', 'mars-landscape.webp'],
-      ['.founder-series', '创始人 IP', '4 条人物短片', 'founder-cover-intro.jpg']
+      ['.b2b-selection', '产品影像', 'light-shadow-poster.jpg'],
+      ['.b2b-recent--official', '产品与工厂', 'recent/breathe.jpg'],
+      ['.ciff-exhibition', '上海 CIFF', 'ciff-shanghai/flash.webp'],
+      ['.concept-series', 'AI 创意', 'mars-landscape.webp'],
+      ['.founder-series', '创始人 IP', 'founder-cover-intro.jpg']
     ];
-    for (const [selector, label, caption, poster] of chapters) {
+    for (const [selector, label, poster] of chapters) {
       const panel = document.querySelector(selector);
-      if (panel) fold(panel, label, { caption, poster });
+      if (panel) fold(panel, label, { poster });
     }
   }
 
