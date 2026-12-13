@@ -11,7 +11,7 @@ These files are retained for the earlier oblique design. The main site now uses 
 
 ## Current pairing
 
-Chinese text uses Xiaomi MiSans VF 4.009 (misans@5.0.0, lib/Normal). WOFF2 slices are unchanged. The unicode ranges in misans/fonts.css select the characters used on these pages. New characters outside the ranges fall back to system fonts.
+Chinese text and inline Latin words use Xiaomi MiSans VF 4.009 (misans@5.0.0, lib/Normal). WOFF2 slices are unchanged. The unicode ranges in misans/fonts.css select the characters used on these pages. New characters outside the ranges fall back to system fonts.
 https://hyperos.mi.com/font/faq
 
-Latin text and digits use Space Grotesk Variable from @fontsource-variable/space-grotesk (Latin wght, OFL, see space-grotesk-LICENSE.txt).
+The wordmark and standalone display numbers use Space Grotesk Variable from @fontsource-variable/space-grotesk (Latin wght, OFL, see space-grotesk-LICENSE.txt).
