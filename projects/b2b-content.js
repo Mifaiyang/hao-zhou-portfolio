@@ -70,18 +70,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// Desktop presentation controls. Keep the narrow layout and original media intact.
+// Shared film controls. Layout changes at the CSS breakpoint only.
 (() => {
-  const desktop = matchMedia('(min-width:901px)');
   const find = selector => document.querySelector(selector);
-  const restore = [];
-  function relocate(node, destination, first = false) {
-    const marker = document.createComment('original position');
-    node.before(marker);
-    restore.push(()=>marker.replaceWith(node));
-    if (first) destination.prepend(node);
-    else destination.append(node);
-  }
   function setupReel() {
     const section=find('.b2b-recent--official');
     const heading=find('#recent-product-factory');
@@ -98,12 +89,8 @@ document.addEventListener("DOMContentLoaded", () => {
     heading.id='reel-heading';
     section.setAttribute('aria-labelledby',heading.id);
     reel.id='recent-product-factory';
-    restore.push(()=>{
-      reel.remove();
-      heading.id='recent-product-factory';
-      section.setAttribute('aria-labelledby',heading.id);
-    });
-    relocate(heading,reel.querySelector('.reel-meta'),true);
+
+    reel.querySelector('.reel-meta').prepend(heading);
     const shots=['p7-room.webp','factory-aerial.webp','breathe.jpg','e1.png'];
     const labels=['P7 桌搭','肇庆工厂','松弛感','E1 开箱'];
     const times=['00:15','00:21','00:13','00:27'];
@@ -125,19 +112,10 @@ document.addEventListener("DOMContentLoaded", () => {
       video.addEventListener('play',updateLabel);
       video.addEventListener('pause',updateLabel);
       reel.querySelector('.reel-covers').append(button);
-      const poster=video.poster;
       video.poster=button.firstChild.src;
-      relocate(video,reel.firstElementChild);
+      reel.firstElementChild.append(video);
       const cue=()=>{show(i,false);video.focus({preventScroll:true})};
       article.addEventListener('cue-film',cue);
-      restore.push(()=>{
-        article.removeEventListener('cue-film',cue);
-        video.removeEventListener('play',updateLabel);
-        video.removeEventListener('pause',updateLabel);
-        video.pause();
-        video.hidden=false;
-        video.poster=poster;
-      });
       return {title,note,video,button};
     });
     function show(i,play){
@@ -235,7 +213,6 @@ document.addEventListener("DOMContentLoaded", () => {
       card.append(button);
       return button;
     });
-    restore.push(()=>{menu.remove();trigger.onclick=null;actions.onclick=null;tiles.forEach(t=>t.remove())});
   }
   function addCues(selector, points) {
     const panel=find(selector);
@@ -255,24 +232,14 @@ document.addEventListener("DOMContentLoaded", () => {
       row.append(cue);
     }
     panel.querySelector('.piece-role').after(row);
-    restore.push(()=>row.remove());
   }
   function layout() {
-    while (restore.length) restore.pop()();
-    if (!desktop.matches) return;
     const visibility = new IntersectionObserver(entries=>{
       for (const entry of entries) {
         if (!entry.isIntersecting && !entry.target.paused && document.pictureInPictureElement !== entry.target) entry.target.pause();
       }
     });
-    restore.push(()=>visibility.disconnect());
     document.querySelectorAll('.project-page video').forEach(v=>visibility.observe(v));
-    for (const [card, alt] of [['light', '光线扫过黑色椅背网布'], ['factory', '上海 CIFF 展会与陆家嘴天际线']]) {
-      const image = find('.hero-card--' + card + ' img');
-      const original = image.alt;
-      image.alt = alt;
-      restore.push(() => { image.alt = original; });
-    }
     setupReel();
     setupPicker();
     addCues('#storyboard',[[6,'五星脚'],[10,'面料触感'],[15,'底部结构']]);
@@ -280,11 +247,9 @@ document.addEventListener("DOMContentLoaded", () => {
     addCues('.starship-feature',[[3,'发射塔'],[6,'发射'],[18,'火星地表']]);
 
     const red = find('#storyboard video');
-    const redPoster = red.poster;
     red.poster = '../assets/b2b/red-studio.webp';
-    restore.push(()=>{red.poster=redPoster});
     const board = find('.process-proof');
-    relocate(board,find('#storyboard .b2b-piece-copy'));
+    find('#storyboard .b2b-piece-copy').append(board);
     const sheet = board.querySelector('img');
     const caption = board.querySelector('figcaption');
     const zoom = document.createElement('button');
@@ -304,22 +269,16 @@ document.addEventListener("DOMContentLoaded", () => {
       dialog.showModal();
     };
     caption.onclick=()=>zoom.click();
-    restore.push(()=>{caption.onclick=null});
     dialog.onclick=event=>{
       if(event.target===dialog || event.target.tagName==='BUTTON')dialog.close();
       else dialog.classList.toggle('full-size');
     };
     dialog.onclose=()=>dialog.classList.remove('full-size');
-    restore.push(()=>{zoom.replaceWith(sheet);dialog.remove()});
 
     const heroMars = find('.starship-video video');
-    const originalMars = heroMars.poster;
     heroMars.poster='../assets/b2b/mars-landscape.webp';
-    restore.push(()=>{heroMars.poster=originalMars});
     const mars = find('.starship-feature');
-    relocate(mars,find('.concept-series'));
     find('.concept-heading').after(mars);
   }
-  desktop.addEventListener('change',layout);
   layout();
 })();

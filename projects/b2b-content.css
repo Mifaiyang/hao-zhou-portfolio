@@ -926,9 +926,12 @@
   .hero-card figcaption {font:650 12px var(--body);bottom:10px;right:10px;letter-spacing:0}
   .hero-card--light figcaption {left:10px;right:auto}
   .hero-card--factory figcaption {top:10px;bottom:auto}
+}
   .hero-card button {position:absolute;inset:0;cursor:pointer;background:transparent;border:none}
+@media (min-width:901px) {
   .hero-card:is(:hover,:focus-within) {z-index:4;transform:translateY(-6px) rotate(0deg);box-shadow:0 30px 56px -14px #16174066}
   .hero-card button:focus-visible {outline-offset:-5px}
+}
   .hero-stack-note {left:2%;bottom:10%;font-size:clamp(10px,.86vw,13px)}
   .cover-actions {display:flex;align-items:center;gap:26px;font-weight:650;font-size:15px}
   .cover-actions button,.choose-film {cursor:pointer;font:inherit;color:var(--ink);border:0;border-radius:32px;background:var(--acid);padding:15px 24px}
@@ -936,11 +939,13 @@
   .choose-film::before {content:'☰';margin-right:8px}
   .cover-actions a {border-bottom:1px solid}
   .cover-actions button:hover,.choose-film:hover {background:var(--ink);color:white}
+@media (min-width:901px) {
   .b2b-page-index {counter-reset:chapters;gap:26px}
   .b2b-page-index a {height:78px;padding:0;justify-content:start;font-size:16px}
   .b2b-page-index a::before {counter-increment:chapters;content:counter(chapters,decimal-leading-zero);color:#665f99;font:700 14px var(--instrument);margin-right:5px}
   .b2b-page-index a span {margin-left:auto}
   .b2b-page-index a:hover {background:transparent;color:#665f99}
+}
   .b2b-case:has(.film-index[open]) {overflow:hidden}
   .film-index {background:var(--paper);border:0;border-radius:22px;width:min(960px,92vw);max-height:89svh;padding:28px 40px 36px;color:var(--ink)}
   .film-index::backdrop {background:#11172dcc;backdrop-filter:blur(8px)}
@@ -959,6 +964,7 @@
     .film-columns h3 {margin-top:16px}
     .film-columns button {padding-block:9px}
   }
+@media (min-width:901px) {
   @media(prefers-reduced-motion:reduce) {
     .hero-card,.founder-cover {transition:none}
     .hero-card--light:is(:hover,:focus-within) {transform:rotate(-7deg)}
@@ -988,6 +994,7 @@
   .b2b-piece--light .b2b-piece-copy {justify-self:center}
   .process-proof {margin:0;display:block}
   .process-proof img {box-shadow:none}
+}
   .board-zoom {display:block;padding:0;width:100%;border:none;background:transparent;cursor:zoom-in}
   .process-proof figcaption {margin-top:12px;font-size:14px}
   .board-dialog {border:0;max-width:94vw;max-height:90svh;padding:0;overscroll-behavior:contain;background:#fff}
@@ -996,6 +1003,7 @@
   .board-dialog.full-size img {max-width:none;max-height:none;cursor:zoom-out}
   .board-dialog button {position:fixed;top:14px;right:18px;width:44px;height:44px;font:30px/1 var(--body);border-radius:50%;background:var(--acid);border:none;cursor:pointer}
   .b2b-case:has(.board-dialog[open]) {overflow:hidden}
+@media (min-width:901px) {
   .b2b-piece--light .b2b-video-frame,.poses-feature .b2b-video-frame {width:min(100%,47svh);border-radius:6px;box-shadow:none}
   .b2b-recent--official {padding-block:60px 12px}
   .b2b-recent > h3 {font-size:clamp(40px,4.4vw,66px);margin-bottom:40px}
@@ -1029,15 +1037,12 @@
   .case-footer-actions {padding-block:48px}
 }
 
-@media (min-width:901px) {
   .film-cues {display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:16px}
   .film-cues button {cursor:pointer;border:0;border-bottom:1px solid currentColor;background:none;padding:4px 0;font:600 13px/1.5 var(--body);font-variant-numeric:tabular-nums;color:#53488d}
   .starship-copy .film-cues button {color:#d3cafb}
   .film-cues button:is(:hover,:focus-visible) {background:var(--acid);color:#171526}
-}
 
 #pair {display:none}
-@media (min-width:901px) {
   .hero-card--factory figcaption {top:auto;bottom:10px}
   .b2b-recent--official:has(.product-reel) > .b2b-recent-grid {display:none}
   .product-reel {
@@ -1064,4 +1069,23 @@
     .reel-covers img {transition:transform .22s ease}
     .reel-covers button:hover img {transform:translateY(-5px)}
   }
+
+@media (max-width:900px) {
+  .b2b-case-hero h1 span+span {color:#554d91}
+  .cover-actions {gap:16px;flex-wrap:wrap;margin-top:20px;font-size:14px}
+  .cover-actions button {padding:13px 18px}
+  .film-index {width:92vw;max-height:85svh;padding:20px;overflow:auto}
+  .film-index h2 {font-size:32px}
+  .film-columns {grid-template-columns:minmax(0,1fr);gap:0}
+  .film-columns button {font-size:14px;min-height:44px;gap:12px;text-align:left}
+  .film-cues button {min-height:40px}
+  .product-reel {grid-template-columns:minmax(0,1fr);gap:24px;scroll-margin-top:76px}
+  .reel-screen {width:min(86%,32svh,330px)}
+  .reel-copy {max-width:none}
+  .reel-copy h4 {font-size:30px;margin:12px 0}
+  .reel-copy p {font-size:15px;min-height:0}
+  .reel-covers {gap:10px;margin-top:18px}
+  .reel-covers button {font-size:12px}
+  .hero-stack-note {bottom:0;left:0;font-size:10px}
+  .hero-card figcaption {font-size:10px;letter-spacing:0}
 }

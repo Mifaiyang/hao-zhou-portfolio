@@ -19,28 +19,27 @@
     <link rel="stylesheet" href="../mobile.css?v=20261130-1">
     <script src="../mobile.js?v=20260811-3" defer=""></script>
     <script src="../analytics.js?v=20260812-2" defer=""></script>
-    <link rel="preload" as="script" href="../desktop.js?v=20261213-3">
-    <link rel="expect" href="#layout-ready" blocking="render" media="(max-width: 900px)">
+    <link rel="preload" as="script" href="../desktop.js?v=20261213-5">
   </head>
   <body>
     <a class="skip-link" href="#content">跳到内容</a>
     <main class="project-page lab-case subtitle-case">
       <nav class="project-nav" aria-label="主导航">
         <a class="project-brand" href="../index.html"><img class="project-brand__mark" src="../assets/signal-mark.svg" alt="" aria-hidden="true">ZHOU HAO</a>
-        <span class="project-nav-links"><a href="../index.html">主页</a><a href="../projects/index.html">项目</a><a href="./index.html" aria-current="page">AI 与工作流<template data-mobile>AI 实验室</template></a><a href="../about/index.html">关于我</a></span>
+        <span class="project-nav-links"><a href="../index.html">主页</a><a href="../projects/index.html">项目</a><a href="./index.html" aria-current="page">AI 与工作流</a><a href="../about/index.html">关于我</a></span>
         <div class="resume-contact"><button class="project-resume" type="button" aria-label="联系我，悬停查看微信二维码">联系我</button><div class="resume-contact__popover"><img src="../assets/wechat-qr.png" alt="微信二维码，扫码添加微信"><p>微信联系我<br>扫码添加微信</p></div></div>
       </nav>
 
       <section class="project-hero" id="content">
         <div>
           <p class="kicker">AI × 内容生产</p>
-          <h1 class="display-lines">改过的译法<br>下一条片子接着用<template data-mobile><span class="display-line">翻译完</span><span class="display-line">为什么还要重打时间轴</span></template></h1>
-          <p class="project-note">AI 会参考团队确认过的表达。现在处理熟悉的产品片，基本不用再逐条审改英文字幕，剪辑也能沿用原时间轴。<template data-mobile>我把中文 SRT 设成三方接口。AI 负责初译，业务负责判断，系统负责校验和回写。</template></p>
+          <h1 class="display-lines">改过的译法<br>下一条片子接着用</h1>
+          <p class="project-note">AI 会参考团队确认过的表达。现在处理熟悉的产品片，基本不用再逐条审改英文字幕，剪辑也能沿用原时间轴。</p>
           <div class="case-actions"><a class="home-link" href="https://github.com/Mifaiyang/srt-zh-en-subtitle-translator" target="_blank" rel="noreferrer">查看 GitHub 项目 <span>↗</span></a><a class="quiet-link" href="#subtitle-process">查看完整流程 ↓</a></div>
         </div>
         <div class="lab-case-visual subtitle-visual" aria-label="中文 SRT 经 AI 初译、人工审核、结构校验与受控学习后输出英文 SRT 的流程示意">
-          <div class="subtitle-flow"><span><b>01</b>中文 SRT</span><span><b>02</b>AI 初译</span><span><b>03</b>按需审校<template data-mobile><b>03</b>人工审核</template></span><span><b>04</b>结构校验</span><span><b>05</b>英文 SRT</span></div>
-          <p>保留原时间轴<br><strong>新译法确认后，下一次翻译可复用</strong><template data-mobile>保留原时间轴<br><strong>修改先进入候选，不直接改变记忆</strong></template></p>
+          <div class="subtitle-flow"><span><b>01</b>中文 SRT</span><span><b>02</b>AI 初译</span><span><b>03</b>按需审校</span><span><b>04</b>结构校验</span><span><b>05</b>英文 SRT</span></div>
+          <p>保留原时间轴<br><strong>新译法确认后，下一次翻译可复用</strong></p>
         </div>
       </section>
 
@@ -87,12 +86,11 @@
       </section>
 
       <section class="case-boundary" id="subtitle-boundary" aria-labelledby="subtitle-boundary-title">
-        <div><p>翻译记忆<template data-mobile>当前边界</template></p><h2 id="subtitle-boundary-title">哪些改动值得记住？<template data-mobile>能证明流程判断<br>不能替代真实采用</template></h2></div>
-        <div><p>一条字幕改得合适，不代表每支产品片都该这么翻。我把新改法先放进候选区，确认后再更新翻译记忆。后续初译能参考团队的用词，旧版本也能回滚。</p><p>公开版用合成字幕演示这一过程，公司实际使用的术语和审核记录没有公开。</p><template data-mobile><p>这不是模型训练或微调，也不是成熟的企业平台。公开仓库只使用合成数据，不包含真实公司字幕、术语和审核记录。</p><p>下一轮不再继续堆功能。先用 5 至 10 条授权视频，记录处理时间、人工修改率、失败原因和再次使用情况。</p></template></div>
+        <div><p>翻译记忆</p><h2 id="subtitle-boundary-title">哪些改动值得记住？</h2></div>
+        <div><p>一条字幕改得合适，不代表每支产品片都该这么翻。我把新改法先放进候选区，确认后再更新翻译记忆。后续初译能参考团队的用词，旧版本也能回滚。</p><p>公开版用合成字幕演示这一过程，公司实际使用的术语和审核记录没有公开。</p></div>
       </section>
 
-      <section class="case-footer-actions"><a class="home-link" href="https://github.com/Mifaiyang/srt-zh-en-subtitle-translator" target="_blank" rel="noreferrer">打开公开仓库 <span>↗</span></a><a class="quiet-link" href="./index.html">返回 AI 与工作流 →<template data-mobile>返回 AI 实验室 →</template></a></section>
-    </main><script src="../desktop.js?v=20261213-3"></script>
-    <span hidden id="layout-ready"></span>
+      <section class="case-footer-actions"><a class="home-link" href="https://github.com/Mifaiyang/srt-zh-en-subtitle-translator" target="_blank" rel="noreferrer">打开公开仓库 <span>↗</span></a><a class="quiet-link" href="./index.html">返回 AI 与工作流 →</a></section>
+    </main><script src="../desktop.js?v=20261213-5"></script>
 
 </body></html>

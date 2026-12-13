@@ -1,5 +1,4 @@
 (() => {
-  const desktop = matchMedia('(min-width: 901px)');
   const $ = selector => document.querySelector(selector);
   const profiles = {
     ai: {
@@ -29,14 +28,6 @@
   const requested = new URLSearchParams(location.search).get('focus');
   const focus = Object.hasOwn(profiles, requested) ? requested : '';
   const selected = profiles[focus];
-
-  // Only narrow screens use the alternate fragments. Keep live nodes (and
-  // their event listeners) when moving the window across the breakpoint.
-  const variants = Array.from(document.querySelectorAll('template[data-mobile]'), template => {
-    const parent = template.parentElement;
-    template.remove();
-    return { parent, alternate: template.content };
-  });
 
   function prioritizeProject() {
     const list = $('#work') || $('.project-ledger');
@@ -101,7 +92,6 @@
     }
   }
 
-  const roleLinks = new Map();
   function personalize() {
     prioritizeProject();
     if ($('.hero-intro')) {
@@ -121,7 +111,6 @@
       const url = new URL(link.href);
       if (url.origin !== location.origin || !url.pathname.endsWith('.html') || link.getAttribute('href').startsWith('#')) return;
       url.searchParams.set('focus',focus);
-      roleLinks.set(link, { original: link.getAttribute('href'), focused: url.href });
       link.href = url.href;
     });
   }
@@ -172,34 +161,4 @@
   if ($('.sales-play')) salesDemo();
   if ($('.trade-demo')) financeDemo();
 
-  const byline = $('.byline');
-  const production = $('[data-case-id="production"]');
-  const list = production?.parentElement;
-  const cards = list && [...list.querySelectorAll('[data-case-id]')];
-  function changeLayout() {
-    for (const variant of variants) {
-      const current = document.createDocumentFragment();
-      current.append(...variant.parent.childNodes);
-      variant.parent.append(variant.alternate);
-      variant.alternate = current;
-    }
-    for (const [link, urls] of roleLinks) {
-      link.setAttribute('href', desktop.matches ? urls.focused : urls.original);
-    }
-    if (!list) return;
-    if (desktop.matches) {
-      if (byline) $('.hero-copy').prepend(byline);
-      list.append(...cards);
-    } else {
-      byline?.remove();
-      production.remove();
-      const order = byline ? ['sony', 'b2b-content', 'jinghuayuan'] : ['b2b-content', 'sony', 'jinghuayuan'];
-      list.append(...order.map(id => list.querySelector(`[data-case-id="${id}"]`)));
-    }
-    if (byline) [...list.querySelectorAll('[data-case-id]')].forEach((card, index) => {
-      card.classList.toggle('project-reverse', index % 2 === 1);
-    });
-  }
-  if (!desktop.matches) changeLayout();
-  desktop.addEventListener('change', changeLayout);
 })();
