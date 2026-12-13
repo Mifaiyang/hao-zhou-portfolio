@@ -29,14 +29,15 @@ def build(page):
         css = source.read_text()
         def rebase(match):
             target = (source.parent / match[1]).resolve().relative_to(root)
-            return 'url("../' + target.as_posix() + '")'
+            return 'url("' + prefix + target.as_posix() + '")'
         css = re.sub(r"""url\(["']?(?!data:)([.\w/-]+)["']?\)""", rebase, css)
         parts.append('@media ' + media + ' {\n' + css + '\n}' if media else css)
     assert len(parts) >= 6, page
-    name = emit('\n'.join(parts).encode(), '.css')
-    link = f'<link rel="stylesheet" href="{prefix}bundles/{name}">'
+    # A cold visit should paint without a second round trip for styles.
+    css = '\n'.join(parts)
+    assert '</style' not in css.lower()
     html = styles.sub('<!-- bundle -->', html, count=1)
-    html = styles.sub('', html).replace('<!-- bundle -->', link)
+    html = styles.sub('', html).replace('<!-- bundle -->', '<style>' + css + '</style>')
 
     def script(match):
         path = (page.parent / match[1]).resolve()
