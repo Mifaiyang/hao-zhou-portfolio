@@ -8,3 +8,5 @@
 - License: SIL Open Font License 1.1, retained locally as `OFL-1.1.txt`
 
 The font is self-hosted for display typography only. Body text and interface controls use the system Chinese sans-serif stack.
+
+The deployed portfolio-display.woff2 is a renamed subset of the above font. Regenerate with python3 tools/subset_font.py (fonttools and brotli) after copy changes.

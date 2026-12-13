@@ -75,12 +75,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const desktop = matchMedia('(min-width:901px)');
   const find = selector => document.querySelector(selector);
   const restore = [];
-  function copy(selector, text) {
-    const node = find(selector);
-    const old = [...node.childNodes];
-    restore.push(()=>node.replaceChildren(...old));
-    node.innerHTML = text;
-  }
   function relocate(node, destination, first = false) {
     const marker = document.createComment('original position');
     node.before(marker);
@@ -91,7 +85,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function setupReel() {
     const section=find('.b2b-recent--official');
     const heading=find('#recent-product-factory');
-    copy('#recent-product-factory','产品与工厂');
     const reel=document.createElement('div');
     reel.className='product-reel';
     reel.innerHTML=`
@@ -167,12 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
     menu.setAttribute('aria-label','按作品选片');
     menu.innerHTML='<header><h2>作品目录</h2><button type="button" aria-label="关闭目录">×</button></header><div class="film-columns"><div></div><div></div></div>';
     document.body.append(menu);
-    const trigger = document.createElement('button');
-    trigger.className='choose-film';
-    trigger.type='button';
-    trigger.textContent='选片';
-    trigger.setAttribute('aria-haspopup','dialog');
-    find('.project-nav-links').append(trigger);
+    const trigger = find('.choose-film');
     const pause = () => document.querySelectorAll('.project-page video').forEach(v=>v.pause());
     function open() {
       pause();
@@ -236,11 +224,8 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       columns[i<3?0:1].append(group);
     });
-    const actions=document.createElement('div');
-    actions.className='cover-actions';
-    actions.innerHTML='<button type="button">选看作品　↗</button><a href="#storyboard">看导演手稿 ↓</a>';
-    actions.firstChild.onclick=open;
-    find('.b2b-hero-copy').append(actions);
+    const actions = find('.cover-actions button');
+    actions.onclick = open;
     const links=[sections[0][1][1],sections[2][1][0],sections[3][1][3]];
     const tiles=[...document.querySelectorAll('.hero-card')].map((card,i)=>{
       const button=document.createElement('button');
@@ -250,7 +235,7 @@ document.addEventListener("DOMContentLoaded", () => {
       card.append(button);
       return button;
     });
-    restore.push(()=>{menu.remove();trigger.remove();actions.remove();tiles.forEach(t=>t.remove())});
+    restore.push(()=>{menu.remove();trigger.onclick=null;actions.onclick=null;tiles.forEach(t=>t.remove())});
   }
   function addCues(selector, points) {
     const panel=find(selector);
@@ -282,24 +267,12 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     restore.push(()=>visibility.disconnect());
     document.querySelectorAll('.project-page video').forEach(v=>visibility.observe(v));
-    copy('.b2b-hero-copy h1','<span class="display-line">一把椅子</span><span class="display-line">五种拍法</span>');
-    copy('.b2b-hero-copy .project-note','从椅背上一道光，到展会上一次试坐。我想拍清楚一把椅子怎么做，也拍出人坐下来的感受。');
-    copy('.hero-stack-note','14 FILMS　/　05 CHAPTERS');
-    copy('.b2b-page-index a:last-child','创始人 IP <span aria-hidden="true">↓</span>');
-    copy('.hero-card--light figcaption','光影　/　00:20');
-    copy('.hero-card--factory figcaption','上海 CIFF');
-    copy('.hero-card--ai figcaption','十二种坐姿　/　00:21');
-    const cover=find('.hero-card--light img');
-    const saved=cover.cloneNode();
-    cover.src='../assets/b2b/light-shadow-poster.jpg';
-    cover.alt='光线扫过黑色椅背网布';
-    restore.push(()=>cover.replaceWith(saved));
-    const skyline=find('.hero-card--factory img');
-    const original=skyline.cloneNode();
-    skyline.src='../assets/b2b/ciff-shanghai/flash.webp';
-    skyline.alt='上海 CIFF 展会与陆家嘴天际线';
-    restore.push(()=>skyline.replaceWith(original));
-    copy('.poses-copy > p:nth-of-type(2)','坐久了，谁都会换个姿势。我让椅子留在原位，用 AI 生成十二种坐姿，再把它们剪在一起。');
+    for (const [card, alt] of [['light', '光线扫过黑色椅背网布'], ['factory', '上海 CIFF 展会与陆家嘴天际线']]) {
+      const image = find('.hero-card--' + card + ' img');
+      const original = image.alt;
+      image.alt = alt;
+      restore.push(() => { image.alt = original; });
+    }
     setupReel();
     setupPicker();
     addCues('#storyboard',[[6,'五星脚'],[10,'面料触感'],[15,'底部结构']]);
@@ -312,7 +285,6 @@ document.addEventListener("DOMContentLoaded", () => {
     restore.push(()=>{red.poster=redPoster});
     const board = find('.process-proof');
     relocate(board,find('#storyboard .b2b-piece-copy'));
-    copy('.process-proof figcaption','点击放大导演手稿　↗');
     const sheet = board.querySelector('img');
     const caption = board.querySelector('figcaption');
     const zoom = document.createElement('button');
@@ -332,6 +304,7 @@ document.addEventListener("DOMContentLoaded", () => {
       dialog.showModal();
     };
     caption.onclick=()=>zoom.click();
+    restore.push(()=>{caption.onclick=null});
     dialog.onclick=event=>{
       if(event.target===dialog || event.target.tagName==='BUTTON')dialog.close();
       else dialog.classList.toggle('full-size');
@@ -339,26 +312,13 @@ document.addEventListener("DOMContentLoaded", () => {
     dialog.onclose=()=>dialog.classList.remove('full-size');
     restore.push(()=>{zoom.replaceWith(sheet);dialog.remove()});
 
-    copy('#selection-title','先画分镜，再布光');
-    copy('#storyboard h3','<span>八个镜头</span><span>拍成 21 秒</span>');
-    copy('#storyboard .piece-note','开拍前，我把焦段、灯位、动作和拍摄顺序写进手稿。最后换成红色版本，镜头沿着面料、五星脚和摆动结构走。');
-    copy('.b2b-piece--light .piece-note','黑色网布容易在暗处糊成一片。我让光沿着椅背移动，把网孔、曲面和支撑结构逐一带出来。');
-    copy('#ciff-exhibition-title','展会三阶段<br>十条现场内容');
-    copy('.ciff-case-lead','在上海 CIFF，我参与了纯信科技从展前预热到收官回顾的内容制作。现场客流和出镜安排随时会变，我优先拍下当天要发布、过后难以补拍的镜头。');
-    copy('.ciff-case-work > h3','展会现场 · 七张作品封面');
-    copy('#concept-title','<span>把一把椅子</span><span>送上火星</span>');
-    copy('.concept-heading > span','椅子的设计灵感来自星舰。我把这个细节写进一支概念广告，让产品跟着火箭从地球飞到火星。');
     const heroMars = find('.starship-video video');
     const originalMars = heroMars.poster;
     heroMars.poster='../assets/b2b/mars-landscape.webp';
     restore.push(()=>{heroMars.poster=originalMars});
-    copy('.starship-copy h3','<span>从发射</span><span>到着陆</span>');
-    copy('.starship-copy > p:nth-of-type(2)','26 秒的行程里，镜头从发射台推进舱内，再切到火星地表。');
     const mars = find('.starship-feature');
     relocate(mars,find('.concept-series'));
     find('.concept-heading').after(mars);
-    copy('.founder-series-heading > p','创始人 IP / PEOPLE FIRST');
-    copy('.founder-series-heading > span','从十八岁时的选择，到拿下国际订单，再跟她走进 24 米高的智能立体仓。');
   }
   desktop.addEventListener('change',layout);
   layout();

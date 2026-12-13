@@ -1,3 +1,4 @@
+.cover-actions, .choose-film {display:none}
 .b2b-case {
   background:
     linear-gradient(90deg, rgba(170, 162, 232, 0.09) 1px, transparent 1px),
@@ -931,7 +932,7 @@
   .hero-stack-note {left:2%;bottom:10%;font-size:clamp(10px,.86vw,13px)}
   .cover-actions {display:flex;align-items:center;gap:26px;font-weight:650;font-size:15px}
   .cover-actions button,.choose-film {cursor:pointer;font:inherit;color:var(--ink);border:0;border-radius:32px;background:var(--acid);padding:15px 24px}
-  .choose-film {padding:6px 15px;font-size:14px}
+  .choose-film {display:inline-block;padding:6px 15px;font-size:14px}
   .choose-film::before {content:'☰';margin-right:8px}
   .cover-actions a {border-bottom:1px solid}
   .cover-actions button:hover,.choose-film:hover {background:var(--ink);color:white}

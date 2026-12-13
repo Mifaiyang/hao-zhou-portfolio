@@ -1,9 +1,9 @@
 @font-face {
-  font-family: "Smiley Sans";
-  src: url("./assets/fonts/SmileySans-Oblique.ttf.woff2") format("woff2");
+  font-family: "Portfolio Display";
+  src: url("./assets/fonts/portfolio-display.woff2") format("woff2");
   font-style: normal;
   font-weight: 400 900;
-  font-display: swap;
+  font-display: optional;
 }
 
 :root {
@@ -16,7 +16,7 @@
   --paper: #f7f8fc;
   --white: #ffffff;
   --line: rgba(17, 23, 45, 0.15);
-  --font-display: "Smiley Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "Portfolio Display", "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-body: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --font-instrument: "SFMono-Regular", "SF Mono", Consolas, monospace;
   --display: var(--font-display);

@@ -1,41 +1,41 @@
 <!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="周灏的 AI 实验室，记录跨部门 AI 工作流、计划生产看板与个人开源项目。" />
-    <meta name="theme-color" content="#15182b" />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="zh_CN" />
-    <meta property="og:title" content="AI 实验室｜周灏" />
-    <meta property="og:description" content="从计划生产看板到企业 AI 工作台，记录跨部门业务流程改造。" />
-    <meta property="og:image" content="../assets/zhouhao-portfolio-og.png" />
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="周灏的 AI 实验室，记录跨部门 AI 工作流、计划生产看板与个人开源项目。">
+    <meta name="theme-color" content="#15182b">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="AI 实验室｜周灏">
+    <meta property="og:description" content="从计划生产看板到企业 AI 工作台，记录跨部门业务流程改造。">
+    <meta property="og:image" content="../assets/zhouhao-portfolio-og.png">
     <title>AI 实验室｜周灏</title>
-    <link rel="canonical" href="./" />
-    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="../assets/fonts/SmileySans-Oblique.ttf.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../shared.css?v=20261130-1" />
-    <link rel="stylesheet" href="../chapters.css?v=20261130-1" />
-    <link rel="stylesheet" href="../mobile.css?v=20261130-1" />
-    <link rel="stylesheet" href="./lab.css?v=20261201-1" />
-    <script src="./production-motion.js?v=2" defer></script>
-    <script src="../mobile.js?v=20260811-3" defer></script>
-    <link rel="stylesheet" media="(min-width: 901px)" href="../desktop.css?v=20261212-1" />
-    <script defer src="../desktop.js?v=20261212-1"></script>
+    <link rel="canonical" href="./">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/portfolio-display.woff2" as="font" type="font/woff2" crossorigin="">
+    <link rel="stylesheet" href="../shared.css?v=20261213-3">
+    <link rel="stylesheet" href="../chapters.css?v=20261130-1">
+    <link rel="stylesheet" href="../mobile.css?v=20261130-1">
+    <link rel="stylesheet" href="./lab.css?v=20261201-1">
+    <script src="./production-motion.js?v=2" defer=""></script>
+    <script src="../mobile.js?v=20260811-3" defer=""></script>
+    <link rel="stylesheet" media="(min-width: 901px)" href="../desktop.css?v=20261213-3">
+    <link rel="preload" as="script" href="../desktop.js?v=20261213-3">
+    <link rel="expect" href="#layout-ready" blocking="render" media="(max-width: 900px)">
   </head>
   <body class="lab-page">
     <a class="skip-link" href="#main">跳到主要内容</a>
     <header class="chapter-header">
-      <a class="chapter-brand" href="../index.html"><img class="chapter-mark" src="../assets/signal-mark.svg" alt="" />ZHOU HAO</a>
+      <a class="chapter-brand" href="../index.html"><img class="chapter-mark" src="../assets/signal-mark.svg" alt="">ZHOU HAO</a>
       <nav class="chapter-nav" aria-label="主导航">
         <a href="../index.html">主页</a>
         <a href="../projects/index.html">项目</a>
-        <a href="./index.html" aria-current="page">AI 实验室</a>
+        <a href="./index.html" aria-current="page">AI 与工作流<template data-mobile>AI 实验室</template></a>
         <a href="../about/index.html">关于我</a>
       </nav>
       <div class="resume-contact">
         <button class="chapter-resume" type="button" aria-label="联系我，悬停查看微信二维码">联系我</button>
-        <div class="resume-contact__popover"><img src="../assets/wechat-qr.png" alt="微信二维码，扫码添加微信" /><p>微信联系我<br />扫码添加微信</p></div>
+        <div class="resume-contact__popover"><img src="../assets/wechat-qr.png" alt="微信二维码，扫码添加微信"><p>微信联系我<br>扫码添加微信</p></div>
       </div>
     </header>
 
@@ -43,54 +43,52 @@
       <section class="lab-work" aria-labelledby="lab-title">
         <div class="lab-frame">
           <header class="lab-work__intro">
-            <h1 id="lab-title">AI 实验室</h1>
-            <p class="lab-work__headline">跨部门<br />AI 工作流</p>
+            <h1 id="lab-title">AI 与工作流<template data-mobile>AI 实验室</template></h1>
+            <p class="lab-work__headline">企业 AI 工作台<template data-mobile>跨部门<br>AI 工作流</template></p>
             <div class="lab-work__summary">
+            <p><strong>项目负责人 · 小范围验证中</strong></p>
+            <p>我独立调研业务，主导方案设计，借助 AI 完成前后端核心开发。工作台已接入 ERP 和 DeepSeek API，支持用户身份管理和分级授权。</p>
+            <p>正在开发库存积压识别和 MCP 服务，下一步让管理层能直接提问，并让采购提前收到风险提醒。</p>
+            <div class="case-jumps"><a href="#sales">销售管理 ↓</a><a href="#subtitles">字幕翻译 ↓</a><a href="#finance">出口单证 ↓</a></div>
+          <template data-mobile>
               <p>我负责公司的 AI 工作流优化。和各部门梳理卡点，把反复对表、取数和催办做成可复用的流程。</p>
               <a href="#production">看计划生产案例 <span aria-hidden="true">↓</span></a>
-            </div>
+            </template></div>
           </header>
 
           <article class="lab-production" id="production" aria-labelledby="production-title">
             <header class="lab-production__header">
               <p class="lab-production__status">计划生产部 · 已在使用</p>
-              <h2 id="production-title">二十来张表，一张生产看板。</h2>
+              <h2 id="production-title">二十来张表，变成一张实时看板<template data-mobile>二十来张表，一张生产看板。</template></h2>
             </header>
 
             <div class="lab-production__comparison">
               <section class="lab-production__panel lab-production__panel--before" aria-labelledby="production-before">
                 <h3 id="production-before">以前</h3>
-                <p class="lab-production__metric lab-production__metric--days">约 4–5 人</p>
-                <p class="lab-production__staff">分头更新表格</p>
-                <p class="lab-production__cadence">约每月更新 1 次</p>
+                <p class="lab-production__metric lab-production__metric--days">每月一次<template data-mobile>约 4–5 人</template></p>
+                <p class="lab-production__staff">约 4–5 人分头对表<template data-mobile>分头更新表格</template></p>
+                <p class="lab-production__cadence">每轮更新要花好几天<template data-mobile>约每月更新 1 次</template></p>
               </section>
               <span class="lab-production__arrow" aria-hidden="true">→</span>
               <section class="lab-production__panel lab-production__panel--after" aria-labelledby="production-after">
                 <h3 id="production-after">现在</h3>
-                <p class="lab-production__metric lab-production__metric--minutes"><strong>1</strong> 人</p>
-                <p class="lab-production__staff">维护共享看板</p>
-                <p class="lab-production__cadence">通常每周更新 2–3 次</p>
+                <p class="lab-production__metric lab-production__metric--minutes">实时同步<template data-mobile><strong>1</strong> 人</template></p>
+                <p class="lab-production__staff">通过 API 直连 ERP<template data-mobile>维护共享看板</template></p>
+                <p class="lab-production__cadence">计划、采购、销售和管理层按权限查看<template data-mobile>通常每周更新 2–3 次</template></p>
               </section>
             </div>
 
             <div class="lab-production__foot">
               <ul class="lab-data-path" aria-label="计划生产数据流">
-                <li>ERP 导出数据</li>
+                <li>ERP API<template data-mobile>ERP 导出数据</template></li>
                 <li>钉钉 AI 表格</li>
                 <li>生产看板</li>
               </ul>
-              <p>更新后，各部门可直接查看同一份数据。</p>
+              <p>管理层能直接看出哪些物料占比过高，优先安排清理。<template data-mobile>更新后，各部门可直接查看同一份数据。</template></p>
             </div>
           </article>
 
-          <template id="workbench-intro">
-            <p><strong>项目负责人 · 小范围验证中</strong></p>
-            <p>我独立调研业务，主导方案设计，借助 AI 完成前后端核心开发。工作台已接入 ERP 和 DeepSeek API，支持用户身份管理和分级授权。</p>
-            <p>正在开发库存积压识别和 MCP 服务，下一步让管理层能直接提问，并让采购提前收到风险提醒。</p>
-            <div class="case-jumps"><a href="#sales">销售管理 ↓</a><a href="#subtitles">字幕翻译 ↓</a><a href="#finance">出口单证 ↓</a></div>
-          </template>
-
-          <template id="desktop-cases">
+          <section class="lab-pipeline" aria-label="跨部门工作记录">
             <section class="field-story" aria-labelledby="decision-title">
               <header>
                 <p>计划生产部　/　改造过程</p>
@@ -142,9 +140,9 @@
                   <h3>勾选已提交的人，看看还要提醒谁</h3>
                   <div class="sales-counts" aria-live="polite"></div>
                   <fieldset><legend class="sr-only">本期已提交预计收款表的业务员</legend>
-                    <label><input type="checkbox" checked>业务员 A</label>
+                    <label><input type="checkbox" checked="">业务员 A</label>
                     <label><input type="checkbox">业务员 B</label>
-                    <label><input type="checkbox" checked>业务员 C</label>
+                    <label><input type="checkbox" checked="">业务员 C</label>
                     <label><input type="checkbox">业务员 D</label>
                   </fieldset>
                   <p class="sales-note" role="status"></p>
@@ -206,7 +204,7 @@
                       <tr><th>报关单号</th><td>DEC-042</td><td data-value="number">DEC-047</td></tr>
                     </tbody>
                   </table>
-                  <p data-verdict></p>
+                  <p data-verdict=""></p>
                 </div>
               </section>
             </section>
@@ -216,7 +214,7 @@
                 <h2 id="cases-title">其他业务现场</h2>
               </header>
               <div>
-                <details open>
+                <details open="">
                   <summary><span>营销工具</span><strong>找视频、换封面、做海报</strong><small>已制作</small></summary>
                   <ul class="tool-routes">
                     <li><b>客户要看产品片</b>给开源下载工具加上图形界面，方便业务员自己查找、保存视频。</li>
@@ -243,9 +241,7 @@
                 </details>
               </div>
             </section>
-          </template>
-
-          <section class="lab-pipeline" aria-label="跨部门工作记录">
+          <template data-mobile>
             <h2 id="pipeline-title">正在推进</h2>
             <div class="lab-pipeline__work">
               <article class="lab-pipeline__item">
@@ -266,7 +262,7 @@
                 <p>目标是自动申报异动、衔接社保扣费并核对回执。</p>
               </article>
             </div>
-          </section>
+          </template></section>
         </div>
       </section>
 
@@ -276,7 +272,7 @@
           <article class="lab-feature__grid" aria-labelledby="wx-title">
             <div class="lab-feature__copy">
               <p class="lab-meta">Windows 桌面应用 · v0.1.0 预览版</p>
-              <h3 class="lab-feature__title" id="wx-title">视频号<br />下载助手</h3>
+              <h3 class="lab-feature__title" id="wx-title">视频号<br>下载助手</h3>
               <p class="lab-feature__lead">把视频号里的视频存到电脑，下载状态抬眼就能看到。</p>
               <p>我做了桌面界面和状态反馈。彩色波形跟着服务状态变化，界面会提示什么时候可以开始下载。</p>
               <div class="lab-actions">
@@ -287,7 +283,7 @@
             </div>
             <figure class="lab-window">
               <a href="../assets/lab/wx-channel-ready.webp" target="_blank" rel="noreferrer" aria-label="查看视频号下载助手原尺寸截图，在新标签页打开">
-                <img src="../assets/lab/wx-channel-ready.webp" width="1480" height="976" loading="lazy" alt="视频号下载助手的就绪界面，左侧显示点阵 READY，右侧显示彩色波形" />
+                <img src="../assets/lab/wx-channel-ready.webp" width="1480" height="976" loading="lazy" alt="视频号下载助手的就绪界面，左侧显示点阵 READY，右侧显示彩色波形">
               </a>
               <figcaption>实际界面 · 点击查看大图</figcaption>
             </figure>
@@ -306,7 +302,7 @@
                 <p class="lab-size"><small>约</small> <span>3.9</span> MB</p>
                 <p class="lab-size-note">本地构建的 .app 体积</p>
               </div>
-              <img src="../assets/lab/fanswitch-icon.webp" width="352" height="352" loading="lazy" alt="" />
+              <img src="../assets/lab/fanswitch-icon.webp" width="352" height="352" loading="lazy" alt="">
             </div>
             <p>看温度、读转速、手动调速。睡眠和正常退出时，应用会请求交还系统温控。</p>
             <p class="lab-story__note">M4 Mac mini 实机验证。控制组件沿用开源 SMC/XPC 实现。</p>
@@ -339,7 +335,7 @@
         <section class="lab-archive" aria-labelledby="archive-title">
           <h2 id="archive-title">更多工作流</h2>
           <ul>
-            <li><a href="./ai-subtitle-workflow.html"><strong>AI 字幕交付</strong><span>保留时间轴，串起初译、人工审核和剪辑回写。</span><span class="lab-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a href="./ai-subtitle-workflow.html"><strong>AI 字幕交付</strong><span>复用团队确认的译法，保留原时间轴。<template data-mobile>保留时间轴，串起初译、人工审核和剪辑回写。</template></span><span class="lab-arrow" aria-hidden="true">↗</span></a></li>
             <li><a href="./yongnuo-homekit.html"><strong>Siri 控制摄影灯</strong><span>用现有 Mac 把永诺 YN150 接进 HomeKit。</span><span class="lab-arrow" aria-hidden="true">↗</span></a></li>
             <li><a href="../projects/sony.html"><strong>Sony 自动传输</strong><span>相机拍完，通过局域网自动把文件传到 Mac。</span><span class="lab-arrow" aria-hidden="true">↗</span></a></li>
           </ul>
@@ -348,6 +344,7 @@
     </main>
 
     <footer class="chapter-footer">周灏 · AI 实验室</footer>
-    <script src="../analytics.js?v=20260812-2" defer></script>
-  </body>
-</html>
+    <script src="../analytics.js?v=20260812-2" defer=""></script><script src="../desktop.js?v=20261213-3"></script>
+    <span hidden id="layout-ready"></span>
+
+</body></html>
