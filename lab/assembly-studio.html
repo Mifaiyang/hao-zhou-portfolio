@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="工序｜教学视频工作台（个人原型）：把说明书拆成拍摄清单，按编号匹配镜头，在剪辑前看见漏拍步骤。">
+    <meta name="theme-color" content="#11172d">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:title" content="从说明书，到安装视频｜周灏">
+    <meta property="og:description" content="个人原型「工序」：把说明书、拍摄清单、素材和剪辑时间线放在一起，每一步有没有镜头，开剪前就能核对。">
+    <meta property="og:image" content="../assets/lab/assembly-studio/cover-studio.webp">
+    <title>从说明书，到安装视频｜周灏</title>
+    <link rel="canonical" href="./assembly-studio.html">
+    <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="../assets/fonts/misans/MiSansVF.3ee7f36171786397.50.woff2" media="(min-width: 901px)" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/fonts/misans/fonts.css?v=2" media="(min-width: 901px)">
+    <link rel="stylesheet" href="../shared.css?v=20261213-8">
+    <link rel="stylesheet" href="../projects/project-placeholder.css?v=20261130-1">
+    <link rel="stylesheet" href="./lab-detail.css?v=20260811-1">
+    <link rel="stylesheet" href="./assembly-studio.css?v=20261214-1">
+    <link rel="stylesheet" href="../mobile.css?v=20261213-10">
+    <script src="../mobile.js?v=20261213-13" defer=""></script>
+    <script src="../analytics.js?v=20260812-2" defer=""></script>
+    <script src="./assembly-studio.js?v=20261214-1" defer=""></script>
+    <link rel="stylesheet" href="../desktop.css?v=20261213-5">
+    <link rel="preload" as="script" href="../desktop.js?v=20261213-13">
+    <link rel="stylesheet" href="../typography.css?v=20261213-9">
+    <link rel="stylesheet" href="../compact.css?v=20261213-13" media="(max-width: 900px)">
+  </head>
+  <body class="assembly-page">
+    <a class="skip-link" href="#content">跳到内容</a>
+    <main class="project-page lab-case assembly-case">
+      <nav class="project-nav" aria-label="主导航">
+        <a class="project-brand" href="../index.html"><img class="project-brand__mark" src="../assets/signal-mark.svg" alt="" aria-hidden="true">ZHOU HAO</a>
+        <span class="project-nav-links">
+          <a href="../index.html">主页</a>
+          <a href="../projects/index.html">项目</a>
+          <a href="./index.html" aria-current="page">AI 与工作流</a>
+          <a href="../about/index.html">关于我</a>
+        </span>
+        <div class="resume-contact">
+          <button class="project-resume" type="button" aria-label="联系我，悬停查看微信二维码">联系我</button>
+          <div class="resume-contact__popover">
+            <img data-qr="../assets/wechat-qr.png" alt="微信二维码，扫码添加微信">
+            <p>微信联系我<br>扫码添加微信</p>
+          </div>
+        </div>
+      </nav>
+
+      <section class="studio-hero" id="content" aria-labelledby="studio-title">
+        <div class="studio-hero__copy">
+          <p class="kicker">内容工具 · 个人原型</p>
+          <h1 id="studio-title" class="display-lines">从说明书，到安装视频</h1>
+          <p class="studio-status">个人原型 · 已有本地示例 · 未用于正式售后交付</p>
+          <p class="project-note">安装视频最怕的不是画面不好看，是剪到一半才发现少拍了一步。我做了「工序」，把说明书、拍摄清单、素材和剪辑时间线放在一起。每一步有没有镜头，开剪前就能核对。</p>
+          <div class="case-actions">
+            <a class="home-link" href="#studio-steps">看三步界面拆解 <span>↓</span></a>
+            <a class="quiet-link" href="#studio-boundary">先看原型边界 ↓</a>
+          </div>
+        </div>
+
+        <figure class="studio-hero__media">
+          <div class="studio-player" data-video-src="../assets/lab/assembly-studio/workflow-demo.mp4" data-video-poster="../assets/lab/assembly-studio/step-checklist.webp" data-video-label="工序完整流程演示，约 40 秒">
+            <button class="studio-poster" type="button" aria-label="点击加载并播放 40 秒完整流程演示">
+              <img src="../assets/lab/assembly-studio/step-checklist.webp" width="1440" height="852" decoding="async" alt="工序教学视频工作台拍摄清单界面：左侧为 GX-01 说明书原文，右侧为步骤、零件用量与镜头勾选状态">
+              <span class="studio-play" aria-hidden="true">▶︎</span>
+              <span class="studio-play-label">播放 40 秒流程演示 · 点按加载</span>
+            </button>
+            <noscript>
+              <p class="studio-noscript"><a href="../assets/lab/assembly-studio/workflow-demo.mp4">浏览器已禁用脚本，点击直接查看 40 秒流程演示视频 ↗︎</a></p>
+            </noscript>
+          </div>
+          <figcaption class="studio-disclaimer">GX-01 为虚构概念椅，演示制作流程，不提供真实安装指导。</figcaption>
+        </figure>
+      </section>
+
+      <section class="studio-steps" id="studio-steps" aria-labelledby="studio-steps-title">
+        <div class="case-heading">
+          <p>工作台三步流程</p>
+          <h2 id="studio-steps-title">核对步骤 → 匹配镜头 → 剪辑交付</h2>
+        </div>
+
+        <ol class="studio-step-list">
+          <li class="studio-step-card">
+            <div class="studio-step-card__head">
+              <span class="studio-step-card__no">01 · 核对步骤</span>
+              <h3>对照说明书确认用量与镜头清单</h3>
+              <p>把说明书拆成带页码、零件用量和机位建议的步骤表，现场拍完逐项勾选全景、细节与完成状态，并支持导出拍摄 CSV。</p>
+            </div>
+            <figure class="studio-step-card__frame">
+              <img src="../assets/lab/assembly-studio/step-checklist.webp" width="1440" height="852" loading="lazy" decoding="async" alt="工序拍摄清单界面：左侧对照 GX-01.pdf，右侧核对 01 装入脚轮、02 对准中心孔的零件数量与拍摄勾选">
+            </figure>
+          </li>
+
+          <li class="studio-step-card">
+            <div class="studio-step-card__head">
+              <span class="studio-step-card__no">02 · 匹配镜头</span>
+              <h3>按编号对齐素材，漏拍一步立刻标出</h3>
+              <p>按 01、02 编号关联对应片段并预览动作；凡是还没拍到或编号缺失的步骤，在开剪前直接标为「待补素材」并可导出待补清单。</p>
+            </div>
+            <div class="studio-missing-demo" aria-label="未关联步骤的待补素材状态示例">
+              <div class="studio-missing-demo__bar">
+                <span>重点状态示意 · 开剪前漏镜检查</span>
+                <b>已关联 3 / 4 · 1 步待补素材</b>
+              </div>
+              <ul>
+                <li><span>01</span><strong>装入脚轮</strong><em>已关联 · 01.mp4</em></li>
+                <li><span>02</span><strong>对准中心孔</strong><em>已关联 · 02.mp4</em></li>
+                <li class="is-missing"><span>03</span><strong>放置座面</strong><em>待补素材 · 未关联镜头</em></li>
+                <li><span>04</span><strong>连接椅背</strong><em>已关联 · 04.mp4</em></li>
+              </ul>
+            </div>
+            <figure class="studio-step-card__frame">
+              <img src="../assets/lab/assembly-studio/step-match.webp" width="1440" height="852" loading="lazy" decoding="async" alt="工序素材匹配界面：01.mp4 至 04.mp4 与安装步骤一一关联，顶部提供导出待补素材入口">
+            </figure>
+          </li>
+
+          <li class="studio-step-card">
+            <div class="studio-step-card__head">
+              <span class="studio-step-card__no">03 · 剪辑交付</span>
+              <h3>在时间线核对切点、双语字幕与多格式导出</h3>
+              <p>所有步骤落在同一条主轨，拖动调整顺序或裁剪出入点，确认双语字幕与品牌版式后输出成片 MP4、双语 SRT、工程 JSON 与 FCPXML。</p>
+            </div>
+            <figure class="studio-step-card__frame">
+              <img src="../assets/lab/assembly-studio/step-timeline.webp" width="1440" height="852" loading="lazy" decoding="async" alt="工序剪辑交付界面：上方为 1920x1080 成片预览与 MP4/SRT/JSON/FCPXML 导出项，下方为四步带缩略图的主时间线">
+            </figure>
+          </li>
+        </ol>
+      </section>
+
+      <section class="studio-closing" id="studio-boundary" aria-labelledby="studio-closing-title">
+        <div class="case-heading">
+          <p>分工、交付与边界</p>
+          <h2 id="studio-closing-title">这是个人原型，不是自动剪辑黑盒</h2>
+        </div>
+
+        <div class="evidence-grid studio-evidence-grid">
+          <article>
+            <span>我的工作</span>
+            <h3>场景定义与工作流原型</h3>
+            <p>我提出安装教程的制作场景，和 AI 一起做出本地原型。拍摄清单、编号匹配和时间线围绕同一套步骤工作；零件数量、方向和安装动作由人对照说明书复核。</p>
+          </article>
+          <article>
+            <span>示例交付</span>
+            <h3>GX-01 四步模拟输出</h3>
+            <p>GX-01 四步模拟装配输出示例 MP4（1080p / 30fps）、双语 SRT、工程 JSON、FCPXML。FCPXML 文件已生成，尚未验证在 Resolve 或 Final Cut 中的导入效果。</p>
+          </article>
+          <article>
+            <span>未验证范围与边界</span>
+            <h3>本地示例 · 不依赖云模型</h3>
+            <p>界面中虽保留「AI 解析说明书 / AI 匹配镜头」可选入口，但本页本地示例全程不用云端模型；可选 DeepSeek 解析与抽帧匹配功能未用真实密钥实测。未做生产部署、售后采用或提效对照，不写节省百分比，也不写成上传 PDF 就能自动剪成正确教程。既有 P7 实拍仅用于选段和部件识别试验，不是安装证据。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="studio-secondary" aria-labelledby="studio-preview-title">
+        <div class="studio-secondary__grid">
+          <div class="studio-secondary__copy">
+            <p class="kicker">次要证据 · 16 秒虚拟成片输出</p>
+            <h2 id="studio-preview-title">由工作台导出的 GX-01 模拟成片</h2>
+            <p>作为流程录屏的补充证据，这条 16 秒视频展示了工作台自动套用原白版式、双语字幕与程序配乐后的输出形态。GX-01 为虚构概念椅，不提供真实安装指导。</p>
+          </div>
+          <div class="studio-player studio-player--secondary" data-video-src="../assets/lab/assembly-studio/gx01-preview.mp4" data-video-poster="../assets/lab/assembly-studio/preview-poster.webp" data-video-label="GX-01 概念椅 16 秒模拟成片输出">
+            <button class="studio-poster" type="button" aria-label="点击加载并播放 16 秒 GX-01 模拟成片">
+              <img src="../assets/lab/assembly-studio/preview-poster.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="GX-01 概念椅 16 秒模拟成片封面：03 放置座面">
+              <span class="studio-play studio-play--sm" aria-hidden="true">▶︎</span>
+              <span class="studio-play-label">播放 16 秒模拟成片 · 点按加载</span>
+            </button>
+            <noscript>
+              <p class="studio-noscript"><a href="../assets/lab/assembly-studio/gx01-preview.mp4">点击直接查看 16 秒模拟成片 ↗︎</a></p>
+            </noscript>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-footer-actions">
+        <a class="home-link" href="./index.html">返回 AI 与工作流 <span>↗︎</span></a>
+        <a class="quiet-link" href="../projects/b2b-content.html">去看 B2B 产品影像 →</a>
+      </section>
+    </main>
+
+    <footer class="site-footer-bar">
+      <div class="site-footer-bar__meta">
+        <span>周灏 · 广州</span>
+        <span>工序 · 教学视频工作台（个人原型）</span>
+      </div>
+      <div class="site-footer-bar__links">
+        <a href="./index.html">AI 与工作流 →</a>
+        <a href="../projects/b2b-content.html">B2B 作品展示 →</a>
+        <a href="mailto:1245124165@qq.com">1245124165@qq.com ↗︎</a>
+      </div>
+    </footer>
+    <script src="../desktop.js?v=20261213-13"></script>
+</body></html>

@@ -45,12 +45,12 @@
       <section class="lab-work" aria-labelledby="lab-title">
         <div class="lab-frame">
           <header class="lab-work__intro">
-            <h1 id="lab-title">AI 与工作流</h1>
-            <p class="lab-work__headline">企业 AI 工作台</p>
+            <p class="lab-work__kicker">AI 与工作流</p>
+            <h1 id="lab-title" class="lab-work__headline">企业 AI 工作台</h1>
             <div class="lab-work__summary">
             <p><strong>项目负责人 · 小范围验证中</strong></p>
             <p>我独立调研业务，主导方案设计，借助 AI 完成核心开发。</p>
-            <div class="case-jumps"><a href="#sales">销售管理 ↓</a><a href="#subtitles">字幕翻译 ↓</a><a href="#finance">出口单证 ↓</a></div>
+            <div class="case-jumps"><a href="#sales">销售管理 ↓</a><a href="#subtitles">字幕翻译 ↓</a><a href="#finance">出口单证 ↓</a><a href="#assembly-studio">工序原型 ↓</a></div>
           </div>
           </header>
 
@@ -87,8 +87,13 @@
           </article>
 
           <section class="lab-pipeline" aria-label="跨部门工作记录">
+            <figure class="workbench-map">
+              <figcaption>工作台已接入 ERP 与 DeepSeek API，支持分级授权</figcaption>
+              <div><span>ERP 业务数据<br>DeepSeek API</span><b>工作台后端<br>用户身份与权限</b><span>业务人员<br>工作台页面</span></div>
+              <p>正在开发库存积压识别和 MCP 服务，下一步支持自然语言查询和采购预警。</p>
+            </figure>
             <details class="build-notes">
-              <summary>看改造过程与系统架构</summary>
+              <summary>看改造过程：我为什么绕开那二十来张表</summary>
               <section class="field-story" aria-labelledby="decision-title">
               <header>
                 <p>计划生产部　/　改造过程</p>
@@ -114,11 +119,6 @@
                 </section>
               </div>
             </section>
-            <figure class="workbench-map">
-              <figcaption>工作台已接入 ERP 与 DeepSeek API，支持分级授权</figcaption>
-              <div><span>ERP 业务数据<br>DeepSeek API</span><b>工作台后端<br>用户身份与权限</b><span>业务人员<br>工作台页面</span></div>
-              <p>正在开发库存积压识别和 MCP 服务，下一步支持自然语言查询和采购预警。</p>
-            </figure>
             </details>
             <section class="trade" id="sales" aria-labelledby="sales-title">
               <header>
@@ -246,6 +246,26 @@
         </div>
       </section>
 
+      <section class="lab-prototype" id="assembly-studio" aria-labelledby="assembly-title">
+        <div class="lab-frame">
+          <div class="lab-prototype__card">
+            <div class="lab-prototype__copy">
+              <p class="lab-meta">内容工具 · 个人原型</p>
+              <h2 id="assembly-title">一本说明书，怎么变成一条安装视频？</h2>
+              <p class="lab-prototype__lead">我做了个本地工作台，把说明书拆成拍摄清单。拍完按编号对素材，少拍了哪一步，在剪之前就能看见。</p>
+              <p class="lab-prototype__status">个人原型 · 已有本地示例 · 未用于正式售后交付</p>
+              <div class="lab-actions">
+                <a class="lab-button" href="./assembly-studio.html">看 40 秒流程演示 <span aria-hidden="true">↗︎</span></a>
+              </div>
+            </div>
+            <a class="lab-prototype__media" href="./assembly-studio.html" aria-label="查看工序教学视频工作台 40 秒流程演示">
+              <img src="../assets/lab/assembly-studio/cover-studio.webp" width="1440" height="852" loading="lazy" decoding="async" alt="工序教学视频工作台主界面：GX-01 概念椅与导入说明书入口">
+              <span>GX-01 虚构示例 · 点击查看完整流程 ↗︎</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section class="lab-feature" aria-labelledby="lab-personal-title">
         <div class="lab-frame">
           <h2 id="lab-personal-title">个人开源项目</h2>
@@ -323,7 +343,17 @@
       </div>
     </main>
 
-    <footer class="chapter-footer">周灏 · AI 与工作流</footer>
+    <footer class="site-footer-bar">
+      <div class="site-footer-bar__meta">
+        <span>周灏 · 广州</span>
+        <span>AI 与工作流</span>
+      </div>
+      <div class="site-footer-bar__links">
+        <a href="../projects/index.html">查看全部项目 →</a>
+        <a href="./assembly-studio.html">工序原型 ↗︎</a>
+        <a href="mailto:1245124165@qq.com">1245124165@qq.com ↗︎</a>
+      </div>
+    </footer>
     <script src="../analytics.js?v=20260812-2" defer=""></script><script src="../desktop.js?v=20261213-13"></script>
 
 </body></html>

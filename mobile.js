@@ -34,6 +34,14 @@
 
   if (!contact || !contactButton || !contactPopover) return;
 
+  if (!contactPopover.querySelector('.resume-contact__mail')) {
+    const mail = document.createElement('a');
+    mail.className = 'resume-contact__mail';
+    mail.href = 'mailto:1245124165@qq.com';
+    mail.textContent = '1245124165@qq.com';
+    contactPopover.appendChild(mail);
+  }
+
   const qr = contactPopover.querySelector('img[data-qr]');
   const loadContact = () => {
     if (qr?.dataset.qr) {

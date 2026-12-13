@@ -509,7 +509,9 @@
         <div aria-live="polite"><h4></h4><p></p></div>
         <div class="reel-covers" role="group" aria-label="选片与播放控制"></div>
       </div>`;
-    section.append(reel);
+    const bridge = section.querySelector(".b2b-workflow-bridge");
+    if (bridge) bridge.before(reel);
+    else section.append(reel);
     heading.id = "reel-heading";
     section.setAttribute("aria-labelledby", heading.id);
     reel.id = "recent-product-factory";
@@ -632,9 +634,10 @@
       if (cover) cover.dispatchEvent(new Event("cue-film"));
       const target = find(selector);
       target.dispatchEvent(new Event("reveal-film", { bubbles: true }));
+      const scrollMode = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
       const reel = target.closest(".b2b-recent--official");
       if (reel) {
-        reel.querySelector(".product-reel").scrollIntoView({ behavior: "instant", block: "center" });
+        reel.querySelector(".product-reel").scrollIntoView({ behavior: scrollMode, block: "center" });
         target.closest("article").dispatchEvent(new Event("cue-film"));
         return;
       }
@@ -643,8 +646,8 @@
       if (!chapter) {
         const rect = panel.getBoundingClientRect();
         const offset = Math.max(100, (innerHeight - rect.height + 94) / 2);
-        scrollBy({ top: rect.top - offset, behavior: "instant" });
-      } else panel.scrollIntoView({ behavior: "instant" });
+        scrollBy({ top: rect.top - offset, behavior: scrollMode });
+      } else panel.scrollIntoView({ behavior: scrollMode });
       const focus = panel.querySelector("video") || panel;
       if (!focus.matches("video,button")) focus.setAttribute("tabindex", "-1");
       focus.focus({ preventScroll: true });

@@ -49,6 +49,7 @@
     const preview = $('#signal-preview');
     const buttons = [...disc.querySelectorAll('button')];
     let active = preview.dataset.case;
+    let swapTimer = 0;
     function show(key) {
       if (active === key) return;
       active = key;
@@ -58,9 +59,11 @@
       if (focus) destination.searchParams.set('focus',focus);
       preview.href = destination.href;
       preview.dataset.case = key;
+      preview.classList.add('is-swapping');
       preview.innerHTML = item.image
         ? `<img loading="lazy" alt="" src="./assets/${item.image}"><span>${item.label} ↗︎</span>`
         : `<span>${item.label}</span><strong>${key==='ai'?'实时同步':'300 万+'}</strong><span>${key==='ai'?'查看生产看板案例':'项目话题播放'} ↗︎</span>`;
+      requestAnimationFrame(() => preview.classList.remove('is-swapping'));
     }
     function play() {
       const video = profiles[active].video;
@@ -77,15 +80,23 @@
     }
     for (const button of buttons) {
       const choose = () => { show(button.dataset.preview); play(); };
-      button.addEventListener('pointerenter', choose);
+      button.addEventListener('pointerenter', () => {
+        clearTimeout(swapTimer);
+        swapTimer = setTimeout(choose, 65);
+      });
+      button.addEventListener('pointerleave', () => clearTimeout(swapTimer));
       button.addEventListener('focus', choose);
       button.addEventListener('click', () => {
+        clearTimeout(swapTimer);
         choose();
         preview.focus({preventScroll:true});
       });
     }
     preview.addEventListener('pointerenter',play);
-    disc.addEventListener('pointerleave',() => preview.querySelector('video')?.remove());
+    disc.addEventListener('pointerleave',() => {
+      clearTimeout(swapTimer);
+      preview.querySelector('video')?.remove();
+    });
     if (focus) {
       active = null;
       show(initial);

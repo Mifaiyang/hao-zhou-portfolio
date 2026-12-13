@@ -78,8 +78,8 @@
 .lab-feature .lab-meta { color: var(--lab-violet); }
 
 .lab-feature__title {
-  margin: .19em 0 .25em;
-  font: 800 clamp(3.7rem, 6.7vw, 6.45rem)/.98 var(--display);
+  margin: .22em 0 .28em;
+  font: 600 clamp(2.45rem, 4.1vw, 3.85rem)/1.12 var(--display);
   letter-spacing: -.025em;
 }
 
@@ -117,15 +117,19 @@
 }
 
 .lab-button {
-  padding: 9px 15px;
+  padding: 0 22px;
+  min-height: 46px;
   border: 1px solid transparent;
-  border-radius: 9px;
-  color: var(--lab-night);
-  background: var(--lab-violet);
-  transition: background-color .2s ease;
+  border-radius: var(--radius-pill);
+  color: var(--ink);
+  background: var(--acid);
+  font-weight: 650;
+  transition: background-color 180ms ease, transform 140ms var(--ease-out);
 }
 
-.lab-button:hover { background: #f1e8ff; }
+@media (hover: hover) and (pointer: fine) {
+  .lab-button:hover { background: #ecff7a; transform: translateY(-1px); }
+}
 
 .lab-text-link {
   text-decoration: underline;
@@ -194,16 +198,16 @@
   align-items: flex-start;
   padding: clamp(24px, 3.4vw, 51px);
   border: 1px solid var(--line);
-  border-radius: 19px;
+  border-radius: var(--radius-card);
   background: var(--lab-paper);
 }
 
 .lab-story--fan { background: var(--lab-panel); }
 
 .lab-story h2 {
-  margin: .28em 0 .05em;
-  font: 800 clamp(2.45rem, 4.15vw, 4.25rem)/1.06 var(--display);
-  letter-spacing: -.025em;
+  margin: .28em 0 .1em;
+  font: 600 clamp(2.1rem, 3.2vw, 3.15rem)/1.14 var(--display);
+  letter-spacing: -.02em;
 }
 
 .lab-story p:not(.lab-meta, .lab-size, .lab-size-note) {
@@ -369,13 +373,14 @@
   padding-bottom: clamp(24px, 2.5vw, 38px);
 }
 
-.lab-work__intro h1 {
+.lab-work__intro .lab-work__kicker {
   grid-column: 1 / -1;
   margin: 0;
   padding-bottom: 12px;
   border-bottom: 1px solid #15182b38;
-  font: 750 .875rem/1.4 var(--body);
+  font: 700 .875rem/1.4 var(--body);
   letter-spacing: .15em;
+  color: #55407d;
 }
 
 .lab-work__headline {
@@ -410,6 +415,96 @@
 .lab-production {
   color: #f6f1ff;
   background: var(--work-ink);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(20, 18, 61, .14);
+}
+
+/* Personal prototype showcase band between enterprise work and open-source tools */
+.lab-prototype {
+  padding: clamp(44px, 6vw, 84px) 0;
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+.lab-prototype__card {
+  display: grid;
+  grid-template-columns: minmax(280px, .92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 56px);
+  padding: clamp(22px, 3.2vw, 44px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  box-shadow: 0 18px 48px rgba(20, 18, 61, .07);
+}
+
+.lab-prototype__copy h2 {
+  margin: .35em 0 .4em;
+  font: 600 clamp(1.75rem, 2.8vw, 2.5rem)/1.22 var(--display);
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+
+.lab-prototype__lead {
+  margin: 0;
+  max-width: 34em;
+  color: #3e3956;
+  font-size: 1rem;
+  line-height: 1.72;
+}
+
+.lab-prototype__status {
+  margin: 14px 0 0;
+  padding: 7px 12px;
+  display: inline-block;
+  border-radius: var(--radius-pill);
+  background: var(--ice);
+  color: #53488d;
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+.lab-prototype__media {
+  display: block;
+  overflow: hidden;
+  border: 1px solid rgba(17, 23, 45, .12);
+  border-radius: var(--radius-media);
+  background: #f5f3ef;
+  box-shadow: 0 18px 42px rgba(20, 18, 61, .1);
+  transition: transform 240ms var(--ease-out), box-shadow 240ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lab-prototype__media:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 26px 56px rgba(20, 18, 61, .14);
+  }
+}
+
+.lab-prototype__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lab-prototype__media span {
+  display: block;
+  padding: 10px 14px;
+  border-top: 1px solid rgba(17, 23, 45, .08);
+  background: #faf9f7;
+  color: #53488d;
+  font-size: .78rem;
+  font-weight: 600;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .lab-prototype__card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 20px;
+  }
 }
 
 .lab-production__header,

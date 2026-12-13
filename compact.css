@@ -3,7 +3,12 @@
 .site-header,.chapter-header,.project-nav,body .mobile-tabbar {
   -webkit-backdrop-filter:none;backdrop-filter:none;
 }
-body .mobile-tabbar {background:rgba(238,240,251,.97)}
+.site-header,.chapter-header,.project-nav {
+  background: #e4e0fb;
+  border-color: rgba(17, 23, 45, .1);
+  box-shadow: 0 8px 24px rgba(17, 23, 45, .12);
+}
+body .mobile-tabbar {background:#f0f2fc}
 /* Only linked below the desktop breakpoint. Keep 44px touch targets. */
 :root { --mobile-tabbar-height:54px; --topbar-offset:74px }
 .site-header,.chapter-header,.project-nav {min-height:52px;padding:4px 6px 4px 14px}
@@ -48,9 +53,19 @@ body .hero h1.display-lines {font-size:clamp(34px,10vw,48px)}
 [data-case-id=b2b-content] .phone-thumb {background-image:url(assets/thumbs/light.webp)}
 [data-case-id=sony] .phone-thumb {background-image:url(assets/thumbs/sony.webp)}
 [data-case-id=jinghuayuan] .phone-thumb {
-  background:radial-gradient(ellipse at 10% 115%,#244941 40%,transparent 41%),radial-gradient(ellipse at 91% 112%,#659786 52%,#b8d6cd 53%);
+  background: radial-gradient(circle at 82% 20%, rgba(170, 162, 232, .36), transparent 56%), #161931;
+  position: relative;
 }
-[data-case-id=jinghuayuan] .phone-thumb::before {content:"镜花缘";display:block;text-align:center;font:600 16px/76px serif;color:#142e33}
+[data-case-id=jinghuayuan] .phone-thumb::before {
+  content: "300W+";
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font: 700 16px/1 var(--font-accent);
+  letter-spacing: -.03em;
+  color: var(--acid);
+}
 body [data-case-id] .phone-project :is(h2,h3),.phone-fold:has(.phone-poster) {
   margin:0;align-self:end;font:550 clamp(16px,4.55vw,20px)/1.4 var(--body);letter-spacing:-.02em;color:var(--ink);
 }
@@ -135,15 +150,50 @@ body footer {padding-block:18px}
 .project-page .lab-case-visual {padding:22px}
 
 /* Film directory */
-.b2b-case-hero .kicker,.b2b-case-hero .project-note,.b2b-case-hero .b2b-hero-stack,
+.b2b-case-hero .kicker,.b2b-case-hero .b2b-hero-stack,
 .b2b-case .b2b-page-index {display:none}
+.b2b-case-hero .project-note {
+  display: block;
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #536079;
+}
 .b2b-case .b2b-case-hero h1.display-lines {font-size:clamp(28px,8.6vw,45px)}
 .b2b-case .b2b-case-hero h1 span {display:inline}
-.b2b-case :is(.cover-actions,.case-footer-actions,.piece-note,.film-cues,
+.b2b-case :is(.cover-actions,.film-cues,
   .reel-copy p,.ciff-case-head,.ciff-case-work>h3,.ciff-exhibition-grid p,.ciff-case-method,
   .reel-meta h3,
-  .concept-heading,.poses-copy p,.starship-copy p,.founder-series-heading,
+  .concept-heading,.founder-series-heading,
   .b2b-recent>h3,.b2b-recent-film p) {display:none}
+.b2b-case .piece-note {
+  display: block;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #536079;
+}
+.b2b-case .concept-series .poses-copy p:not(.piece-index,.piece-role),
+.b2b-case .concept-series .starship-copy p:not(.piece-index,.piece-role,.result-note) {
+  display: block;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: rgba(247, 248, 252, .74);
+}
+.b2b-case .piece-role {
+  display: block;
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #536079;
+}
+.b2b-case .concept-series .piece-role { color: rgba(247, 248, 252, .76); }
+.b2b-case .piece-role strong { display: inline; margin-right: 6px; font-size: 12.5px; }
+.b2b-case .b2b-workflow-bridge {
+  margin-top: 22px;
+  padding: 16px;
+}
 .b2b-case .chapter-end svg {vertical-align:middle;margin-left:6px}
 .b2b-case .phone-fold:has(.phone-poster) {
   grid-template-rows:auto;row-gap:0;width:calc(100% - 2 * var(--content-gutter));margin:auto;
@@ -157,7 +207,7 @@ body footer {padding-block:18px}
 .b2b-case .phone-fold .phone-poster {height:76px}
 .b2b-case .b2b-selection,.b2b-case .concept-series,.b2b-case .ciff-exhibition,
 .b2b-case .b2b-recent--official,.b2b-case .founder-series {padding-block:22px;margin-block:0;scroll-margin-top:76px}
-.b2b-case .piece-index,.b2b-case .piece-role,.b2b-case .b2b-section-heading,.b2b-case .concept-heading>span {display:none}
+.b2b-case .piece-index,.b2b-case .b2b-section-heading,.b2b-case .concept-heading>span {display:none}
 .b2b-case .b2b-piece {gap:18px;margin-block:0 32px}
 .b2b-case .b2b-piece h3 {font-size:23px}
 .b2b-case .b2b-piece h3 span {display:inline}

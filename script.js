@@ -31,17 +31,37 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 if (!reducedMotion && supportsFinePointer && hero && signalStage && signalDisc) {
+  let targetRx = 0, targetRy = 0, currentRx = 0, currentRy = 0;
+  let tiltFrame = null;
+  const stepTilt = () => {
+    currentRx += (targetRx - currentRx) * 0.14;
+    currentRy += (targetRy - currentRy) * 0.14;
+    signalDisc.style.transform = `rotateX(${currentRx.toFixed(2)}deg) rotateY(${currentRy.toFixed(2)}deg)`;
+    if (Math.abs(targetRx - currentRx) > 0.04 || Math.abs(targetRy - currentRy) > 0.04) {
+      tiltFrame = window.requestAnimationFrame(stepTilt);
+    } else {
+      currentRx = targetRx;
+      currentRy = targetRy;
+      signalDisc.style.transform = `rotateX(${currentRx}deg) rotateY(${currentRy}deg)`;
+      tiltFrame = null;
+    }
+  };
+  const scheduleTilt = () => {
+    if (tiltFrame === null) tiltFrame = window.requestAnimationFrame(stepTilt);
+  };
   hero.addEventListener('pointermove', (event) => {
     if (event.pointerType !== 'mouse') return;
     const rect = signalStage.getBoundingClientRect();
     const x = (event.clientX - rect.left) / rect.width - 0.5;
     const y = (event.clientY - rect.top) / rect.height - 0.5;
-    signalDisc.style.setProperty('--ry', `${Math.max(-1, Math.min(1, x)) * 13}deg`);
-    signalDisc.style.setProperty('--rx', `${Math.max(-1, Math.min(1, y)) * -13}deg`);
+    targetRy = Math.max(-1, Math.min(1, x)) * 12;
+    targetRx = Math.max(-1, Math.min(1, y)) * -12;
+    scheduleTilt();
   });
   hero.addEventListener('pointerleave', () => {
-    signalDisc.style.setProperty('--ry', '0deg');
-    signalDisc.style.setProperty('--rx', '0deg');
+    targetRx = 0;
+    targetRy = 0;
+    scheduleTilt();
   });
 }
 

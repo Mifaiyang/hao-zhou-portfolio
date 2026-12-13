@@ -13,17 +13,16 @@ body :is(.hero h1, .chapter-hero h1.display-lines, .project-hero h1.display-line
   line-height: 1.2;
   letter-spacing: -.025em;
 }
-body :is(.hero h1, .chapter-hero h1.display-lines, .lab-work__headline) {
+body :is(.hero h1, .chapter-hero h1.display-lines, .b2b-case-hero h1.display-lines, .lab-work__headline) {
   font-size: var(--type-lead);
 }
-body .project-hero h1.display-lines {
+body .project-hero:not(.b2b-case-hero) h1.display-lines {
   font-size: clamp(37px, 3.75vw, 58px);
   max-width: 100%;
 }
-body .b2b-case-hero h1.display-lines { font-size: clamp(54px, 5.8vw, 86px); }
 body :is(.section-heading, .case-heading, .case-boundary, .lab-pipeline header,
   .b2b-section-heading, .ciff-case-head, .concept-heading, .founder-series-heading,
-  .about-intro) h2, #production-title {
+  .about-intro, .entry-showreel) h2, #production-title {
   font-size: var(--type-section);
   font-weight: 600;
   letter-spacing: -.02em;
@@ -129,7 +128,7 @@ body .hero h1.display-lines {
   border-bottom:1px solid; font-weight:500; font-size:15px;
 }
 .work .project-copy .text-link:hover { color:#6553a4; }
-.work .section-heading h2, .lab-work .lab-work__headline { font-weight:490; }
+.work .section-heading h2, .lab-work .lab-work__headline { font-weight: 600; }
 .lab-work .lab-work__summary > p { max-width:26em; text-wrap:balance; }
 .lab-work .lab-work__summary strong { font-weight:500; }
 .lab-work .case-jumps { margin-top:18px; }
@@ -155,7 +154,16 @@ body .hero h1.display-lines {
   .work .project-copy h3 { font-size: min(3vw, 10.5cqw, 39px); }
 }
 @media (max-width:900px) {
-  .hero .hero-proof { display:none; }
+  .hero .hero-proof {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 14px;
+    margin-top: 26px;
+    padding-top: 18px;
+  }
+  .hero .hero-proof strong { font-size: 13px; }
+  .hero .hero-proof strong span { font-size: 24px; font-weight: 600; }
+  .hero .hero-proof small { font-size: 12px; }
   .hero .hero-intro { margin-top:19px; font-size:15px; }
   .hero .signal-stage { margin-block:28px 0; }
   .hero .hero-actions { margin-top:20px; }
