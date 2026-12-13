@@ -7,6 +7,4 @@
 - SHA-256: `731f22973349404b15a88a99ef3b5dd4104c0965c23b7e485c1f11e84fea99e2`
 - License: SIL Open Font License 1.1, retained locally as `OFL-1.1.txt`
 
-The font is self-hosted for display typography only. Body text and interface controls use the system Chinese sans-serif stack.
-
-The deployed portfolio-display.woff2 is a renamed subset of the above font. Regenerate with python3 tools/subset_font.py (fonttools and brotli) after copy changes.
+These files are retained for the earlier oblique design. The main site now uses upright system fonts and no longer preloads this subset.

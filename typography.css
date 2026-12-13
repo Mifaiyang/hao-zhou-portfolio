@@ -1,0 +1,92 @@
+/* Shared reading hierarchy, after each page's layout rules. */
+:root {
+  --type-lead: clamp(48px, 5.1vw, 76px);
+  --type-section: clamp(32px, 3vw, 44px);
+  --type-project: clamp(28px, 2.65vw, 40px);
+}
+body :is(h1, h2, h3, .lab-work__headline) {
+  text-wrap: balance;
+  line-break: strict;
+}
+body :is(.hero h1, .chapter-hero h1.display-lines, .project-hero h1.display-lines, .lab-work__headline) {
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+body :is(.hero h1, .chapter-hero h1.display-lines, .lab-work__headline) {
+  font-size: var(--type-lead);
+}
+body .project-hero h1.display-lines {
+  font-size: clamp(37px, 3.75vw, 58px);
+  max-width: 100%;
+}
+body .b2b-case-hero h1.display-lines { font-size: clamp(54px, 5.8vw, 86px); }
+body :is(.section-heading, .case-heading, .case-boundary, .lab-pipeline header,
+  .b2b-section-heading, .ciff-case-head, .concept-heading, .founder-series-heading,
+  .about-intro) h2, #production-title {
+  font-size: var(--type-section);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.3;
+}
+body :is(.project h3, .project-ledger .project-entry h2, .b2b-piece h3,
+  .starship-copy h3, .b2b-recent > h3, .reel-copy h4) {
+  font-size: var(--type-project);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  font-weight: 600;
+}
+body .contact h2 { font-size: clamp(40px, 4.4vw, 66px); font-weight: 600; }
+body .hero-proof strong { font-size: clamp(26px, 2.4vw, 36px); font-weight: 600; }
+body .production-art strong { font-size: 7.3cqw; font-weight: 600; }
+body .lab-production__metric { font-weight: 600; letter-spacing: -.02em; }
+body .lab-production__metric--days, body .lab-production__metric--minutes {
+  font-size: clamp(42px, 5vw, 76px);
+}
+body :is(.hero-intro, .chapter-lead, .project-note, .piece-note, .project-copy p, .project-entry__copy p) {
+  text-wrap: pretty;
+  letter-spacing: 0;
+  line-height: 1.75;
+}
+.hero .hero-intro { text-wrap: balance; }
+@media (min-width: 901px) {
+  .hero .hero-intro { max-width: 24em; font-size: clamp(16px, 1.2vw, 18px); margin-top: 24px; }
+  .hero .byline { margin-bottom: 18px; letter-spacing: .06em; }
+  .hero .hero-actions { margin-top: 28px; }
+  .project-copy, .project-entry__copy { container-type: inline-size; }
+  body .project-copy h3, body .project-ledger .project-entry h2 { font-size: min(var(--type-project), 13cqw); }
+}
+@media (max-width: 900px) {
+  :root {
+    --type-lead: clamp(34px, 10.3vw, 52px);
+    --type-section: clamp(24px, 6.8vw, 34px);
+    --type-project: clamp(22px, 6.2vw, 30px);
+  }
+  .about-page .chapter-hero h1.display-lines { font-size: clamp(28px, 7.6vw, 46px); }
+  body .project-hero h1.display-lines { font-size: clamp(27px, 8.3vw, 46px); }
+  body .b2b-case-hero h1.display-lines { font-size: var(--type-lead); }
+  .hero .byline { margin-bottom: 14px; letter-spacing: .06em; }
+  .hero .hero-intro { margin-top: 16px; }
+  .hero .signal-stage { width: min(88%, 345px); margin-block: 26px 38px; }
+  .hero .hero-proof { gap: 20px 12px; }
+  body .contact h2 { font-size: clamp(31px, 8.2vw, 44px); }
+  .projects-page .chapter-hero { min-height: 0; padding-block: 108px 42px; }
+  .projects-page .chapter-index { position: relative; inset: auto; justify-content: flex-end; margin-top: 32px; }
+  body .lab-production .lab-production__metric { font-size: clamp(22px, 6.4vw, 42px); }
+  .lab-work__summary p, .project-note, .chapter-lead, .project-copy p, .project-entry__copy p {
+    font-size: 16px;
+    line-height: 1.7;
+  }
+  body :is(.process-list, .field-story__steps, .evidence-grid, .sales-board) h3 {
+    font-size: clamp(20px, 5.4vw, 26px);
+    line-height: 1.35;
+    font-weight: 600;
+  }
+}
+
+@media (max-width: 640px) {
+  .lab-work #production-title span { display: block; }
+  .projects-page .chapter-main { padding-top: 40px; }
+  .projects-page .section-note { margin-bottom: 26px; }
+  .project-ledger .production-art { margin-top: 12px; }
+}
