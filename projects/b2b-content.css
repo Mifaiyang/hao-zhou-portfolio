@@ -1096,3 +1096,122 @@
   .b2b-case .process-proof--ciff {display:none}
   .b2b-case .reel-meta span::before {content:none}
 }
+
+.b2b-video-frame,
+.starship-video,
+.reel-screen,
+.b2b-video-stage {
+  position: relative;
+}
+
+.b2b-video-stage {
+  min-width: 0;
+}
+
+.video-feedback {
+  position: absolute;
+  z-index: 4;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 16px);
+  padding: 7px 12px;
+  border: 1px solid rgba(247, 248, 252, 0.22);
+  border-radius: 999px;
+  background: rgba(17, 23, 45, 0.86);
+  color: var(--paper);
+  font: 550 12px/1.35 var(--body);
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 24px rgba(8, 11, 22, 0.34);
+  pointer-events: none;
+}
+
+.video-feedback[hidden] {
+  display: none;
+}
+
+.video-feedback__dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--acid);
+}
+
+.video-feedback[data-state="waiting"] .video-feedback__dot,
+.video-feedback[data-state="slow"] .video-feedback__dot {
+  animation: b2b-video-pulse 1.15s ease-in-out infinite;
+}
+
+.video-feedback[data-state="error"] {
+  border-color: rgba(255, 155, 108, 0.62);
+}
+
+.video-feedback[data-state="error"] .video-feedback__dot {
+  background: #ff9b6c;
+}
+
+.video-feedback__text {
+  text-align: center;
+}
+
+.video-feedback__retry {
+  pointer-events: auto;
+  appearance: none;
+  flex: none;
+  min-height: 26px;
+  padding: 3px 11px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--acid);
+  color: var(--ink);
+  font: 700 12px/1 var(--body);
+  cursor: pointer;
+}
+
+.video-feedback__retry[hidden] {
+  display: none;
+}
+
+.video-feedback__retry:hover,
+.video-feedback__retry:focus-visible {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.video-feedback__retry:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 2px;
+}
+
+@keyframes b2b-video-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.82); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video-feedback[data-state="waiting"] .video-feedback__dot,
+  .video-feedback[data-state="slow"] .video-feedback__dot {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .video-feedback {
+    top: 10px;
+    padding: 6px 10px;
+    border-radius: 16px;
+    gap: 6px 8px;
+  }
+
+  .video-feedback__retry {
+    min-height: 32px;
+    padding: 4px 12px;
+  }
+}
