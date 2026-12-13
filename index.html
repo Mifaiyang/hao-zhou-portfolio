@@ -21,14 +21,14 @@
     <script src="./mobile.js?v=20260811-3" defer=""></script>
     <script src="./analytics.js?v=20260812-2" defer=""></script>
     <link rel="stylesheet" href="./desktop.css?v=20261213-5">
-    <link rel="preload" as="script" href="./desktop.js?v=20261213-7">
+    <link rel="preload" as="script" href="./desktop.js?v=20261213-9">
     <link rel="expect" href="#layout-ready" blocking="render" media="not all">
     <script>
       if (new URLSearchParams(location.search).has('focus')) {
         document.querySelector('link[rel="expect"]').media = 'all';
       }
     </script>
-    <link rel="stylesheet" href="./typography.css?v=20261213-7">
+    <link rel="stylesheet" href="./typography.css?v=20261213-9">
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -58,8 +58,8 @@
             <span class="display-line">从现场出发</span>
             <span class="display-line">把想法做出来</span>
           </h1>
-          <p class="hero-intro reveal">我从拍摄和内容运营走进业务现场，现在也在为不同部门搭建 AI 工作流。从<span class="phrase">发现问题</span>、验证方案，到让它真正被人用起来。</p>
-          <div class="hero-actions reveal"><a class="button direct" href="./lab/index.html">看企业 AI 工作台 <span>↗</span></a><a class="button button-ghost" href="#work">全部案例 ↓</a></div>
+          <p class="hero-intro reveal">我拍产品短片，也为团队搭建 AI 工作流。</p>
+          <div class="hero-actions reveal"><a class="button direct" href="#work">看精选项目 <span>↓</span></a></div>
         </div>
 
         <div class="signal-stage" data-signal-stage="" aria-label="内容、影像、AI 与产品组成的创作信号盘">
@@ -67,7 +67,6 @@
           <div class="signal-disc" data-signal-disc=""><div class="disc-grid" aria-hidden="true"></div>
       <button type="button" class="orbit-tag" data-preview="ai" aria-controls="signal-preview" aria-pressed="false">AI 工作流</button><button type="button" class="orbit-tag" data-preview="content" aria-controls="signal-preview" aria-pressed="false">内容</button><button type="button" class="orbit-tag" data-preview="film" aria-controls="signal-preview" aria-pressed="true">影像</button><button type="button" class="orbit-tag" data-preview="product" aria-controls="signal-preview" aria-pressed="false">产品</button>
       <a id="signal-preview" aria-live="polite" href="projects/b2b-content.html" data-case="film"><img alt="" src="./assets/b2b/ciff-red-cover.jpg"><span>B2B 产品短片 ↗</span></a></div>
-          <div class="signal-caption"><span>选择方向预览</span><span>点击圆心查看案例 ↗</span></div>
         </div>
 
         <div class="hero-proof reveal" aria-label="职业成果概览"><div><strong><span>3</span> 个部门</strong><small>共享实时生产看板</small></div><div><strong>约 <span>200</span> 条</strong><small>公司相关视频累计询盘</small></div><div><strong><span>275</span> 次</strong><small>Sony 教程收藏</small></div><div><strong><span>300</span> 万+</strong><small>镜花缘话题播放量</small></div></div>
@@ -115,11 +114,11 @@
     <div><div>以前<strong>按月更新</strong>约 4–5 人分头对表</div>
     <div>现在<strong>实时同步</strong>通过 API 直连 ERP</div></div>
     <span>计划　/　采购　/　销售　/　管理层</span></div></a>
-        <div class="project-copy"><div class="project-meta"><span>项目负责人</span><span>小范围验证</span></div>
-        <h3 class="display-lines">企业 AI 工作台</h3>
-    <p>我从计划生产部的对表工作入手，用 2–3 天做出第一版共享看板。后来，我把跨部门的业务需求带进了企业 AI 工作台。</p>
-    <dl class="project-facts"><div><dt>我的角色</dt><dd>项目负责人，独立调研、主导方案设计与核心开发</dd></div>
-    <div><dt>工作台进展</dt><dd>已接入 ERP 和 DeepSeek，正在小范围验证。</dd></div></dl><a class="text-link" href="./lab/index.html">查看工作台与生产看板 ↗</a></div></article>
+        <div class="project-copy">
+            <div class="project-meta">AI 应用</div>
+            <h3 class="display-lines">企业 AI 工作台</h3>
+            <p>我用 2–3 天做出第一版看板。现在，计划、采购、销售 3 个部门共享实时数据。</p>
+            <a class="text-link" href="./lab/index.html">看改造过程 <span>↗</span></a></div></article>
         <article class="project project-reverse reveal" data-project="" data-case-id="b2b-content">
           <a class="project-visual visual-b2b project-cover-link" href="./projects/b2b-content.html" aria-label="查看 B2B 产品、AI 创意与创始人 IP 内容精选">
             <div class="b2b-media-grid" aria-hidden="true">
@@ -138,14 +137,10 @@
             </div>
           </a>
           <div class="project-copy">
-            <div class="project-meta"><span>B2B 内容体系</span><span>从 0 到 1</span></div>
-            <h3 class="display-lines">一把椅子<br>怎样拍给客户看</h3>
-            <p>棚拍时，我用移动的光线拍清网布和支撑结构。到了上海 CIFF 展会，我把镜头转向产品演示和现场的人。</p>
-            <dl>
-              <div><dt>我的角色</dt><dd>策划 / 脚本 / 拍摄 / 后期 / 发布复盘</dd></div>
-              <div><dt>项目成果</dt><dd>入职以来，公司相关视频累计收到约 200 条询盘。</dd></div>
-            </dl>
-            <a class="text-link" href="./projects/b2b-content.html">查看项目详情 <span>↗</span></a>
+            <div class="project-meta">产品影像</div>
+            <h3 class="display-lines">一把椅子，五种拍法</h3>
+            <p>从棚拍到上海展，我负责策划、拍摄和剪辑。公司相关视频累计收到约 200 条询盘。</p>
+            <a class="text-link" href="./projects/b2b-content.html">选看短片 <span>↗</span></a>
           </div>
         </article>
         <article class="project project-signal reveal" data-project="" data-case-id="sony">
@@ -153,15 +148,11 @@
             <img class="project-cover-image" src="./assets/sony/sony-ftp-cover-wide.jpg" width="1400" height="876" loading="lazy" decoding="async" alt="">
           </a>
           <div class="project-copy">
-            <div class="project-meta"><span>创作者工作流</span><span>AI 协作与产品化</span></div>
-            <h3 class="display-lines">Sony 拍完<br>自动传到 Mac</h3>
-            <p>拍摄中途，我不想每次都停下来拔卡。我把传输要求和设备限制告诉 AI，再拿相机实测，直到这套流程能在日常拍摄中使用。</p>
-            <dl>
-              <div><dt>我的角色</dt><dd>问题定义 / 实机验证 / 迭代决策 / 产品化发布</dd></div>
-              <div><dt>项目成果</dt><dd>工具和教程已公开，教程在整理时已有 275 次收藏。</dd></div>
-            </dl>
+            <div class="project-meta">创作者工具</div>
+            <h3 class="display-lines">拍完，照片就到 Mac</h3>
+            <p>我开源了 Sony 相机传输工具，配套教程已有 275 次收藏。</p>
             <div class="project-links">
-              <a class="text-link" href="./projects/sony.html">查看项目详情 <span>↗</span></a>
+              <a class="text-link" href="./projects/sony.html">看实机演示 <span>↗</span></a>
               <a class="project-secondary-link" href="https://github.com/Mifaiyang/sony-camera-ftp-macos" target="_blank" rel="noreferrer">GitHub 项目 <span>↗</span></a>
             </div>
           </div>
@@ -177,14 +168,10 @@
             <span class="visual-label">运营链路 · 内容 / 达人 / 转化 / 复购</span>
           </div>
           <div class="project-copy">
-            <div class="project-meta"><span>文旅内容</span><span>达人协同</span></div>
-            <h3 class="display-lines">镜花缘<br>从短视频到入园</h3>
-            <p>我负责运营和视频制作。除了拍景区体验，我还拓展达人、跟踪投放效果，在私域里回答游客关于路线、住宿和交通的问题。</p>
-            <dl>
-              <div><dt>主要工作</dt><dd>内容制作 / 达人拓展 / 私域服务 / 投放分析</dd></div>
-              <div><dt>项目成果</dt><dd>含达人分发与二创，项目约有 1,000 条视频，话题播放量超过 300 万。</dd></div>
-            </dl>
-            <a class="text-link" href="./projects/jinghuayuan.html">查看项目详情 <span>↗</span></a>
+            <div class="project-meta">文旅运营</div>
+            <h3 class="display-lines">镜花缘，从短视频到入园</h3>
+            <p>我负责拍摄和达人合作，也回答游客的问题。项目话题播放量超过 300 万。</p>
+            <a class="text-link" href="./projects/jinghuayuan.html">看运营案例 <span>↗</span></a>
           </div>
         </article></section>
 
@@ -263,7 +250,7 @@
       <span>MiSans　×　Space Grotesk</span>
       <span>© <span data-year=""></span></span>
     </footer>
-    <script src="./desktop.js?v=20261213-7"></script>
+    <script src="./desktop.js?v=20261213-9"></script>
     <span hidden id="layout-ready"></span>
     <script src="./script.js?v=20261213-5"></script>
 

@@ -3,26 +3,26 @@
   const profiles = {
     ai: {
       name: 'AI 工作流', project: 'production', label: '企业 AI 工作台', href: 'lab/index.html',
-      intro: '我负责公司的企业 AI 工作台，从业务调研到核心开发。最早从计划生产部的二十来张表入手，现在计划、采购和销售都能实时查看同一张看板。',
+      intro: '我负责企业 AI 工作台，从业务调研到核心开发。',
     },
     content: {
       name: '内容', project: 'b2b-content', label: '相关视频约 200 条询盘', href: 'projects/b2b-content.html',
       image: 'b2b/founder-cover-intro.jpg',
-      intro: '公司原先没有专门的视频岗位。我从选题、脚本到拍摄和发布复盘，把产品细节、工厂和展会现场拍给客户看。',
+      intro: '我从零搭建公司的产品视频内容，从选题做到发布。',
     },
     film: {
       name: '影像', project: 'b2b-content', label: 'B2B 产品短片', href: 'projects/b2b-content.html',
       image: 'b2b/ciff-red-cover.jpg', video: 'b2b/ciff-red-chair.mp4',
-      intro: '我拍产品，也拍做产品的人。一把椅子，从网布的纹理到展会现场的产品演示，镜头要回答的问题各不相同。',
+      intro: '从摄影棚到展会，我拍产品，也拍使用它的人。',
     },
     product: {
       name: '产品', project: 'sony', label: 'Sony 自动传到 Mac', href: 'projects/sony.html',
       image: 'sony/sony-ftp-poster.jpg', video: 'sony/sony-ftp-demo.mp4',
-      intro: '拍完总要拔卡导素材，我想省掉这一步。我和 AI 一起做了一个自动传输工具，在自己的相机和 Mac 上反复测试，再把工具和教程公开。',
+      intro: '我把自己拍摄时遇到的问题，做成了开源工具。',
     },
     growth: {
       name: '文旅运营', project: 'jinghuayuan', label: '镜花缘 · 文旅运营', href: 'projects/jinghuayuan.html',
-      intro: '在镜花缘，我负责新项目的运营和视频制作。除了拍视频，我还拓展达人、分析投放，在私域里直接回答游客的问题。',
+      intro: '我做景区运营，从拍短视频到跟进游客入园。',
     },
   };
   const requested = new URLSearchParams(location.search).get('focus');

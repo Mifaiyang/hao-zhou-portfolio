@@ -21,8 +21,8 @@
     <script src="./production-motion.js?v=2" defer=""></script>
     <script src="../mobile.js?v=20260811-3" defer=""></script>
     <link rel="stylesheet" href="../desktop.css?v=20261213-5">
-    <link rel="preload" as="script" href="../desktop.js?v=20261213-7">
-    <link rel="stylesheet" href="../typography.css?v=20261213-7">
+    <link rel="preload" as="script" href="../desktop.js?v=20261213-9">
+    <link rel="stylesheet" href="../typography.css?v=20261213-9">
   </head>
   <body class="lab-page">
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -48,8 +48,7 @@
             <p class="lab-work__headline">企业 AI 工作台</p>
             <div class="lab-work__summary">
             <p><strong>项目负责人 · 小范围验证中</strong></p>
-            <p>我独立调研业务，主导方案设计，借助 AI 完成前后端核心开发。工作台已接入 ERP 和 DeepSeek API，支持用户身份管理和分级授权。</p>
-            <p>正在开发库存积压识别和 MCP 服务，下一步让管理层能直接提问，并让采购提前收到风险提醒。</p>
+            <p>我独立调研业务，主导方案设计，借助 AI 完成核心开发。</p>
             <div class="case-jumps"><a href="#sales">销售管理 ↓</a><a href="#subtitles">字幕翻译 ↓</a><a href="#finance">出口单证 ↓</a></div>
           </div>
           </header>
@@ -87,7 +86,9 @@
           </article>
 
           <section class="lab-pipeline" aria-label="跨部门工作记录">
-            <section class="field-story" aria-labelledby="decision-title">
+            <details class="build-notes">
+              <summary>看改造过程与系统架构</summary>
+              <section class="field-story" aria-labelledby="decision-title">
               <header>
                 <p>计划生产部　/　改造过程</p>
                 <h2 id="decision-title">我为什么绕开<br>那二十来张表</h2>
@@ -113,17 +114,18 @@
               </div>
             </section>
             <figure class="workbench-map">
-              <figcaption>企业 AI 工作台　/　系统架构示意</figcaption>
+              <figcaption>工作台已接入 ERP 与 DeepSeek API，支持分级授权</figcaption>
               <div><span>ERP 业务数据<br>DeepSeek API</span><b>工作台后端<br>用户身份与权限</b><span>业务人员<br>工作台页面</span></div>
-              <p>开发中　库存积压识别 · MCP 服务　　／　　下一步　自然语言查询 · 采购预警</p>
+              <p>正在开发库存积压识别和 MCP 服务，下一步支持自然语言查询和采购预警。</p>
             </figure>
+            </details>
             <section class="trade" id="sales" aria-labelledby="sales-title">
               <header>
-                <p>销售管理　/　回款填报与周报分发</p>
-                <h2 id="sales-title">回款催填、周报分发，交给 AI</h2>
+                <p>销售管理</p>
+                <h2 id="sales-title">让 AI 催填回款、分发周报</h2>
                 <span>业务在用</span>
               </header>
-              <p class="trade-lead">以前，销管同事要反复查名单、催业务员填表，再把周报整理好分发出去。现在，AI 接手了这部分例行工作。销管同事腾出了时间，开始支援新媒体团队发布海外视频。</p>
+              <p class="trade-lead">销管同事腾出了时间，开始帮新媒体团队发布海外视频。</p>
               <div class="sales-board">
                 <div class="sales-path">
                   <h3>销管每天盯的三件事</h3>
@@ -152,11 +154,11 @@
             </section>
             <section class="trade" id="subtitles" aria-labelledby="captions-title">
               <header>
-                <p>内容营销　/　中英字幕工作流</p>
-                <h2 id="captions-title">这次改过的译法，下次接着用</h2>
+                <p>中英字幕</p>
+                <h2 id="captions-title">改过的译法，下次接着用</h2>
                 <span>日常使用中</span>
               </header>
-              <p class="trade-lead">同一个产品术语，每支片子都要再改一遍。我把团队确认过的表达留给下一次翻译。现在处理熟悉的产品内容，基本不用再逐条审核或修改英文字幕。</p>
+              <p class="trade-lead">熟悉的产品片，现在基本不用再逐条审校英文字幕。</p>
               <div class="caption-cycle">
                 <ol class="case-route"><li>中文 SRT</li><li>AI 参考记忆翻译</li><li>核对字幕结构</li><li>原时间轴输出英文</li></ol>
                 <div><b>有新改法时</b><span>在 Excel 修订</span><span>进入候选区</span><span>确认后更新翻译记忆</span><strong>↶ 下次初译复用</strong></div>
@@ -166,10 +168,10 @@
             <section id="finance" class="trade" aria-labelledby="trade-title">
               <header>
                 <p>财务　/　出口单证审核工作台</p>
-                <h2 id="trade-title">一票出口业务，如何核对多份单据？</h2>
+                <h2 id="trade-title">一票业务，如何核对多份单据？</h2>
                 <span>V0.1 已交付 · 待历史单据验收</span>
               </header>
-              <p class="trade-lead">我和财务把审核单位定为“一票业务”。文件传齐了，还得确认它们属于同一票。我把归档、核对、生成草稿和人工复核放在一个页面里。</p>
+              <p class="trade-lead">文件传齐了，还得确认它们属于同一票。工作台先找出缺件和错配，再由财务复核。</p>
               <figure class="trade-map">
                 <figcaption>出口业务单证自动化流程 <span>业务方案 · 五个环节</span></figcaption>
                 <ol>
@@ -321,6 +323,6 @@
     </main>
 
     <footer class="chapter-footer">周灏 · AI 与工作流</footer>
-    <script src="../analytics.js?v=20260812-2" defer=""></script><script src="../desktop.js?v=20261213-7"></script>
+    <script src="../analytics.js?v=20260812-2" defer=""></script><script src="../desktop.js?v=20261213-9"></script>
 
 </body></html>
