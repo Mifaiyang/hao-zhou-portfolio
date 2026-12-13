@@ -59,7 +59,7 @@
       preview.href = destination.href;
       preview.dataset.case = key;
       preview.innerHTML = item.image
-        ? `<img alt="" src="./assets/${item.image}"><span>${item.label} ↗</span>`
+        ? `<img loading="lazy" alt="" src="./assets/${item.image}"><span>${item.label} ↗</span>`
         : `<span>${item.label}</span><strong>${key==='ai'?'实时同步':'300 万+'}</strong><span>${key==='ai'?'查看生产看板案例':'项目话题播放'} ↗</span>`;
     }
     function play() {

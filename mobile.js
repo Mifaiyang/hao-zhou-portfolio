@@ -34,6 +34,17 @@
 
   if (!contact || !contactButton || !contactPopover) return;
 
+  const qr = contactPopover.querySelector('img[data-qr]');
+  const loadContact = () => {
+    if (qr?.dataset.qr) {
+      qr.src = qr.dataset.qr;
+      delete qr.dataset.qr;
+    }
+  };
+  for (const event of ['pointerenter', 'focusin', 'click']) {
+    contact.addEventListener(event, loadContact, {once:true, capture:true});
+  }
+
   if (!contactPopover.id) contactPopover.id = 'contact-popover';
   contactPopover.setAttribute('role', 'dialog');
   contactPopover.setAttribute('aria-label', '微信联系方式');
@@ -110,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
     button.type = 'button';
     if (options.poster) {
       const poster = make('img', 'phone-poster');
-      poster.src = '../assets/b2b/' + options.poster;
+      poster.src = '../assets/thumbs/' + options.poster;
       poster.alt = '';
       button.prepend(poster);
     }
@@ -182,11 +193,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function compactFilms() {
     const chapters = [
-      ['.b2b-selection', '产品影像', 'light-shadow-poster.jpg'],
-      ['.b2b-recent--official', '产品与工厂', 'recent/breathe.jpg'],
-      ['.ciff-exhibition', '上海 CIFF', 'ciff-shanghai/flash.webp'],
-      ['.concept-series', 'AI 创意', 'mars-landscape.webp'],
-      ['.founder-series', '创始人 IP', 'founder-cover-intro.jpg']
+      ['.b2b-selection', '产品影像', 'light.webp'],
+      ['.b2b-recent--official', '产品与工厂', 'breathe.webp'],
+      ['.ciff-exhibition', '上海 CIFF', 'flash.webp'],
+      ['.concept-series', 'AI 创意', 'mars.webp'],
+      ['.founder-series', '创始人 IP', 'founder.webp']
     ];
     for (const [selector, label, poster] of chapters) {
       const panel = document.querySelector(selector);
@@ -223,4 +234,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   narrow.addEventListener('change', init);
   init();
+
+  // Native lazy loading can run before the compact sections collapse.
+  const images = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      target.src = target.dataset.deferred;
+      delete target.dataset.deferred;
+      images.unobserve(target);
+    }
+  }, {rootMargin: '320px 0px'});
+  document.querySelectorAll('img[data-deferred]').forEach(img => images.observe(img));
 });

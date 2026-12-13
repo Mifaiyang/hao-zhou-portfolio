@@ -13,15 +13,15 @@
     <title>周灏｜内容 × 影像 × AI</title>
     <link rel="canonical" href="./">
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="./assets/fonts/misans/MiSansVF.3ee7f36171786397.50.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="./assets/fonts/misans/fonts.css?v=2">
+    <link rel="preload" href="./assets/fonts/misans/MiSansVF.3ee7f36171786397.50.woff2" media="(min-width: 901px)" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./assets/fonts/misans/fonts.css?v=2" media="(min-width: 901px)">
     <link rel="stylesheet" href="./shared.css?v=20261213-8">
     <link rel="stylesheet" href="./styles.css?v=20261213-5">
     <link rel="stylesheet" href="./mobile.css?v=20261213-10">
-    <script src="./mobile.js?v=20261213-11" defer=""></script>
+    <script src="./mobile.js?v=20261213-13" defer=""></script>
     <script src="./analytics.js?v=20260812-2" defer=""></script>
     <link rel="stylesheet" href="./desktop.css?v=20261213-5">
-    <link rel="preload" as="script" href="./desktop.js?v=20261213-9">
+    <link rel="preload" as="script" href="./desktop.js?v=20261213-13">
     <link rel="expect" href="#layout-ready" blocking="render" media="not all">
     <script>
       if (new URLSearchParams(location.search).has('focus')) {
@@ -29,7 +29,7 @@
       }
     </script>
     <link rel="stylesheet" href="./typography.css?v=20261213-9">
-    <link rel="stylesheet" href="./compact.css?v=20261213-11" media="(max-width: 900px)">
+    <link rel="stylesheet" href="./compact.css?v=20261213-13" media="(max-width: 900px)">
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -48,7 +48,7 @@
         <a href="./lab/index.html">AI 与工作流</a>
         <a href="./about/index.html">关于我</a>
       </nav>
-      <div class="resume-contact"><button class="nav-cta" type="button" aria-label="联系我，悬停查看微信二维码">联系我</button><div class="resume-contact__popover"><img src="./assets/wechat-qr.png" alt="微信二维码，扫码添加微信"><p>微信联系我<br>扫码添加微信</p></div></div>
+      <div class="resume-contact"><button class="nav-cta" type="button" aria-label="联系我，悬停查看微信二维码">联系我</button><div class="resume-contact__popover"><img data-qr="./assets/wechat-qr.png" alt="微信二维码，扫码添加微信"><p>微信联系我<br>扫码添加微信</p></div></div>
     </header>
 
     <main id="main">
@@ -67,7 +67,7 @@
           <div class="signal-halo" aria-hidden="true"></div>
           <div class="signal-disc" data-signal-disc=""><div class="disc-grid" aria-hidden="true"></div>
       <button type="button" class="orbit-tag" data-preview="ai" aria-controls="signal-preview" aria-pressed="false">AI 工作流</button><button type="button" class="orbit-tag" data-preview="content" aria-controls="signal-preview" aria-pressed="false">内容</button><button type="button" class="orbit-tag" data-preview="film" aria-controls="signal-preview" aria-pressed="true">影像</button><button type="button" class="orbit-tag" data-preview="product" aria-controls="signal-preview" aria-pressed="false">产品</button>
-      <a id="signal-preview" aria-live="polite" href="projects/b2b-content.html" data-case="film"><img alt="" src="./assets/b2b/ciff-red-cover.jpg"><span>B2B 产品短片 ↗</span></a></div>
+      <a id="signal-preview" aria-live="polite" href="projects/b2b-content.html" data-case="film"><img loading="lazy" alt="" src="./assets/b2b/ciff-red-cover.jpg"><span>B2B 产品短片 ↗</span></a></div>
         </div>
 
         <div class="hero-proof reveal" aria-label="职业成果概览"><div><strong><span>3</span> 个部门</strong><small>共享实时生产看板</small></div><div><strong>约 <span>200</span> 条</strong><small>公司相关视频累计询盘</small></div><div><strong><span>275</span> 次</strong><small>Sony 教程收藏</small></div><div><strong><span>300</span> 万+</strong><small>镜花缘话题播放量</small></div></div>
@@ -124,15 +124,15 @@
           <a class="project-visual visual-b2b project-cover-link" href="./projects/b2b-content.html" aria-label="查看 B2B 产品、AI 创意与创始人 IP 内容精选">
             <div class="b2b-media-grid" aria-hidden="true">
               <figure class="b2b-media-card b2b-media-card--light">
-                <img src="./assets/b2b/light-shadow-poster.jpg" alt="" loading="lazy" decoding="async">
+                <img data-deferred="./assets/b2b/light-shadow-poster.jpg" alt="" loading="lazy" decoding="async">
                 <figcaption>产品光影</figcaption>
               </figure>
               <figure class="b2b-media-card b2b-media-card--founder">
-                <img src="./assets/b2b/founder-cover-intro.jpg" alt="" loading="lazy" decoding="async">
+                <img data-deferred="./assets/b2b/founder-cover-intro.jpg" alt="" loading="lazy" decoding="async">
                 <figcaption>创始人 IP</figcaption>
               </figure>
               <figure class="b2b-media-card b2b-media-card--ai">
-                <img src="./assets/b2b/ai-creative-cover.jpg" alt="" loading="lazy" decoding="async">
+                <img data-deferred="./assets/b2b/ai-creative-cover.jpg" alt="" loading="lazy" decoding="async">
                 <figcaption>AI 创意</figcaption>
               </figure>
             </div>
@@ -146,7 +146,7 @@
         </article>
         <article class="project project-signal reveal" data-project="" data-case-id="sony">
           <a class="project-visual project-cover-link" href="./projects/sony.html" aria-label="查看 Sony 自动传输到 Mac 项目详情">
-            <img class="project-cover-image" src="./assets/sony/sony-ftp-cover-wide.jpg" width="1400" height="876" loading="lazy" decoding="async" alt="">
+            <img class="project-cover-image" data-deferred="./assets/sony/sony-ftp-cover-wide.jpg" width="1400" height="876" loading="lazy" decoding="async" alt="">
           </a>
           <div class="project-copy">
             <div class="project-meta">创作者工具</div>
@@ -251,7 +251,7 @@
       <span>MiSans　×　Space Grotesk</span>
       <span>© <span data-year=""></span></span>
     </footer>
-    <script src="./desktop.js?v=20261213-9"></script>
+    <script src="./desktop.js?v=20261213-13"></script>
     <span hidden id="layout-ready"></span>
     <script src="./script.js?v=20261213-5"></script>
 

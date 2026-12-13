@@ -59,6 +59,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (source.getAttribute("src") !== nextSource) {
         video.pause();
         source.setAttribute("src", nextSource);
+        delete video.dataset.poster;
         video.poster = cover.dataset.videoPoster;
         video.load();
       }
@@ -91,7 +92,7 @@ document.addEventListener("DOMContentLoaded", () => {
     reel.id='recent-product-factory';
 
     reel.querySelector('.reel-meta').prepend(heading);
-    const shots=['p7-product.webp','factory-aerial.webp','breathe.jpg','e1.png'];
+    const shots=['p7-product.webp','factory-aerial.webp','breathe.jpg','e1.webp'];
     const labels=['P7 桌搭','肇庆工厂','松弛感','E1 开箱'];
     const times=['00:15','00:21','00:13','00:27'];
     const films=[...section.querySelectorAll('article')].map((article,i)=>{
@@ -112,7 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
       video.addEventListener('play',updateLabel);
       video.addEventListener('pause',updateLabel);
       reel.querySelector('.reel-covers').append(button);
-      video.poster=button.firstChild.src;
+      video.dataset.poster=button.firstChild.src;
       reel.firstElementChild.append(video);
       const cue=()=>{show(i,false);video.focus({preventScroll:true})};
       article.addEventListener('cue-film',cue);
@@ -237,6 +238,11 @@ document.addEventListener("DOMContentLoaded", () => {
   function layout() {
     const visibility = new IntersectionObserver(entries=>{
       for (const entry of entries) {
+        const video = entry.target;
+        if (entry.isIntersecting && video.dataset.poster) {
+          video.poster = video.dataset.poster;
+          delete video.dataset.poster;
+        }
         if (!entry.isIntersecting && !entry.target.paused && document.pictureInPictureElement !== entry.target) entry.target.pause();
       }
     });
@@ -248,7 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
     addCues('.starship-feature',[[3,'发射塔'],[6,'发射'],[18,'火星地表']]);
 
     const red = find('#storyboard video');
-    red.poster = '../assets/b2b/red-studio.webp';
+    red.dataset.poster = '../assets/b2b/red-studio.webp';
     const board = find('.process-proof');
     find('#storyboard .b2b-piece-copy').append(board);
     const sheet = board.querySelector('img');
@@ -277,7 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
     dialog.onclose=()=>dialog.classList.remove('full-size');
 
     const heroMars = find('.starship-video video');
-    heroMars.poster='../assets/b2b/mars-landscape.webp';
+    heroMars.dataset.poster='../assets/b2b/mars-landscape.webp';
     const mars = find('.starship-feature');
     find('.concept-heading').after(mars);
   }

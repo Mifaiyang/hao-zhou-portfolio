@@ -7,19 +7,19 @@
     <meta name="theme-color" content="#aaa2e8">
     <title>B2B 内容精选｜周灏</title>
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="../assets/fonts/misans/MiSansVF.3ee7f36171786397.50.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="../assets/fonts/misans/fonts.css?v=2">
+    <link rel="preload" href="../assets/fonts/misans/MiSansVF.3ee7f36171786397.50.woff2" media="(min-width: 901px)" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../assets/fonts/misans/fonts.css?v=2" media="(min-width: 901px)">
     <link rel="stylesheet" href="../shared.css?v=20261213-8">
     <link rel="stylesheet" href="./project-placeholder.css?v=20261202-1">
     <link rel="stylesheet" href="./b2b-content.css?v=20261213-12">
     <link rel="stylesheet" href="../mobile.css?v=20261213-10">
-    <script src="../mobile.js?v=20261213-11" defer=""></script>
+    <script src="../mobile.js?v=20261213-13" defer=""></script>
     <script src="../analytics.js?v=20261202-1" defer=""></script>
-    <script src="./b2b-content.js?v=20261213-12" defer=""></script>
+    <script src="./b2b-content.js?v=20261213-13" defer=""></script>
     <link rel="stylesheet" href="../desktop.css?v=20261213-5">
-    <link rel="preload" as="script" href="../desktop.js?v=20261213-7">
+    <link rel="preload" as="script" href="../desktop.js?v=20261213-13">
     <link rel="stylesheet" href="../typography.css?v=20261213-7">
-    <link rel="stylesheet" href="../compact.css?v=20261213-11" media="(max-width: 900px)">
+    <link rel="stylesheet" href="../compact.css?v=20261213-13" media="(max-width: 900px)">
   </head>
   <body class="b2b-case">
     <a class="skip-link" href="#content">跳到内容</a>
@@ -39,7 +39,7 @@
         <div class="resume-contact">
           <button class="project-resume" type="button">联系我</button>
           <div class="resume-contact__popover">
-            <img src="../assets/wechat-qr.png" alt="微信二维码，扫码添加微信">
+            <img data-qr="../assets/wechat-qr.png" alt="微信二维码，扫码添加微信">
             <p>微信联系我<br>扫码添加微信</p>
           </div>
         </div>
@@ -55,15 +55,15 @@
 
         <div class="b2b-hero-stack" aria-label="产品棚拍、工厂现场与 AIGC 概念影像精选">
           <figure class="hero-card hero-card--light">
-            <img src="../assets/b2b/light-shadow-poster.jpg" alt="光线扫过黑色椅背网布">
+            <img loading="lazy" data-deferred="../assets/b2b/light-shadow-poster.jpg" alt="光线扫过黑色椅背网布">
             <figcaption>光影　/　00:20</figcaption>
           </figure>
           <figure class="hero-card hero-card--factory">
-            <img src="../assets/b2b/ciff-shanghai/flash.webp" alt="上海 CIFF 展会与陆家嘴天际线">
+            <img loading="lazy" data-deferred="../assets/b2b/ciff-shanghai/flash.webp" alt="上海 CIFF 展会与陆家嘴天际线">
             <figcaption>上海 CIFF</figcaption>
           </figure>
           <figure class="hero-card hero-card--ai">
-            <img src="../assets/b2b/ai-creative-cover.jpg" alt="人体工学椅十二种坐姿 AIGC 创意短片封面">
+            <img loading="lazy" data-deferred="../assets/b2b/ai-creative-cover.jpg" alt="人体工学椅十二种坐姿 AIGC 创意短片封面">
             <figcaption>十二种坐姿　/　00:21</figcaption>
           </figure>
           <span class="hero-stack-note">14 FILMS　/　05 CHAPTERS</span>
@@ -92,7 +92,7 @@
             <p class="piece-role"><strong>我的职责</strong>卖点拆解 / 灯光与机位 / 实拍 / 剪辑 / 调色</p>
           </div>
           <div class="b2b-video-frame b2b-video-frame--three-four">
-            <video controls="" playsinline="" preload="none" poster="../assets/b2b/light-shadow-poster.jpg">
+            <video controls="" playsinline="" preload="none" data-poster="../assets/b2b/light-shadow-poster.jpg">
               <source src="../assets/b2b/light-shadow.mp4?v=20261201-audio" type="video/mp4">
               当前浏览器不支持视频播放。
             </video>
@@ -101,7 +101,7 @@
 
         <article class="b2b-piece b2b-piece--ciff" id="storyboard">
           <div class="b2b-video-frame b2b-video-frame--three-four">
-            <video controls="" playsinline="" preload="none" poster="../assets/b2b/ciff-red-cover.jpg">
+            <video controls="" playsinline="" preload="none" data-poster="../assets/b2b/ciff-red-cover.jpg">
               <source src="../assets/b2b/ciff-red-chair.mp4?v=20261201-audio" type="video/mp4">
               当前浏览器不支持视频播放。
             </video>
@@ -115,7 +115,7 @@
         </article>
 
         <figure class="process-proof process-proof--ciff">
-          <img loading="lazy" src="../assets/b2b/ciff-director-board.png" alt="CIFF 产品短片导演手稿，包含八个镜头、焦段、灯光和机位说明" loading="lazy">
+          <img loading="lazy" src="../assets/b2b/ciff-director-board.png" alt="CIFF 产品短片导演手稿，包含八个镜头、焦段、灯光和机位说明">
           <figcaption>点击放大导演手稿　↗︎</figcaption>
         </figure>
       </section>
@@ -124,7 +124,7 @@
         <h3 id="recent-product-factory">产品与工厂</h3>
         <div class="b2b-recent-grid">
           <article class="b2b-recent-film">
-            <video controls="" playsinline="" preload="none" poster="../assets/b2b/recent/p7-product.webp" aria-labelledby="p7-product-title">
+            <video controls="" playsinline="" preload="none" data-poster="../assets/b2b/recent/p7-product.webp" aria-labelledby="p7-product-title">
               <source src="../assets/b2b/recent/p7-product.mp4?v=20261201-audio" type="video/mp4">
               当前浏览器不支持视频播放。
             </video>
@@ -135,7 +135,7 @@
             </div>
           </article>
           <article class="b2b-recent-film">
-            <video controls="" playsinline="" preload="none" poster="../assets/b2b/recent/factory-nov16.webp" aria-labelledby="factory-nov16-title">
+            <video controls="" playsinline="" preload="none" data-poster="../assets/b2b/recent/factory-nov16.webp" aria-labelledby="factory-nov16-title">
               <source src="../assets/b2b/recent/factory-nov16.mp4?v=20261201-audio" type="video/mp4">
               当前浏览器不支持视频播放。
             </video>
@@ -148,12 +148,12 @@
         </div>
         <div id="pair">
           <article id="breathe">
-            <video controls="" playsinline="" preload="none" aria-label="给自己一点松弛感" poster="../assets/b2b/recent/breathe.jpg" src="../assets/b2b/recent/breathe.mp4"></video>
+            <video controls="" playsinline="" preload="none" aria-label="给自己一点松弛感" data-poster="../assets/b2b/recent/breathe.jpg" src="../assets/b2b/recent/breathe.mp4"></video>
             <h4>给自己一点松弛感 <time datetime="PT13S">00:13</time></h4>
             <p>人群匆匆穿过街口，她却坐了下来。我把这片刻的放松拍成了一场从书房到冰湖的旅行。</p>
           </article>
           <article id="e1">
-            <video controls="" playsinline="" preload="none" aria-label="E1 Ultra 开箱" poster="../assets/b2b/recent/e1.png" src="../assets/b2b/recent/e1.mp4"></video>
+            <video controls="" playsinline="" preload="none" aria-label="E1 Ultra 开箱" data-poster="../assets/b2b/recent/e1.webp" src="../assets/b2b/recent/e1.mp4"></video>
             <h4>E1 Ultra 开箱 <time datetime="PT27S">00:27</time></h4>
             <p>剪断、撕开、按下。手上的动作定了剪辑的节奏。</p>
           </article>
@@ -178,34 +178,34 @@
           <h3>展会现场 · 七张作品封面</h3>
           <ul class="ciff-exhibition-grid">
             <li>
-              <div class="ciff-exhibition-cover"><img src="../assets/b2b/ciff-shanghai/preview.webp" alt="" width="420" height="560" loading="lazy" decoding="async"></div>
+              <div class="ciff-exhibition-cover"><img loading="lazy" data-deferred="../assets/b2b/ciff-shanghai/preview.webp" alt="" width="420" height="560" loading="lazy" decoding="async"></div>
               <h4>上海展预热</h4>
             </li>
             <li>
-              <div class="ciff-exhibition-cover"><img src="../assets/b2b/ciff-shanghai/arrival.webp" alt="" width="420" height="560" loading="lazy" decoding="async"></div>
+              <div class="ciff-exhibition-cover"><img loading="lazy" data-deferred="../assets/b2b/ciff-shanghai/arrival.webp" alt="" width="420" height="560" loading="lazy" decoding="async"></div>
               <h4>上海 CIFF 我们来了</h4>
             </li>
             <li>
-              <div class="ciff-exhibition-cover"><img src="../assets/b2b/ciff-shanghai/flash.webp" alt="" width="420" height="560" loading="lazy" decoding="async"><time datetime="PT16S">00:16</time></div>
+              <div class="ciff-exhibition-cover"><img loading="lazy" data-deferred="../assets/b2b/ciff-shanghai/flash.webp" alt="" width="420" height="560" loading="lazy" decoding="async"><time datetime="PT16S">00:16</time></div>
               <h4>展会直击快闪</h4>
               <p>用城市镜头交代展会发生在哪里。</p>
             </li>
             <li>
-              <div class="ciff-exhibition-cover"><img src="../assets/b2b/ciff-shanghai/host.webp" alt="" width="420" height="560" loading="lazy" decoding="async"><time datetime="PT1M25S">01:25</time></div>
+              <div class="ciff-exhibition-cover"><img loading="lazy" data-deferred="../assets/b2b/ciff-shanghai/host.webp" alt="" width="420" height="560" loading="lazy" decoding="async"><time datetime="PT1M25S">01:25</time></div>
               <h4>展会直击 · 畅总出镜</h4>
               <p>由现场出镜人介绍展会。</p>
             </li>
             <li>
-              <div class="ciff-exhibition-cover"><img src="../assets/b2b/ciff-shanghai/booth.webp" alt="" width="420" height="560" loading="lazy" decoding="async"><time datetime="PT1M">01:00</time></div>
+              <div class="ciff-exhibition-cover"><img loading="lazy" data-deferred="../assets/b2b/ciff-shanghai/booth.webp" alt="" width="420" height="560" loading="lazy" decoding="async"><time datetime="PT1M">01:00</time></div>
               <h4>展品与展厅理念</h4>
               <p>用展位画面交代品牌与产品展陈。</p>
             </li>
             <li>
-              <div class="ciff-exhibition-cover"><img src="../assets/b2b/ciff-shanghai/creator-tour.webp" alt="" width="420" height="560" loading="lazy" decoding="async"></div>
+              <div class="ciff-exhibition-cover"><img loading="lazy" data-deferred="../assets/b2b/ciff-shanghai/creator-tour.webp" alt="" width="420" height="560" loading="lazy" decoding="async"></div>
               <h4>达人探展</h4>
             </li>
             <li>
-              <div class="ciff-exhibition-cover"><img src="../assets/b2b/ciff-shanghai/closing.webp" alt="" width="420" height="560" loading="lazy" decoding="async"><time datetime="PT42S">00:42</time></div>
+              <div class="ciff-exhibition-cover"><img loading="lazy" data-deferred="../assets/b2b/ciff-shanghai/closing.webp" alt="" width="420" height="560" loading="lazy" decoding="async"><time datetime="PT42S">00:42</time></div>
               <h4>展会收官</h4>
               <p>用展会与品牌画面给这轮内容收尾。</p>
             </li>
@@ -248,7 +248,7 @@
           <h3 id="recent-ai-films">AI 创意新作</h3>
           <div class="b2b-recent-grid">
             <article class="b2b-recent-film">
-              <video controls="" playsinline="" preload="none" poster="../assets/b2b/recent/p7-halloween.webp" aria-labelledby="p7-halloween-title">
+              <video controls="" playsinline="" preload="none" data-poster="../assets/b2b/recent/p7-halloween.webp" aria-labelledby="p7-halloween-title">
                 <source src="../assets/b2b/recent/p7-halloween.mp4?v=20261201-audio" type="video/mp4">
                 当前浏览器不支持视频播放。
               </video>
@@ -259,7 +259,7 @@
               </div>
             </article>
             <article class="b2b-recent-film">
-              <video controls="" playsinline="" preload="none" poster="../assets/b2b/recent/scenes-nov10.webp" aria-labelledby="scenes-nov10-title">
+              <video controls="" playsinline="" preload="none" data-poster="../assets/b2b/recent/scenes-nov10.webp" aria-labelledby="scenes-nov10-title">
                 <source src="../assets/b2b/recent/scenes-nov10.mp4?v=20261201-audio" type="video/mp4">
                 当前浏览器不支持视频播放。
               </video>
@@ -280,7 +280,7 @@
             <p class="piece-role"><strong>个人独立完成</strong>创意 / 生成与筛选 / 剪辑 / 调色</p>
           </div>
           <div class="b2b-video-frame b2b-video-frame--three-four">
-            <video controls="" playsinline="" preload="none" poster="../assets/b2b/ai-creative-cover.jpg">
+            <video controls="" playsinline="" preload="none" data-poster="../assets/b2b/ai-creative-cover.jpg">
               <source src="../assets/b2b/ai-creative.mp4?v=20261201-audio" type="video/mp4">
               当前浏览器不支持视频播放。
             </video>
@@ -289,7 +289,7 @@
 
         <article class="starship-feature">
           <div class="starship-video">
-            <video controls="" playsinline="" preload="none" poster="../assets/b2b/starship-cover.jpg">
+            <video controls="" playsinline="" preload="none" data-poster="../assets/b2b/starship-cover.jpg">
               <source src="../assets/b2b/starship-concept.mp4?v=20261201-audio" type="video/mp4">
               当前浏览器不支持视频播放。
             </video>
@@ -314,7 +314,7 @@
 
         <div class="founder-series-layout">
           <div class="founder-player" data-founder-player="">
-            <video data-founder-video="" controls="" playsinline="" preload="none" poster="../assets/b2b/founder-ip/04-warehouse.jpg">
+            <video data-founder-video="" controls="" playsinline="" preload="none" data-poster="../assets/b2b/founder-ip/04-warehouse.jpg">
               <source src="../assets/b2b/founder-ip/04-warehouse.mp4?v=20261201-audio" type="video/mp4">
               当前浏览器不支持视频播放。
             </video>
@@ -322,16 +322,16 @@
 
           <div class="founder-cover-grid" aria-label="选择一条创始人 IP 视频播放">
             <button class="founder-cover" type="button" aria-pressed="false" data-video-src="../assets/b2b/founder-ip/01-intro.mp4?v=20261201-audio" data-video-poster="../assets/b2b/founder-ip/01-intro.jpg" data-video-title="终于鼓起勇气，和大家见面">
-              <img src="../assets/b2b/founder-ip/01-intro.jpg" alt="创始人 IP 系列人物开场封面">
+              <img loading="lazy" data-deferred="../assets/b2b/founder-ip/01-intro.jpg" alt="创始人 IP 系列人物开场封面">
             </button>
             <button class="founder-cover" type="button" aria-pressed="false" data-video-src="../assets/b2b/founder-ip/02-eighteen.mp4?v=20261201-audio" data-video-poster="../assets/b2b/founder-ip/02-eighteen.jpg" data-video-title="别让铁饭碗，困住十八岁的人生">
-              <img src="../assets/b2b/founder-ip/02-eighteen.jpg" alt="创始人讲述十八岁经历的视频封面">
+              <img loading="lazy" data-deferred="../assets/b2b/founder-ip/02-eighteen.jpg" alt="创始人讲述十八岁经历的视频封面">
             </button>
             <button class="founder-cover" type="button" aria-pressed="false" data-video-src="../assets/b2b/founder-ip/03-steelcase.mp4?v=20261201-audio" data-video-poster="../assets/b2b/founder-ip/03-steelcase.jpg" data-video-title="从国际订单，讲品牌怎样走出去">
-              <img src="../assets/b2b/founder-ip/03-steelcase.jpg" alt="拿下 Steelcase 订单的视频封面">
+              <img loading="lazy" data-deferred="../assets/b2b/founder-ip/03-steelcase.jpg" alt="拿下 Steelcase 订单的视频封面">
             </button>
             <button class="founder-cover is-active" type="button" aria-pressed="true" data-video-src="../assets/b2b/founder-ip/04-warehouse.mp4?v=20261201-audio" data-video-poster="../assets/b2b/founder-ip/04-warehouse.jpg" data-video-title="走进 24 米智能立体仓">
-              <img src="../assets/b2b/founder-ip/04-warehouse.jpg" alt="创始人在 24 米智能立体仓内介绍自动化出入库作业">
+              <img loading="lazy" data-deferred="../assets/b2b/founder-ip/04-warehouse.jpg" alt="创始人在 24 米智能立体仓内介绍自动化出入库作业">
             </button>
           </div>
         </div>
@@ -340,6 +340,6 @@
       <footer class="case-footer-actions">
         <a class="home-link" href="./index.html">返回项目总览 <span>↗</span></a>
       </footer>
-    </main><script src="../desktop.js?v=20261213-7"></script>
+    </main><script src="../desktop.js?v=20261213-13"></script>
 
 </body></html>
