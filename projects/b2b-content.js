@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", () => {
     reel.id='recent-product-factory';
 
     reel.querySelector('.reel-meta').prepend(heading);
-    const shots=['p7-room.webp','factory-aerial.webp','breathe.jpg','e1.png'];
+    const shots=['p7-product.webp','factory-aerial.webp','breathe.jpg','e1.png'];
     const labels=['P7 桌搭','肇庆工厂','松弛感','E1 开箱'];
     const times=['00:15','00:21','00:13','00:27'];
     const films=[...section.querySelectorAll('article')].map((article,i)=>{
