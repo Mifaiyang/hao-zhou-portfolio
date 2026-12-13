@@ -351,3 +351,8 @@
     transition: none;
   }
 }
+
+/* Hidden on desktop even after returning from the compact layout. */
+@media (min-width: 901px) {
+  .phone-project, .project-entry .phone-project, .phone-fold, .chapter-end { display:none; }
+}

@@ -170,6 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if(menu.open) menu.close();
       if(cover) cover.dispatchEvent(new Event('cue-film'));
       const target=find(selector);
+      target.dispatchEvent(new Event('reveal-film', { bubbles: true }));
       const reel=target.closest('.b2b-recent--official');
       if(reel){
         reel.querySelector('.product-reel').scrollIntoView({behavior:'instant',block:'center'});

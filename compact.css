@@ -1,0 +1,190 @@
+/* Only linked below the desktop breakpoint. Keep 44px touch targets. */
+:root { --mobile-tabbar-height:54px; --topbar-offset:74px }
+.site-header,.chapter-header,.project-nav {min-height:52px;padding:4px 6px 4px 14px}
+.mobile-tabbar {padding:4px;border-radius:19px;bottom:max(8px,env(safe-area-inset-bottom))}
+.mobile-tabbar a {min-height:44px;font-weight:500}
+.mobile-tabbar a[aria-current] {border-radius:15px}
+.project-nav .mobile-back-link {font-weight:500}
+.nav-cta,.chapter-resume,.project-resume {min-height:44px;font-weight:500}
+body .hero {padding-block:90px 24px}
+.hero .hero-intro {margin-top:14px}
+.hero .signal-stage {width:min(80%,32svh,300px);min-width:224px;margin:24px auto 0}
+.hero .signal-disc .orbit-tag {font-size:12px;padding:0 9px;height:35px}
+.hero .signal-disc .orbit-tag::after {content:"";position:absolute;inset:-5px}
+.hero .signal-disc #signal-preview img + span {font-size:11px}
+body .hero h1.display-lines {font-size:clamp(34px,10vw,48px)}
+.work {padding-block:30px 16px}
+.work .section-heading {margin:0 0 16px}
+.work .section-heading h2 {font-size:26px}
+.work .project:has(.phone-project),.project-ledger .project-entry:has(.phone-project) {
+  display:block;min-height:0; margin:0; padding:0; background:none;border:0;
+  border-top:1px solid var(--line);border-radius:0;animation:none;
+}
+[data-case-id]:has(.phone-project)>:not(.phone-project) {display:none!important}
+[data-case-id] a.phone-project,.phone-fold:has(.phone-poster) {
+  width:100%;background:none;border-radius:0;display:grid;grid-template-columns:76px minmax(0,1fr) 18px;
+  grid-template-rows:auto auto;column-gap:16px;row-gap:5px;
+  align-items:center;padding:16px 0;text-align:left;
+}
+.phone-project::after,.phone-fold::after {
+  content:"↗";grid-column:3;grid-row:1/3;align-self:center;justify-self:end;
+  font:20px/1.2 Arial,sans-serif;color:#595080;
+}
+.phone-project:active,.phone-fold:active {opacity:.66}
+.phone-thumb,.phone-poster {
+  display:block;width:76px;height:76px;grid-row:1/3;
+  object-fit:cover;background:var(--ink) center/cover;border-radius:12px;
+}
+[data-case-id=production] .phone-thumb {
+  background:linear-gradient(110deg,#1c2141 49%,var(--acid) 50%);position:relative;
+}
+[data-case-id=production] .phone-thumb::before {
+  content:"→";position:absolute;inset:0;margin:auto;background:#181e38;
+  width:32px;height:32px;border:1px solid #e4ec82;border-radius:50%;color:var(--acid);text-align:center;font:22px/32px Arial;
+}
+[data-case-id=b2b-content] .phone-thumb {background-image:url(assets/b2b/light-shadow-poster.jpg)}
+[data-case-id=sony] .phone-thumb {background-image:url(assets/sony/sony-ftp-poster.jpg)}
+[data-case-id=jinghuayuan] .phone-thumb {
+  background:radial-gradient(ellipse at 10% 115%,#244941 40%,transparent 41%),radial-gradient(ellipse at 91% 112%,#659786 52%,#b8d6cd 53%);
+}
+[data-case-id=jinghuayuan] .phone-thumb::before {content:"镜花缘";display:block;text-align:center;font:600 16px/76px serif;color:#142e33}
+body [data-case-id] .phone-project :is(h2,h3),.phone-fold:has(.phone-poster) {
+  margin:0;align-self:end;font:550 clamp(16px,4.55vw,20px)/1.4 var(--body);letter-spacing:-.02em;color:var(--ink);
+}
+.phone-result,.phone-fold .phone-poster~small {font:400 13px/1.45 var(--body);color:#596178;align-self:start;grid-column:2}
+body .contact {min-height:0;padding-block:32px;gap:18px}
+body .contact h2 {font-size:26px}
+.contact .eyebrow,.contact .secondary,footer>span:nth-child(2) {display:none}
+.contact .contact-button {padding:14px 18px;font-size:16px}
+body footer {padding-block:18px}
+.projects-page .chapter-hero,.about-page .chapter-hero {min-height:0;padding-block:92px 30px}
+.projects-page .chapter-hero :is(.chapter-lead,.chapter-index,.chapter-kicker),
+.projects-page .section-note,.about-page .chapter-index,.about-page .about-console {display:none}
+.projects-page .chapter-hero h1.display-lines {font-size:32px;margin:0}
+.projects-page .chapter-main,.about-page .chapter-main {padding-block:24px}
+.projects-page .project-ledger {display:block;border:0}
+.projects-page .entry-showreel {padding-block:24px;margin:0;gap:12px;min-height:0}
+.entry-showreel .project-entry__copy {display:none}
+.entry-showreel .project-entry__stage {min-height:0;aspect-ratio:16/9}
+.about-page .about-grid {display:block}
+.about-page .about-intro h2 {font-size:27px;line-height:1.3}
+.about-page .chapter-lead {font-size:16px;margin-top:18px}
+
+/* Expand in place, including when a shared link targets a folded section. */
+.phone-collapsed {display:none!important}
+.phone-fold {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  width:100%;padding:19px 0;margin:0;min-height:48px;
+  border:0;border-top:1px solid #15182b2b;background:transparent;
+  font:500 17px/1.45 var(--body);text-align:left;cursor:pointer;color:var(--ink);
+}
+.phone-fold::after {content:"+";font-size:22px}
+.phone-fold[aria-expanded=true]::after {content:"−"}
+.lab-work {padding-block:84px 12px}
+.lab-work .lab-work__intro {gap:12px;padding-bottom:0}
+.lab-work .lab-work__headline {font-size:clamp(31px,8.7vw,44px)}
+.lab-work .case-jumps {display:none}
+.lab-work .lab-work__summary p {margin:0;font-size:15px;line-height:1.6}
+.lab-work .lab-work__summary p+p {margin-top:8px}
+.lab-work .lab-production {margin-top:18px}
+.lab-work .lab-production__header {padding:20px}
+.lab-work .lab-production__header h2 {font-size:23px}
+.lab-work .build-notes > summary {padding-block:16px}
+.lab-work .lab-pipeline .trade {padding:24px 0 18px;margin:0;border:0;border-bottom:1px solid var(--line)}
+.lab-pipeline .trade > header {gap:6px}
+.lab-pipeline .trade > header p {display:none}
+.lab-pipeline .trade > header h2 {font-size:22px;line-height:1.4}
+.trade > header span {font-size:12px}
+.trade .trade-lead {margin:10px 0 6px;font-size:15px}
+.trade .phone-fold {border:0;font-size:14px;color:#594697;padding:10px 0}
+.lab-work .field-cases {padding-block:22px}
+.lab-work .field-cases>header {display:none}
+.lab-work .field-cases summary {padding-block:16px}
+.lab-work .field-cases summary strong {font-size:18px}
+.lab-work .field-cases summary span,.lab-work .field-cases summary small {font-size:12px}
+.lab-work .lab-pipeline>.phone-fold {border-top:0;padding-bottom:8px}
+.lab-page .lab-feature {padding:22px 0}
+.lab-page main>.phone-fold {width:calc(100% - 2 * var(--content-gutter));margin:auto}
+.lab-page .lab-collection {padding-block:24px}
+.lab-page .lab-archive {margin:0;padding-block:18px}
+.lab-page .lab-archive a {padding-block:16px}
+.lab-page .lab-archive a span:not(.lab-arrow) {display:none}
+
+/* Case pages keep the evidence visible. */
+.project-page .project-hero {display:block;min-height:0;padding:90px 0 26px}
+.project-hero .project-note {margin:16px 0;font-size:15px}
+.project-hero .kicker {margin:0 0 10px}
+.project-hero .case-actions {margin:16px 0;gap:12px}
+.project-hero .case-actions a {font-size:14px}
+.project-page .case-evidence,.project-page .case-overview,.project-page .case-process,
+.project-page .case-boundary,.project-page .case-use {min-height:0;padding-block:24px;gap:16px}
+.project-page .case-heading {display:block;margin:0 0 18px}
+.project-page .case-heading p {display:none}
+.project-page .case-heading h2 {font-size:23px}
+.project-page .evidence-grid article {min-height:auto;padding:18px}
+.project-page .evidence-grid h3 {margin:8px 0;font-size:19px}
+.project-page .evidence-grid p {font-size:15px;margin-top:8px}
+.project-page .case-footer-actions {padding-block:24px}
+.project-page .sony-video-stage {min-height:0;height:auto;aspect-ratio:16/10}
+.project-page .sony-video-stage video {object-fit:contain}
+.project-page .jing-stage,.project-page .lab-case-visual {min-height:0;margin-top:18px}
+.project-page .jing-stage {height:240px}
+.project-page .lab-case-visual {padding:22px}
+
+/* Film directory */
+.b2b-case-hero .kicker,.b2b-case-hero .project-note,.b2b-case-hero .b2b-hero-stack,
+.b2b-case .b2b-page-index {display:none}
+.b2b-case .b2b-case-hero h1.display-lines {font-size:clamp(28px,8.6vw,45px)}
+.b2b-case .b2b-case-hero h1 span {display:inline}
+.b2b-case-hero .cover-actions {margin-top:16px}
+.b2b-case .phone-fold:has(.phone-poster) {
+  grid-template-rows:1fr 1fr;row-gap:4px;width:calc(100% - 2 * var(--content-gutter));margin:auto;
+  max-width:var(--content-max);padding:12px 0;
+}
+.phone-fold .phone-label {align-self:end}
+.phone-fold .phone-poster~small {align-self:start}
+.b2b-case .chapter-end {display:block;margin:22px auto 0;border:0;background:transparent;color:inherit;
+  font:500 14px var(--body);padding:14px 24px;text-decoration:underline;text-underline-offset:5px}
+.b2b-case .founder-series .chapter-end {color:inherit}
+
+.b2b-case .phone-fold .phone-poster {height:90px}
+.b2b-case .b2b-selection,.b2b-case .concept-series,.b2b-case .ciff-exhibition,
+.b2b-case .b2b-recent--official,.b2b-case .founder-series {padding-block:22px;margin-block:0;scroll-margin-top:76px}
+.b2b-case .piece-index,.b2b-case .piece-role,.b2b-case .b2b-section-heading,.b2b-case .concept-heading>span {display:none}
+.b2b-case .b2b-piece {gap:18px;margin-block:0 32px}
+.b2b-case .b2b-piece h3 {font-size:23px}
+.b2b-case .b2b-piece h3 span {display:inline}
+.b2b-case .b2b-video-frame {width:min(100%,44svh);margin:auto}
+.b2b-case .ciff-case-method {margin-top:24px}
+.b2b-case .ciff-exhibition-grid {display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:12px}
+.b2b-case .ciff-exhibition-grid li {flex:0 0 40%;scroll-snap-align:start}
+.b2b-case .founder-series-heading {margin-bottom:20px}
+.b2b-case .founder-series-heading h2 {font-size:26px}
+@media(max-width:370px){
+  [data-case-id] a.phone-project,.phone-fold:has(.phone-poster){grid-template-columns:60px minmax(0,1fr) 16px;column-gap:10px}
+  .phone-poster,.phone-thumb{width:60px;height:64px}
+  .phone-result{font-size:12px}
+}
+
+
+/* Reserve space for the tab bar when selecting a film from the index. */
+.b2b-case .b2b-case-hero h1 span+span::before {content:"，";color:var(--ink)}
+.b2b-case .product-reel {gap:14px}
+.b2b-case .reel-screen {width:min(82%,26svh,280px)}
+.b2b-case .reel-copy h4 {margin-block:6px;font-size:22px}
+.b2b-case .reel-copy p {font-size:14px;line-height:1.55}
+.b2b-case .reel-covers {margin-top:14px}
+.b2b-case .reel-covers img {aspect-ratio:1;object-position:center;margin-bottom:6px}
+.b2b-case .reel-covers button {font-size:12px}
+.b2b-case .process-proof {margin-block:20px}
+.b2b-case .b2b-piece-copy {padding-block:0}
+.b2b-case .ciff-case-head {padding:20px}
+.b2b-case .ciff-case-lead {font-size:15px}
+.b2b-case .founder-series-heading>span {display:none}
+.b2b-case .founder-series-heading {padding-block:0}
+.b2b-case .founder-player {max-height:52svh}
+.b2b-case .founder-player video {max-height:52svh}
+@media(max-width:370px){
+  .b2b-case .b2b-case-hero h1.display-lines {font-size:8.35vw}
+  .hero .hero-actions .button {font-size:13px;padding-inline:10px}
+}
