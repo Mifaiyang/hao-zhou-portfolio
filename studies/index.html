@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>周灏 · 首页设计对照</title>
+  <script>
+    const theme = new URLSearchParams(location.search).get('v') || 'a';
+    document.documentElement.dataset.theme = /^[abcd]$/.test(theme) ? theme : 'a';
+  </script>
+  <link rel="stylesheet" href="study.css">
+  <script src="study.js" defer></script>
+</head>
+<body>
+  <div class="opening" id="top">
+    <header class="wrap">
+      <a class="brand" href="#top" aria-label="周灏 首页">
+        <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><path d="M2 6h28L13 28h10L36 11v9L25 34H1L18 12H2Z" fill="currentColor"/><circle cx="33" cy="31" r="4" fill="var(--accent)"/></svg>
+        <b>周灏</b><span>ZHOU HAO</span>
+      </a>
+      <nav><a href="#work">精选项目</a><a href="../lab/">AI 与工作流</a><a href="../about/">关于我</a></nav>
+      <a class="contact" href="#contact">联系我 <i>↗</i></a>
+    </header>
+    <main class="hero wrap">
+      <section class="intro">
+        <div class="eyebrow"><span></span>广州　 /　内容创意 · AI 应用</div>
+        <h1>从现场出发<span>把想法做出来</span></h1>
+        <p>我从拍摄和内容运营走进业务现场，<br class="wide">现在也为不同部门搭建 AI 工作流。</p>
+        <div class="actions"><a href="#work">精选项目 <i>↓</i></a><a href="../lab/">企业 AI 工作台 <i>↗</i></a></div>
+      </section>
+      <section class="instrument" aria-label="作品信号盘">
+        <div class="dial">
+          <canvas width="1200" height="1200" aria-hidden="true"></canvas>
+          <a class="hub" href="../projects/b2b-content.html"><strong>产品影像</strong><span>查看作品 ↗</span></a>
+          <div class="choices" aria-label="切换项目">
+            <button>AI 工作流</button><button>影像</button><button>产品</button><button>运营</button>
+          </div>
+        </div>
+      </section>
+      <figure class="editorial">
+        <a href="../projects/b2b-content.html#recent-product-factory" aria-label="进入产品与工厂，查看给自己一点松弛感">
+          <img src="city.jpg" alt="黑白街头"><img src="room.jpg" alt="午后室内"><img src="snow.jpg" alt="雪地里的椅子">
+        </a>
+        <figcaption><em>A Moment to Breathe</em><span>给自己一点松弛感　↗</span></figcaption>
+      </figure>
+      <div class="poster">
+        <div class="orbit" aria-hidden="true"></div>
+        <span class="catalog">ZH — 01 / 03</span>
+        <div class="frames">
+          <a href="../projects/b2b-content.html#concept-title"><small>星舰概念片　/　01</small><strong>火星上空 ↗</strong></a>
+          <button aria-label="上一幅">←</button><button aria-label="下一幅">→</button>
+        </div>
+      </div>
+    </main>
+    <div class="stats wrap">
+      <div><strong>3 <small>个部门</small></strong>共享实时生产看板</div>
+      <div><strong><small>约</small> 200 <small>条</small></strong>公司相关视频累计询盘</div>
+      <div><strong>275 <small>次</small></strong>Sony 教程收藏</div>
+      <div><strong>300 <small>万+</small></strong>镜花缘话题播放量</div>
+    </div>
+  </div>
+  <section id="work" class="wrap">
+    <div class="section-head"><h2>精选项目</h2><a href="../projects/">全部项目 ↗</a></div>
+    <div class="projects">
+      <a href="../lab/"><div class="tile flow"><span>按月更新</span><i>→</i><span>实时同步</span></div><div><small>01　/　AI 工作流</small><h3>企业 AI 工作台</h3><p>我用 2–3 天做出第一版共享看板，现在负责企业 AI 工作台。</p></div><i>↗</i></a>
+      <a href="../projects/b2b-content.html"><div class="tile film"></div><div><small>02　/　B2B 内容</small><h3>一把椅子，五种拍法</h3><p>从棚里的网布细节，到上海展会上真实的试坐体验。</p></div><i>↗</i></a>
+      <a href="../projects/sony.html"><div class="tile sony"></div><div><small>03　/　产品工具</small><h3>Sony 拍完自动传到 Mac</h3><p>把拍摄中反复拔卡的麻烦，做成一套公开的传输工具。</p></div><i>↗</i></a>
+      <a href="../projects/jinghuayuan.html"><div class="tile trip">镜花缘</div><div><small>04　/　文旅运营</small><h3>从短视频到入园</h3><p>从达人合作到私域答疑，我跟着游客走完了这段路。</p></div><i>↗</i></a>
+    </div>
+  </section>
+  <footer class="wrap" id="contact"><h2>聊聊你的项目</h2><a href="mailto:1245124165@qq.com">1245124165@qq.com ↗</a></footer>
+  <aside aria-label="首页方案切换"><a href="?v=a">A <span>极简</span></a><a href="?v=b">B <span>科技</span></a><a href="?v=c">C <span>编辑</span></a><a href="?v=d">D <span>艺术</span></a><button aria-label="收起或展开方案切换">−</button></aside>
+</body>
+</html>
