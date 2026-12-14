@@ -159,10 +159,10 @@ body footer {padding-block:18px}
   line-height: 1.65;
   color: #536079;
 }
-.b2b-case .b2b-case-hero h1.display-lines {font-size:clamp(28px,8.6vw,45px)}
-.b2b-case .b2b-case-hero h1 span {display:inline}
+.b2b-case .b2b-case-hero h1.display-lines {font-size:clamp(30px,8.8vw,45px);line-height:1.12}
+.b2b-case .b2b-case-hero h1 span {display:block}
 .b2b-case :is(.cover-actions,.film-cues,
-  .reel-copy p,.ciff-case-head,.ciff-case-work>h3,.ciff-exhibition-grid p,.ciff-case-method,
+  .reel-copy p,.ciff-case-head,.ciff-case-work>h3,.ciff-exhibition-grid p,
   .reel-meta h3,
   .concept-heading,.founder-series-heading,
   .b2b-recent>h3,.b2b-recent-film p) {display:none}
@@ -225,7 +225,6 @@ body footer {padding-block:18px}
 
 
 /* Reserve space for the tab bar when selecting a film from the index. */
-.b2b-case .b2b-case-hero h1 span+span::before {content:"，";color:var(--ink)}
 .b2b-case .product-reel {gap:14px}
 .b2b-case .reel-screen {width:min(82%,26svh,280px)}
 .b2b-case .reel-copy h4 {margin-block:6px;font-size:22px}

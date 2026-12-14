@@ -610,7 +610,7 @@
     const founders = [...document.querySelectorAll(".founder-cover")];
     const sections = [
       ["产品影像", [
-        ["红椅 · 八个镜头与导演手稿", "#storyboard", "00:21"],
+        ["红椅 P7 · 导演手稿与成片", "#storyboard", "00:21"],
         ["黑色网布 · 让光沿着结构移动", ".b2b-piece--light", "00:20"],
       ]],
       ["产品与工厂", [
