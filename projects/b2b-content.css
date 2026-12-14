@@ -264,14 +264,14 @@
 .founder-poster-wall {
   position: absolute;
   z-index: -1;
-  inset: 8% 0 auto;
+  inset: 6% 0 auto;
   display: grid;
   width: min(100%, 1920px);
   margin-inline: auto;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 10px;
-  opacity: .08;
-  mask-image: radial-gradient(ellipse at 58% 48%, #000 24%, transparent 76%);
+  opacity: .16;
+  mask-image: radial-gradient(ellipse at 54% 46%, #000 32%, rgba(0, 0, 0, .38) 66%, transparent 90%);
   pointer-events: none;
 }
 
@@ -823,7 +823,7 @@
 }
 
 .starship-copy > p:not(.piece-index, .piece-role, .result-note),
-.poses-copy > p:not(.piece-index, .piece-role) {
+.poses-copy > p:not(.piece-index, .piece-role, .result-note) {
   max-width: 28ch;
   margin: 28px 0 0;
   color: rgba(247, 248, 252, 0.68);

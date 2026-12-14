@@ -173,7 +173,7 @@ body footer {padding-block:18px}
   line-height: 1.65;
   color: #536079;
 }
-.b2b-case .concept-series .poses-copy p:not(.piece-index,.piece-role),
+.b2b-case .concept-series .poses-copy p:not(.piece-index,.piece-role,.result-note),
 .b2b-case .concept-series .starship-copy p:not(.piece-index,.piece-role,.result-note) {
   display: block;
   margin: 10px 0 0;
