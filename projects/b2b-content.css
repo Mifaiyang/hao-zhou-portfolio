@@ -1119,24 +1119,69 @@
 #pair {display:none}
   .hero-card--factory figcaption {top:10px;right:10px;bottom:auto}
   .b2b-workflow-bridge {
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;
-    max-width:1160px;margin:48px auto 0;padding:20px 24px;
-    border:1px solid var(--line);border-radius:var(--radius-card);
-    background:var(--ice);
+    display:grid;grid-template-columns:minmax(0, 1.05fr) minmax(300px, .95fr);align-items:center;gap:clamp(24px, 4vw, 48px);
+    max-width:1160px;margin:72px auto 0;padding:clamp(24px, 3.6vw, 40px);
+    border:1px solid rgba(17, 23, 45, .1);border-radius:var(--radius-card);
+    background:linear-gradient(135deg, #ffffff 0%, #f4f2fd 100%);
+    box-shadow:0 24px 60px -24px rgba(17, 23, 45, .14);
   }
-  .b2b-workflow-bridge__copy {display:grid;gap:4px;max-width:46em}
-  .b2b-workflow-bridge__copy span {color:#5f5594;font-size:.75rem;font-weight:700;letter-spacing:.04em}
-  .b2b-workflow-bridge__copy strong {color:var(--ink);font-size:.9375rem;font-weight:600;line-height:1.55}
+  .b2b-workflow-bridge__copy {display:grid;gap:14px;align-content:center}
+  .b2b-workflow-bridge__kicker {
+    display:inline-flex;align-items:center;gap:8px;width:fit-content;padding:6px 12px;
+    border-radius:var(--radius-pill);background:rgba(170, 162, 232, .22);
+    color:#4c4388;font-size:.75rem;font-weight:700;letter-spacing:.03em;
+  }
+  .b2b-workflow-bridge__kicker::before {
+    content:"";width:7px;height:7px;border-radius:50%;background:#e4462c;flex:none;
+  }
+  .b2b-workflow-bridge__copy h4 {
+    margin:0;color:var(--ink);
+    font:800 clamp(1.5rem, 2.5vw, 2.15rem)/1.2 var(--display);
+    letter-spacing:-.025em;
+  }
+  .b2b-workflow-bridge__desc {
+    margin:0;max-width:34em;color:#475069;font-size:.96875rem;line-height:1.75;
+  }
+  .b2b-workflow-bridge__actions {
+    display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:6px;
+  }
   .b2b-workflow-bridge__link {
-    display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;
-    border-radius:var(--radius-pill);background:var(--ink);color:var(--paper);
-    font-size:.875rem;font-weight:600;white-space:nowrap;
-    transition:background-color 180ms ease,color 180ms ease,transform 140ms var(--ease-out);
+    display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;
+    border-radius:var(--radius-pill);background:var(--acid);color:var(--ink);
+    font-size:.9375rem;font-weight:700;white-space:nowrap;
+    box-shadow:0 10px 24px -10px rgba(17, 23, 45, .28);
+    transition:background-color 180ms ease,color 180ms ease,transform 160ms var(--ease-out);
+  }
+  .b2b-workflow-bridge__meta {
+    color:#6b738b;font-size:.78rem;line-height:1.45;
+  }
+  .b2b-workflow-bridge__media {
+    position:relative;display:block;overflow:hidden;
+    border:1px solid rgba(17, 23, 45, .1);border-radius:var(--radius-media);
+    background:#fff;box-shadow:0 20px 44px -18px rgba(17, 23, 45, .22);
+    transition:transform 260ms var(--ease-out),box-shadow 260ms var(--ease-out);
+  }
+  .b2b-workflow-bridge__media img {
+    display:block;width:100%;height:auto;aspect-ratio:1440 / 852;object-fit:cover;
+    transition:transform 360ms var(--ease-out);
+  }
+  .b2b-workflow-bridge__badge {
+    display:flex;align-items:center;justify-content:flex-end;gap:6px;
+    padding:10px 14px;border-top:1px solid rgba(17, 23, 45, .07);
+    background:#faf9ff;color:#51478a;font:600 .75rem/1.3 var(--body);
   }
   @media (hover: hover) and (pointer: fine) {
-    .b2b-workflow-bridge__link:hover {background:var(--acid);color:var(--ink);transform:translateY(-1px)}
+    .b2b-workflow-bridge__link:hover {background:var(--ink);color:var(--paper);transform:translateY(-1px)}
+    .b2b-workflow-bridge__media:hover {transform:translateY(-3px);box-shadow:0 28px 56px -18px rgba(17, 23, 45, .28)}
+    .b2b-workflow-bridge__media:hover img {transform:scale(1.02)}
   }
-  .b2b-workflow-bridge__link:active {transform:scale(.97)}
+  .b2b-workflow-bridge__link:active,.b2b-workflow-bridge__media:active {transform:scale(.98)}
+  @media (max-width: 900px) {
+    .b2b-workflow-bridge {grid-template-columns:minmax(0, 1fr);gap:20px;margin-top:34px;padding:20px}
+    .b2b-workflow-bridge__copy h4 {font-size:1.35rem}
+    .b2b-workflow-bridge__desc {font-size:.875rem}
+    .b2b-workflow-bridge__badge {font-size:.72rem;padding:8px 12px}
+  }
   .b2b-recent--official:has(.product-reel) > .b2b-recent-grid {display:none}
   .product-reel {
     display:grid;grid-template-columns:minmax(0, .85fr) minmax(0,1.15fr);align-items:center;

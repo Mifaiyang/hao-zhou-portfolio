@@ -191,8 +191,8 @@ body footer {padding-block:18px}
 .b2b-case .concept-series .piece-role { color: rgba(247, 248, 252, .76); }
 .b2b-case .piece-role strong { display: inline; margin-right: 6px; font-size: 12.5px; }
 .b2b-case .b2b-workflow-bridge {
-  margin-top: 22px;
-  padding: 16px;
+  margin-top: 26px;
+  padding: 18px;
 }
 .b2b-case .chapter-end svg {vertical-align:middle;margin-left:6px}
 .b2b-case .phone-fold:has(.phone-poster) {
