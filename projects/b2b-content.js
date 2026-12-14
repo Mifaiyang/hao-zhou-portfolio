@@ -518,7 +518,7 @@
 
     reel.querySelector(".reel-meta").prepend(heading);
     const shots = ["p7-product.webp", "factory-aerial.webp", "breathe.jpg", "e1.webp"];
-    const labels = ["P7 桌搭", "肇庆工厂", "松弛感", "E1 开箱"];
+    const labels = ["P7 空间", "肇庆工厂", "街口到冰湖", "E1 开箱"];
     const times = ["00:15", "00:21", "00:13", "00:27"];
     let activeIndex = 0;
 
@@ -614,17 +614,17 @@
         ["黑色网布 · 让光沿着结构移动", ".b2b-piece--light", "00:20"],
       ]],
       ["产品与工厂", [
-        ["P7 细节与空间搭配", "#p7-product-title", "00:15"],
-        ["从肇庆厂区到智能产线", "#factory-nov16-title", "00:21"],
-        ["给自己一点松弛感", "#breathe", "00:13"],
-        ["E1 Ultra 开箱", "#e1", "00:27"],
+        ["P7 · 放进空间的样子", "#p7-product-title", "00:15"],
+        ["21 秒，逛完肇庆工厂", "#factory-nov16-title", "00:21"],
+        ["从街口，坐到冰湖边", "#breathe", "00:13"],
+        ["E1 Ultra · 剪断、撕开、按下", "#e1", "00:27"],
       ]],
-      ["上海 CIFF", [["展会现场与拍摄安排", "#ciff-exhibition", "图文"]]],
+      ["上海 CIFF", [["展会现场与拍摄打法", "#ciff-exhibition", "图文"]]],
       ["AI 创意", [
-        ["把一把椅子送上火星", "#concept-films", "00:26"],
-        ["P7 万圣节", "#p7-halloween-title", "00:19"],
-        ["不拘一色", "#scenes-nov10-title", "00:18"],
-        ["十二种坐姿", ".poses-feature", "00:21"],
+        ["星舰点火 · 登陆火星", "#concept-films", "00:26"],
+        ["P7 万圣夜 · 幽灵来试坐", "#p7-halloween-title", "00:19"],
+        ["一椅六景 · 不拘一色", "#scenes-nov10-title", "00:18"],
+        ["机位不动 · 十二种坐法", ".poses-feature", "00:21"],
       ]],
       ["创始人 IP", founders.map((cover, i) => [cover.dataset.videoTitle, "#founder-series", ["01:27", "01:37", "01:22", "01:02"][i], cover])],
     ];
